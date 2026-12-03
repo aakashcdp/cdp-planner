@@ -36,6 +36,11 @@ section[hidden],[hidden]{display:none!important}
 .adminOnly{display:none!important}body.admin .adminOnly{display:revert!important}
 body.ro [data-tab=plan],body.ro #df,body.ro #lf,body.ro #cf,body.ro #hN,body.ro [for=hN],body.ro .btn.danger,body.ro [data-act=edit],body.ro [data-act=editBk],body.ro #cOff{display:none!important}
 body.ro #hcal button,body.ro #pl input{pointer-events:none}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:6px;vertical-align:middle;white-space:nowrap}
+.dsel{display:inline-flex;align-items:center;gap:6px;margin:8px 14px 0 0;font-size:14px;font-weight:500}
+.dsel select{width:auto;min-height:36px;padding:4px 8px;font-size:14px;max-width:220px}
+.re{width:auto;min-height:32px;padding:2px 6px;font-size:13px;max-width:180px}
+body.ro .re,body.ro #dl select{display:none}
 .role{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
 .hcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .hcal .dh{font-size:12px;font-weight:600;color:var(--mut);text-align:center}
@@ -124,7 +129,7 @@ table{border-collapse:collapse;width:100%}
 .sl.part{background:linear-gradient(90deg,color-mix(in srgb,var(--rgm) 14%,var(--panel)) 0 38%,var(--bg) 38%)}
 .sl.notable{border-style:dashed}
 .modes button.note{--c:var(--acc)}
-.im{--c:#2f8f83}.dem1p{--c:#b5654a}.dem1{--c:#7a5bb5}.dem2p{--c:#5a7f9a}.dem2{--c:#6f7f2a}
+.im{--c:#2f8f83}.dem1p{--c:#b5654a}.dem1{--c:#7a5bb5}.dem2p{--c:#5a7f9a}.dem2{--c:#6f7f2a}.cm{--c:#a0522d}
 .seg.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg label .dot{margin-right:6px}
 .grp{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
@@ -170,10 +175,11 @@ table{border-collapse:collapse;width:100%}
     <div class="seg k3" id="kSeg">
      <label><input type="radio" name="kd" value="cdp"><i class="dot" style="background:var(--prep)"></i>CDP package<small>RGM → prep → presentation</small></label>
      <label class="im"><input type="radio" name="kd" value="im"><i class="dot"></i>IM visit<small>1 slot</small></label>
-     <label class="dem1p"><input type="radio" name="kd" value="dem1p"><i class="dot"></i>DEM1 prep<small>1 slot</small></label>
+     <label class="dem1p"><input type="radio" name="kd" value="dem1p"><i class="dot"></i>DEM1 prep<small>2 slots</small></label>
      <label class="dem1"><input type="radio" name="kd" value="dem1"><i class="dot"></i>DEM1<small>1 slot</small></label>
      <label class="dem2p"><input type="radio" name="kd" value="dem2p"><i class="dot"></i>DEM2 prep<small>1 slot</small></label>
      <label class="dem2"><input type="radio" name="kd" value="dem2"><i class="dot"></i>DEM2<small>1 slot</small></label>
+     <label class="cm"><input type="radio" name="kd" value="cm"><i class="dot"></i>CM<small>1 slot</small></label>
     </div>
    </div>
    <div class="card" id="sgCard" hidden>
@@ -198,14 +204,14 @@ table{border-collapse:collapse;width:100%}
     <h2>4 · Stages</h2>
     <div class="stg rgm" data-s="rgm"><div class="nm"><i class="dot"></i>RGM · Requirement gathering meeting</div>
      <label class="sw"><input type="checkbox" data-f="done">Already done</label><label class="sw"><input type="checkbox" data-f="custom">Custom time</label>
-     <span class="hrs" hidden><input type="number" data-f="min" min="15" step="15" aria-label="RGM minutes"> minutes</span><div class="when"></div></div>
+     <span class="hrs" hidden><input type="number" data-f="min" min="15" step="15" aria-label="RGM minutes"> minutes</span><label class="dsel">Designer <select data-f="des" aria-label="Designer for this stage"></select></label><div class="when"></div></div>
     <div class="stg prep" data-s="prep"><div class="nm"><i class="dot"></i>CDP prep</div>
-     <label class="sw"><input type="checkbox" data-f="done">Already done</label><div class="when"></div></div>
+     <label class="sw"><input type="checkbox" data-f="done">Already done</label><label class="dsel">Designer <select data-f="des" aria-label="Designer for this stage"></select></label><div class="when"></div></div>
     <div class="stg pres" data-s="pres"><div class="nm"><i class="dot"></i>Presentation · 1 slot</div>
-     <label class="sw"><input type="checkbox" data-f="done">Already done</label><div class="when"></div></div>
+     <label class="sw"><input type="checkbox" data-f="done">Already done</label><label class="dsel">Designer <select data-f="des" aria-label="Designer for this stage"></select></label><div class="when"></div></div>
    </div>
  </div>
-   <div class="card" id="avCard" hidden><h2 id="desTitle">5 · Select designer</h2><p class="mut" style="margin:-4px 0 10px">Available designers with their earliest slots. Choose one, then adjust slots on their calendar below if needed.</p><div id="av"><p class="empty">Enter a PID, then choose what you are booking to see who is free and when.</p></div></div>
+   <div class="card" id="avCard" hidden><h2 id="desTitle">5 · Select designer</h2><div class="row" style="margin:-4px 0 10px;align-items:center"><label for="avF" style="margin:0;flex:0 0 auto">Show</label><select id="avF" style="flex:0 1 240px"><option value="">All designers</option><option value="NET">NET (and BOTH)</option><option value="MILESTONE">MILESTONE (and BOTH)</option></select></div><p class="mut" style="margin:-4px 0 10px">Available designers with their earliest slots. Choose one, then adjust slots on their calendar below if needed.</p><div id="av"><p class="empty">Enter a PID, then choose what you are booking to see who is free and when.</p></div></div>
    <div class="card" id="calCard" hidden>
     <div class="bar"><span class="lbl" id="calLbl"></span>
      <select id="calDes" style="width:auto;flex:0 1 220px" aria-label="Designer"></select>
@@ -226,7 +232,7 @@ table{border-collapse:collapse;width:100%}
 <section id="week" hidden>
   <div class="bar"><span class="lbl" id="wkLbl"></span>
     <button class="btn ghost sm" data-act="wk" data-n="-7">‹ Previous</button><button class="btn ghost sm" data-act="wk" data-n="0">This week</button><button class="btn ghost sm" data-act="wk" data-n="7">Next ›</button></div>
-  <div class="legend"><span class="rgm"><i class="dot"></i>RGM</span><span class="prep"><i class="dot"></i>CDP prep</span><span class="pres"><i class="dot"></i>Presentation</span><span class="im"><i class="dot"></i>IM visit</span><span class="dem1p"><i class="dot"></i>DEM1 prep</span><span class="dem1"><i class="dot"></i>DEM1</span><span class="dem2p"><i class="dot"></i>DEM2 prep</span><span class="dem2"><i class="dot"></i>DEM2</span><span class="mut">M = morning, E = evening · italic = note · hatched = off, holiday or leave</span></div>
+  <div class="legend"><span class="rgm"><i class="dot"></i>RGM</span><span class="prep"><i class="dot"></i>CDP prep</span><span class="pres"><i class="dot"></i>Presentation</span><span class="im"><i class="dot"></i>IM visit</span><span class="dem1p"><i class="dot"></i>DEM1 prep</span><span class="dem1"><i class="dot"></i>DEM1</span><span class="dem2p"><i class="dot"></i>DEM2 prep</span><span class="dem2"><i class="dot"></i>DEM2</span><span class="cm"><i class="dot"></i>CM</span><span class="mut">M = morning, E = evening · italic = note · hatched = off, holiday or leave</span></div>
   <div class="scroll" id="wkW"></div>
 </section>
 
@@ -246,7 +252,10 @@ table{border-collapse:collapse;width:100%}
 <section id="team" hidden>
   <div class="two">
     <div class="card"><h2>Designers</h2>
-      <form class="row" id="df"><div><label for="dName">Name</label><input id="dName" required placeholder="Designer name"></div><button class="btn" style="flex:0 0 auto">Add designer</button></form>
+      <form class="row" id="df"><div style="flex:2 1 200px"><label for="dName">Name</label><input id="dName" required placeholder="Designer name"></div>
+        <div><label for="dRole">Role</label><select id="dRole"><option>SID/ID</option><option>DA/DE</option><option>AID</option></select></div>
+        <div><label for="dDept">Sub-department</label><select id="dDept"><option>NET</option><option>MILESTONE</option><option>BOTH</option></select></div>
+        <button class="btn" style="flex:0 0 auto">Add</button></form>
       <ul class="list" id="dl" style="margin-top:14px"></ul></div>
     <div class="card"><h2>Leaves</h2>
       <form id="lf">
@@ -308,8 +317,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={v:3,mS:630,mE:870,eS:900,eE:1140,off:[1],holidays:[],workdays:[],rgm:90,cdp:2,recdp:1};
 const S={designers:[],leaves:[],projects:[],bookings:[],notes:[],cfg:{...DEF}};
-const STG=['rgm','prep','pres'],SINGLE=['im','dem1p','dem1','dem2p','dem2'],TY={cdp:'New CDP',recdp:'Re-CDP'};
-const SN={rgm:'RGM',prep:'CDP prep',pres:'Presentation',im:'IM visit',dem1p:'DEM1 prep',dem1:'DEM1',dem2p:'DEM2 prep',dem2:'DEM2'};
+const STG=['rgm','prep','pres'],SINGLE=['im','dem1p','dem1','dem2p','dem2','cm'],TY={cdp:'New CDP',recdp:'Re-CDP'};
+const SN={rgm:'RGM',prep:'CDP prep',pres:'Presentation',im:'IM visit',dem1p:'DEM1 prep',dem1:'DEM1',dem2p:'DEM2 prep',dem2:'DEM2',cm:'CM'};
+const SGN={dem1p:2}; // default whole slots per single stage (others 1)
+const sgN=k=>SGN[k]||1,slotsTxt=n=>n+' slot'+(n>1?'s':'');
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 let db=null,wk=null;
 const pad=n=>String(n).padStart(2,'0');
@@ -324,6 +335,10 @@ const toMin=v=>{const[h,m]=v.split(':').map(Number);return h*60+m},toHM=m=>pad(M
 const hm=m=>{const h=Math.floor(m/60),r=m%60;return(h?h+' h':'')+(h&&r?' ':'')+(r?r+' min':'')||'0 min'};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const dName=id=>(S.designers.find(d=>d.id===id)||{}).name;
+const dTag=id=>{const d=S.designers.find(d=>d.id===id);return d&&(d.role||d.dept)?'<span class="tag">'+esc([d.role,d.dept].filter(Boolean).join(' · '))+'</span>':''};
+const sdes=(p,s)=>(p.stages&&p.stages[s]&&p.stages[s].designerId)||p.designerId; // stage designer (falls back to project designer)
+const dOpts=(sel,first)=>(first!=null?'<option value="">'+esc(first)+'</option>':'')+S.designers.map(d=>'<option value="'+esc(d.id)+'"'+(d.id===sel?' selected':'')+'>'+esc(d.name)+'</option>').join('');
+const deptOk=d=>{const f=$('#avF').value;return !f||!d.dept||d.dept===f||d.dept==='BOTH'};
 const rs=n=>n||n===0?'₹'+Number(n).toLocaleString('en-IN'):'';
 const monday=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
 
@@ -346,7 +361,7 @@ const rgmLen=x=>x.s!=null&&x.e!=null?x.e-x.s:S.cfg.rgm;
 function occ(skip){
   const O=new Map(),g=k=>{if(!O.has(k))O.set(k,{used:0,items:[],note:null});return O.get(k)};
   for(const p of S.projects){if(p.id===skip||!p.stages)continue;for(const s of STG){const st=p.stages[s];if(!st||st.done)continue;
-    for(const x of st.slots||[]){const o=g(p.designerId+'|'+x.date+x.k);o.used+=s==='rgm'?rgmLen(x):cap(x.k);o.items.push({p,s,x})}}}
+    const sd_=sdes(p,s);for(const x of st.slots||[]){const o=g(sd_+'|'+x.date+x.k);o.used+=s==='rgm'?rgmLen(x):cap(x.k);o.items.push({p,s,x,d:sd_})}}}
   for(const b of S.bookings){if(b.id===skip||b.done)continue;for(const x of b.slots||[]){const o=g(b.designerId+'|'+x.date+x.k);o.used+=x.s!=null?x.e-x.s:cap(x.k);o.items.push({p:b,s:b.stage,x})}}
   for(const n of S.notes){const o=g(n.designerId+'|'+n.date+n.k);o.note=n}
   for(const o of O.values())o.items.sort((a,b)=>(a.x.s??0)-(b.x.s??0));
@@ -362,8 +377,8 @@ const rgmMin=F=>F.st.rgm.custom&&F.st.rgm.min>0?F.st.rgm.min:S.cfg.rgm;
 function planFor(id,F,O){
   let cur=startPos();const out={rgm:[],prep:[],pres:[]};let prev='';
   for(const s of STG){
-    const o=F.st[s];if(o.done)continue;let pos=cur;
-    const ok=s==='rgm'?p=>fitsRgm(id,p,O,rgmMin(F)):p=>isEmpty(id,p,O);
+    const o=F.st[s];if(o.done)continue;let pos=cur;const dd=o.des||id;
+    const ok=s==='rgm'?p=>fitsRgm(dd,p,O,rgmMin(F)):p=>isEmpty(dd,p,O);
     if(s==='rgm'&&rgmMin(F)>Math.max(cap('M'),cap('E')))return{err:'RGM is longer than a slot.',out};
     if(o.pick){
       if(ord(o.pick)<ord(cur))return{err:SN[s]+' must come after '+(prev||'now')+'.',out};
@@ -371,7 +386,7 @@ function planFor(id,F,O){
       pos=o.pick;
     }
     const need=s==='prep'?prepN(F):1;let i=0;
-    while(out[s].length<need&&i++<900){if(ok(pos))out[s].push(s==='rgm'?rgmAt(id,pos,O,rgmMin(F)):{date:pos.date,k:pos.k});pos=nextPos(pos)}
+    while(out[s].length<need&&i++<900){if(ok(pos))out[s].push(s==='rgm'?rgmAt(dd,pos,O,rgmMin(F)):{date:pos.date,k:pos.k});pos=nextPos(pos)}
     if(out[s].length<need)return{err:'No room for '+SN[s]+' in the next year.',out};
     cur=nextPos(out[s][out[s].length-1]);prev=SN[s];
   }
@@ -382,7 +397,7 @@ const sgMin=F=>F.sg.custom&&F.sg.hrs>0?Math.round(F.sg.hrs*60):null; // null = o
 const sgPartial=F=>{const m=sgMin(F);return m!=null&&m<maxCap()};
 const sgOk=(id,p,O,F)=>sgPartial(F)?fitsRgm(id,p,O,sgMin(F)):isEmpty(id,p,O);
 function planSingle(id,F,O){
-  const out={[F.kind]:[]},st=startPos(),m=sgMin(F),part=sgPartial(F),need=part?1:m==null?1:Math.ceil(m/maxCap());
+  const out={[F.kind]:[]},st=startPos(),m=sgMin(F),part=sgPartial(F),need=part?1:m==null?sgN(F.kind):Math.ceil(m/maxCap());
   let pos=st;
   if(F.sg.pick){if(ord(F.sg.pick)<ord(st))return{err:'That slot has passed.',out};if(!sgOk(id,F.sg.pick,O,F))return{err:'The picked slot does not have enough free time.',out};pos=F.sg.pick}
   let i=0;const a=out[F.kind];
@@ -398,9 +413,10 @@ const finKey=r=>{for(const s of['pres','prep','rgm'])if(r.out[s].length)return o
 function issues(p){
   const out=[];if(!dName(p.designerId))out.push('Designer removed');
   const O=occ(p.id);
-  for(const s of STG){const st=p.stages[s];if(!st||st.done)continue;for(const x of st.slots||[]){
-    const r=offReason(p.designerId,x.date,x.k);const need=s==='rgm'?rgmLen(x):cap(x.k);
-    if(r)out.push(SN[s]+': '+r+' on '+fmtD(x.date));else if(cap(x.k)-usedM(O,p.designerId,x)<need)out.push(SN[s]+': clash '+short(x))}}
+  for(const s of STG){const st=p.stages[s];if(!st||st.done)continue;const sd_=sdes(p,s);if(sd_!==p.designerId&&!dName(sd_))out.push(SN[s]+': designer removed');
+    for(const x of st.slots||[]){
+    const r=offReason(sd_,x.date,x.k);const need=s==='rgm'?rgmLen(x):cap(x.k);
+    if(r)out.push(SN[s]+': '+r+' on '+fmtD(x.date));else if(cap(x.k)-usedM(O,sd_,x)<need)out.push(SN[s]+': clash '+short(x))}}
   return[...new Set(out)];
 }
 const isComplete=p=>STG.every(s=>!p.stages[s]||p.stages[s].done);
@@ -419,13 +435,14 @@ async function saveCfg(c){if(db){try{await db.doc('config/main').set(c)}catch(e)
 function flash(m){$('#note').innerHTML='<div class="note">'+esc(m)+'</div>';clearTimeout(flash.t);flash.t=setTimeout(()=>{$('#note').innerHTML=''},7000)}
 
 /* ---------- booking state ---------- */
-const blank=()=>({designer:'',editId:null,kind:'',sg:{custom:false,hrs:0,pick:null},type:'',n:0,mode:'rgm',cal:monday(),noteAt:null,st:{rgm:{done:false,custom:false,min:0,pick:null},prep:{done:false,pick:null},pres:{done:false,pick:null}}});
+const blank=()=>({designer:'',editId:null,kind:'',sg:{custom:false,hrs:0,pick:null},type:'',n:0,mode:'rgm',cal:monday(),noteAt:null,st:{rgm:{done:false,custom:false,min:0,pick:null,des:''},prep:{done:false,pick:null,des:''},pres:{done:false,pick:null,des:''}}});
 let F=blank(),cur=null;
 function syncInputs(){
   $$('[name=ty]').forEach(r=>r.checked=r.value===F.type);
   $('#tyC').textContent='Prep '+S.cfg.cdp+' slot'+(S.cfg.cdp>1?'s':'')+' by default';$('#tyR').textContent='Prep '+S.cfg.recdp+' slot'+(S.cfg.recdp>1?'s':'')+' by default';
   $('#tyTime').hidden=!F.type;if(document.activeElement!==$('#pN'))$('#pN').value=prepN(F);
   for(const s of STG){const el=$('.stg[data-s='+s+']'),o=F.st[s];el.querySelector('[data-f=done]').checked=o.done;
+    const ds=el.querySelector('[data-f=des]');if(document.activeElement!==ds)ds.innerHTML=dOpts(o.des,'Project designer'+(F.designer?' ('+(dName(F.designer)||'')+')':''));ds.closest('.dsel').hidden=o.done;
     if(s==='rgm'){el.querySelector('[data-f=custom]').checked=o.custom;el.querySelector('.hrs').hidden=!o.custom||o.done;const h=el.querySelector('[data-f=min]');if(document.activeElement!==h)h.value=o.min||S.cfg.rgm}}
 }
 $('#tySeg').addEventListener('change',e=>{F.type=e.target.value;F.n=0;F.st.prep.pick=null;F.st.pres.pick=null;renderPlan()});
@@ -435,10 +452,12 @@ $('#stCard').addEventListener('input',e=>{
   if(f==='done'){o.done=i.checked;o.pick=null}
   if(f==='custom'){o.custom=i.checked;if(!o.min)o.min=S.cfg.rgm}
   if(f==='min')o.min=parseInt(i.value)||0;
+  if(f==='des'){o.des=i.value===F.designer?'':i.value;STG.slice(STG.indexOf(s)).forEach(x=>F.st[x].pick=null);if(!o.done)F.mode=s}
   if(F.mode!=='note'&&F.st[F.mode].done)F.mode=STG.find(x=>!F.st[x].done)||'note';
   renderPlan();
 });
 ['#pPid','#pBud','#pClient'].forEach(s=>$(s).addEventListener('input',renderPlan));
+$('#avF').addEventListener('change',renderPlan);
 $('#calDes').addEventListener('change',e=>{F.designer=e.target.value;F.noteAt=null;F.sg.pick=null;STG.forEach(s=>F.st[s].pick=null);renderPlan()});
 
 function renderPlan(){
@@ -459,11 +478,11 @@ function renderPlan(){
   const O=occ(F.editId);
   if(!S.designers.length){$('#av').innerHTML='<p class="empty">No designers yet — add them under Designers &amp; leaves.</p>';$('#calCard').hidden=true;$('#book').disabled=true;$('#bookSum').textContent='';return}
   const auto={...F,st:Object.fromEntries(STG.map(s=>[s,{...F.st[s],pick:null}]))};
-  const rows=S.designers.map(d=>({d,r:planFor(d.id,auto,O)})).sort((a,b)=>a.r.err?1:b.r.err?-1:finKey(a.r)<finKey(b.r)?-1:1);
+  const rows=S.designers.filter(d=>deptOk(d)||d.id===F.designer).map(d=>({d,r:planFor(d.id,auto,O)})).sort((a,b)=>a.r.err?1:b.r.err?-1:finKey(a.r)<finKey(b.r)?-1:1);
   const cellTxt=(r,s)=>{if(F.st[s].done)return '<span class="pill">Done</span>';const a=r.out[s];if(!a.length)return '—';
     return s==='rgm'?esc(fmtD(a[0].date)+' '+fmtT(a[0].s)):esc(a.length>1?short(a[0])+' → '+short(a[a.length-1]):short(a[0]))};
   $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+TY[F.type]+' · prep '+prepN(F)+' slot'+(prepN(F)>1?'s':'')+'</p><table class="av"><thead><tr><th>Designer</th><th>RGM</th><th>CDP prep</th><th>Presentation</th><th></th></tr></thead><tbody>'+rows.map(({d,r},i)=>
-    '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td>'+(r.err?'<td colspan="3" class="warn">'+esc(r.err)+'</td>':STG.map(s=>'<td>'+cellTxt(r,s)+'</td>').join(''))+
+    '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td>'+(r.err?'<td colspan="3" class="warn">'+esc(r.err)+'</td>':STG.map(s=>'<td>'+cellTxt(r,s)+'</td>').join(''))+
     '<td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>').join('')+'</tbody></table>';
   $('#calDes').innerHTML='<option value="">Select designer…</option>'+S.designers.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');
   if(!S.designers.some(d=>d.id===F.designer))F.designer='';
@@ -474,7 +493,7 @@ function renderPlan(){
     if(o.done){w.innerHTML='<span class="mut">Marked as done — no slot booked.</span>';continue}
     if(!cur){w.innerHTML='<span class="mut">Choose a designer to see slots.</span>';continue}
     const sl=cur.out[s];const len=s==='rgm'?hm(rgmMin(F)):s==='prep'?prepN(F)+' slot'+(prepN(F)>1?'s':''):'1 slot';
-    w.innerHTML=sl.length?'<b>'+sl.map(x=>esc(lab(x))).join('<br>')+'</b><br><span class="mut">'+len+(o.pick?' · picked by you':' · earliest free')+'</span>':'<span class="mut">—</span>';
+    w.innerHTML=sl.length?'<b>'+sl.map(x=>esc(lab(x))).join('<br>')+'</b><br><span class="mut">'+len+(o.des?' · with '+esc(dName(o.des)||''):'')+(o.pick?' · picked by you':' · earliest free')+'</span>':'<span class="mut">—</span>';
   }
   $('#book').disabled=!(cur&&!cur.err&&!dup);
   $('#bookSum').innerHTML=!F.designer?'Pick a designer from the list or the dropdown.':cur.err?'<span class="warn">'+esc(cur.err)+'</span>':
@@ -487,17 +506,20 @@ function slotLines(o,k){
   return h;
 }
 function renderCal(O){
+  const sglC=SINGLE.includes(F.kind);
+  const calId=(!sglC&&STG.includes(F.mode)&&F.st[F.mode].des)||F.designer;
+  const stD=s=>sglC?F.designer:(F.st[s]&&F.st[s].des)||F.designer;
   if(!F.designer){$('#cal').innerHTML='<p class="empty" style="grid-column:1/-1">Select a designer to see their calendar.</p>';$('#modes').innerHTML='';$('#noteEd').hidden=true;$('#calLbl').textContent='Designer calendar';return}
   const sgl=SINGLE.includes(F.kind);
-  $('#modes').innerHTML='<span class="mut">Click a slot to set:</span>'+(sgl?[F.kind]:STG.filter(s=>!F.st[s].done)).map(s=>'<button class="'+s+'" data-act="mode" data-s="'+s+'" aria-pressed="'+(F.mode===s)+'"><i class="dot"></i>'+SN[s]+(s==='prep'?' start':'')+'</button>').join('')+
+  $('#modes').innerHTML='<span class="mut">Click a slot to set:</span>'+(sgl?[F.kind]:STG.filter(s=>!F.st[s].done)).map(s=>'<button class="'+s+'" data-act="mode" data-s="'+s+'" aria-pressed="'+(F.mode===s)+'"><i class="dot"></i>'+SN[s]+(s==='prep'?' start':'')+(!sgl&&F.st[s]&&F.st[s].des?' · '+esc(dName(F.st[s].des)||''):'')+'</button>').join('')+
     '<button class="note" data-act="mode" data-s="note" aria-pressed="'+(F.mode==='note')+'">✎ Note in a slot</button>'+((sgl?F.sg.pick:STG.some(s=>F.st[s].pick))?'<button data-act="auto">Reset to earliest</button>':'');
   const days=[...Array(21)].map((_,i)=>addD(F.cal,i)),td=today(),sp=ord(startPos()),m=F.mode;
-  $('#calLbl').textContent=fmtD(days[0])+' – '+fmtD(days[20]);
-  const mine={};if(cur)for(const s in cur.out)for(const x of cur.out[s])mine[x.date+x.k]={s,x};
+  $('#calLbl').textContent=(calId!==F.designer?'Calendar of '+(dName(calId)||'')+' (for '+SN[F.mode]+') · ':'')+fmtD(days[0])+' – '+fmtD(days[20]);
+  const mine={};if(cur)for(const s in cur.out)if(stD(s)===calId)for(const x of cur.out[s])mine[x.date+x.k]={s,x};
   $('#cal').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="dh">'+d+'</div>').join('')+days.map(d=>{
     const dayOff=!!offReason(null,d);
     const cells=['M','E'].map(k=>{
-      const key=d+k,pos={date:d,k},r=offReason(F.designer,d,k),o=slotO(O,F.designer,pos),u=usedM(O,F.designer,pos),left=cap(k)-u,past=ord(pos)<sp,mn=mine[key];
+      const key=d+k,pos={date:d,k},r=offReason(calId,d,k),o=slotO(O,calId,pos),u=usedM(O,calId,pos),left=cap(k)-u,past=ord(pos)<sp,mn=mine[key];
       const attrs=' data-act="cell" data-d="'+d+'" data-k="'+k+'"';
       if(r)return '<button class="sl off" disabled><b>'+esc(r)+'</b>'+sName(k)+'</button>';
       if(past)return '<button class="sl past" disabled><b>Past</b>'+sName(k)+slotLines(o,k)+'</button>';
@@ -577,7 +599,7 @@ document.addEventListener('click',async e=>{
 async function book(btn){
   const pid=$('#pPid').value.trim();if(!pid||!F.type||!cur||cur.err)return;
   btn.disabled=true;
-  const stages={};for(const s of STG){const o=F.st[s];stages[s]={done:o.done,slots:o.done?[]:cur.out[s]};if(s==='rgm'){stages[s].min=rgmMin(F);stages[s].custom=o.custom}if(s==='prep'){stages[s].n=prepN(F);stages[s].custom=F.n>0&&F.n!==S.cfg[F.type]}}
+  const stages={};for(const s of STG){const o=F.st[s];stages[s]={done:o.done,slots:o.done?[]:cur.out[s]};if(s==='rgm'){stages[s].min=rgmMin(F);stages[s].custom=o.custom}if(s==='prep'){stages[s].n=prepN(F);stages[s].custom=F.n>0&&F.n!==S.cfg[F.type]}if(o.des&&o.des!==F.designer)stages[s].designerId=o.des}
   const old=F.editId&&S.projects.find(p=>p.id===F.editId);
   await put('projects',F.editId||uid(),{pid,type:F.type,budget:$('#pBud').value?Number($('#pBud').value):null,client:$('#pClient').value.trim(),designerId:F.designer,stages,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()});
   flash((F.editId?'Updated ':'Booked ')+pid+' ('+TY[F.type]+') with '+dName(F.designer)+'.');resetForm();
@@ -588,24 +610,24 @@ $('#kSeg').addEventListener('change',e=>{
   if(SINGLE.includes(F.kind)&&!F.designer){const pr=projOf($('#pPid').value.trim());if(pr&&dName(pr.designerId))F.designer=pr.designerId}
   renderPlan();
 });
-$('#sgCustom').addEventListener('change',e=>{F.sg.custom=e.target.checked;if(!F.sg.hrs)F.sg.hrs=maxCap()/60;F.sg.pick=null;renderPlan()});
+$('#sgCustom').addEventListener('change',e=>{F.sg.custom=e.target.checked;if(!F.sg.hrs)F.sg.hrs=sgN(F.kind)*maxCap()/60;F.sg.pick=null;renderPlan()});
 $('#sgHrs').addEventListener('input',e=>{F.sg.hrs=parseFloat(e.target.value)||0;F.sg.pick=null;renderPlan()});
 const projOf=pid=>pid&&S.projects.find(p=>p.stages&&(p.pid||'').toLowerCase()===pid.toLowerCase());
 function renderSingle(pid){
   const k=F.kind,m=sgMin(F);
   $('#sgTitle').textContent='3 · '+SN[k]+' — time required';
-  $('#sgCustom').checked=F.sg.custom;$('#sgHrsW').hidden=!F.sg.custom;if(document.activeElement!==$('#sgHrs'))$('#sgHrs').value=F.sg.hrs||maxCap()/60;
-  $('#sgHint').textContent=!F.sg.custom?'1 full slot (default).':m<maxCap()?hm(m)+' — uses part of a slot; the rest stays free.':hm(m)+' — takes '+Math.ceil(m/maxCap())+' whole slots.';
+  $('#sgCustom').checked=F.sg.custom;$('#sgHrsW').hidden=!F.sg.custom;if(document.activeElement!==$('#sgHrs'))$('#sgHrs').value=F.sg.hrs||sgN(k)*maxCap()/60;
+  $('#sgHint').textContent=!F.sg.custom?slotsTxt(sgN(k))+' (default).':m<maxCap()?hm(m)+' — uses part of a slot; the rest stays free.':hm(m)+' — takes '+Math.ceil(m/maxCap())+' whole slots.';
   $('#calCard').hidden=false;$('#cancelSg').hidden=!F.editId;$('#bookSg').textContent=F.editId?'Save changes':'Book '+SN[k];
   const dupB=S.bookings.find(b=>b.id!==F.editId&&b.stage===k&&(b.pid||'').toLowerCase()===pid.toLowerCase());
   $('#sgMsg').textContent=dupB?SN[k]+' is already booked for '+pid+(dupB.slots&&dupB.slots[0]?' ('+short(dupB.slots[0])+')':'')+'. Booking again adds a second one.':'';
   const O=occ(F.editId),pr=projOf(pid);
   if(!S.designers.length){$('#av').innerHTML='<p class="empty">No designers yet — add them under Designers &amp; leaves.</p>';$('#calCard').hidden=true;$('#bookSg').disabled=true;$('#sgSum').textContent='';return}
   const auto={...F,sg:{...F.sg,pick:null}};
-  const rows=S.designers.map(d=>({d,r:planSingle(d.id,auto,O)})).sort((a,b)=>a.r.err?1:b.r.err?-1:ord(a.r.out[k][0])<ord(b.r.out[k][0])?-1:1);
-  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+SN[k]+' · '+(F.sg.custom?hm(m):'1 slot')+(pr?' · project designer: '+esc(dName(pr.designerId)||'removed'):'')+'</p><table class="av"><thead><tr><th>Designer</th><th>Earliest '+SN[k]+'</th><th></th></tr></thead><tbody>'+rows.map(({d,r},i)=>{
+  const rows=S.designers.filter(d=>deptOk(d)||d.id===F.designer).map(d=>({d,r:planSingle(d.id,auto,O)})).sort((a,b)=>a.r.err?1:b.r.err?-1:ord(a.r.out[k][0])<ord(b.r.out[k][0])?-1:1);
+  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+SN[k]+' · '+(F.sg.custom?hm(m):slotsTxt(sgN(k)))+(pr?' · project designer: '+esc(dName(pr.designerId)||'removed'):'')+'</p><table class="av"><thead><tr><th>Designer</th><th>Earliest '+SN[k]+'</th><th></th></tr></thead><tbody>'+rows.map(({d,r},i)=>{
     const a=r.out[k];const txt=r.err?'<span class="warn">'+esc(r.err)+'</span>':esc(a.length>1?short(a[0])+' → '+short(a[a.length-1]):lab(a[0]));
-    return '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+(pr&&pr.designerId===d.id?' <span class="pill">Project designer</span>':'')+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td><td>'+txt+'</td><td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>'}).join('')+'</tbody></table>';
+    return '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(pr&&pr.designerId===d.id?' <span class="pill">Project designer</span>':'')+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td><td>'+txt+'</td><td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>'}).join('')+'</tbody></table>';
   $('#calDes').innerHTML='<option value="">Select designer…</option>'+S.designers.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');
   if(!S.designers.some(d=>d.id===F.designer))F.designer='';
   $('#calDes').value=F.designer;
@@ -634,7 +656,7 @@ function resetForm(){F=blank();['#pPid','#pBud','#pClient'].forEach(s=>$(s).valu
 function loadProject(p){
   if(!p)return;F=blank();F.kind='cdp';F.editId=p.id;F.designer=p.designerId;F.type=p.type||'cdp';
   const sp=ord(startPos());
-  for(const s of STG){const st=p.stages[s]||{};F.st[s].done=!!st.done;F.st[s].pick=!st.done&&st.slots&&st.slots[0]&&ord(st.slots[0])>=sp?{date:st.slots[0].date,k:st.slots[0].k}:null}
+  for(const s of STG){const st=p.stages[s]||{};F.st[s].done=!!st.done;F.st[s].des=st.designerId&&st.designerId!==p.designerId?st.designerId:'';F.st[s].pick=!st.done&&st.slots&&st.slots[0]&&ord(st.slots[0])>=sp?{date:st.slots[0].date,k:st.slots[0].k}:null}
   const r=p.stages.rgm||{};F.st.rgm.custom=!!r.custom;F.st.rgm.min=r.custom?r.min:0;
   const pr=p.stages.prep||{};F.n=pr.n||(pr.slots&&pr.slots.length)||0;
   F.mode=STG.find(s=>!F.st[s].done)||'note';
@@ -643,7 +665,8 @@ function loadProject(p){
 }
 
 /* ---------- team, leaves, rules ---------- */
-$('#df').addEventListener('submit',async e=>{e.preventDefault();const n=$('#dName').value.trim();if(!n)return;$('#dName').value='';await put('designers',uid(),{name:n,createdAt:Date.now()})});
+$('#df').addEventListener('submit',async e=>{e.preventDefault();const n=$('#dName').value.trim();if(!n)return;$('#dName').value='';await put('designers',uid(),{name:n,role:$('#dRole').value,dept:$('#dDept').value,createdAt:Date.now()})});
+$('#dl').addEventListener('change',async e=>{const i=e.target,f=i.dataset.df;if(!f)return;const d=S.designers.find(x=>x.id===i.dataset.id);if(!d)return;const{id:_,...rest}=d;await put('designers',d.id,{...rest,[f]:i.value})});
 $('#lf').addEventListener('submit',async e=>{
   e.preventDefault();const d=$('#lDes').value,f=$('#lFrom').value,t=$('#lTo').value||f,part=$('#lPart').value;
   if(!d||!f)return;if(t<f){flash('“To” date is before “From” date.');return}
@@ -705,7 +728,7 @@ function renderProjects(){
     return{...g,iss,due,done,first:firsts[0]||'',info};
   });
   gs=gs.filter(x=>f==='all'||(f==='done'?x.done:f==='att'?!x.done&&(x.iss.length||x.due.length):!x.done));
-  if(q)gs=gs.filter(x=>[x.pid,x.info.client,...x.projs.map(p=>dName(p.designerId)),...x.bks.map(b=>dName(b.designerId))].join(' ').toLowerCase().includes(q));
+  if(q)gs=gs.filter(x=>[x.pid,x.info.client,...x.projs.flatMap(p=>[p.designerId,...STG.map(s=>sdes(p,s))].map(dName)),...x.bks.map(b=>dName(b.designerId))].join(' ').toLowerCase().includes(q));
   gs.sort((a,b)=>a.first<b.first?-1:1);
   if(!gs.length){$('#pl').innerHTML='<p class="empty">'+(G.size?'Nothing matches this view.':'No projects yet. Book one from the first tab.')+'</p>';return}
   const chk=(col,id,s,on)=>'<label class="sw" style="margin-top:4px"><input type="checkbox" data-chk="'+col+'" data-id="'+esc(id)+'" data-s="'+s+'"'+(on?' checked':'')+'>Done</label>';
@@ -715,13 +738,14 @@ function renderProjects(){
     const projHtml=g.projs.map(p=>{
       const cell=s=>{const st=p.stages[s]||{},sl=st.slots||[];
         const len=s==='rgm'?hm(st.min||S.cfg.rgm):s==='prep'?(st.n||sl.length)+' slot'+((st.n||sl.length)>1?'s':''):'1 slot';
-        return '<div class="'+s+'"><b>'+SN[s]+'</b> <span class="mut">'+len+(st.custom?' (custom)':'')+'</span><br>'+(st.done&&!sl.length?'Done earlier':sl.length?(s==='prep'&&sl.length>1?esc(short(sl[0])+' → '+short(sl[sl.length-1])):esc(lab(sl[0]))):'—')+'<br>'+chk('done',p.id,s,st.done)+'</div>'};
+        const sd_=sdes(p,s),reSel=st.done?'':'<br><select class="re" data-re="cdp" data-id="'+esc(p.id)+'" data-s="'+s+'" aria-label="Reassign '+SN[s]+'">'+dOpts(sd_)+'</select>';
+        return '<div class="'+s+'"><b>'+SN[s]+'</b> <span class="mut">'+len+(st.custom?' (custom)':'')+(sd_!==p.designerId?' · '+esc(dName(sd_)||'removed'):'')+'</span>'+reSel+'<br>'+(st.done&&!sl.length?'Done earlier':sl.length?(s==='prep'&&sl.length>1?esc(short(sl[0])+' → '+short(sl[sl.length-1])):esc(lab(sl[0]))):'—')+'<br>'+chk('done',p.id,s,st.done)+'</div>'};
       return '<div class="mut">'+(p.type?TY[p.type]:'CDP')+' · '+esc(dName(p.designerId)||'Designer removed')+'</div><div class="st">'+STG.map(cell).join('')+'</div><div class="ac"><button class="btn sm" data-act="edit" data-id="'+esc(p.id)+'">Edit CDP</button><button class="btn danger sm" data-act="delProj" data-arm="0" data-id="'+esc(p.id)+'">Delete CDP</button></div>';
     }).join('');
     const bks=g.bks.slice().sort((a,b)=>SINGLE.indexOf(a.stage)-SINGLE.indexOf(b.stage)||((a.slots?.[0]&&b.slots?.[0]&&ord(a.slots[0])<ord(b.slots[0]))?-1:1));
     const bkHtml=bks.length?'<div class="grp"><b style="font-size:14px">Other stages</b>'+bks.map(b=>{const sl=b.slots||[];
-      return '<div class="bk '+b.stage+'"><div><b>'+SN[b.stage]+'</b> <span class="mut">'+(b.custom&&b.min?hm(b.min):'1 slot')+' · '+esc(dName(b.designerId)||'Designer removed')+'</span><br>'+(sl.length?esc(sl.length>1?short(sl[0])+' → '+short(sl[sl.length-1]):lab(sl[0])):'—')+'</div>'+
-        '<div class="ac">'+chk('bk',b.id,'',b.done)+'<button class="btn ghost sm" data-act="editBk" data-id="'+esc(b.id)+'">Edit</button><button class="btn danger sm" data-act="delBk" data-arm="0" data-id="'+esc(b.id)+'">Delete</button></div></div>'}).join('')+'</div>':'';
+      return '<div class="bk '+b.stage+'"><div><b>'+SN[b.stage]+'</b> <span class="mut">'+(b.custom&&b.min?hm(b.min):slotsTxt(b.n||sgN(b.stage)))+' · '+esc(dName(b.designerId)||'Designer removed')+'</span><br>'+(sl.length?esc(sl.length>1?short(sl[0])+' → '+short(sl[sl.length-1]):lab(sl[0])):'—')+'</div>'+
+        '<div class="ac">'+(b.done?'':'<select class="re" data-re="bk" data-id="'+esc(b.id)+'" aria-label="Reassign '+SN[b.stage]+'">'+dOpts(b.designerId)+'</select>')+chk('bk',b.id,'',b.done)+'<button class="btn ghost sm" data-act="editBk" data-id="'+esc(b.id)+'">Edit</button><button class="btn danger sm" data-act="delBk" data-arm="0" data-id="'+esc(b.id)+'">Delete</button></div></div>'}).join('')+'</div>':'';
     return '<article class="pj"><div class="hd"><h3>'+esc(g.pid)+(info.client?' · '+esc(info.client):'')+'</h3>'+status+'</div>'+(bud!=null?'<div class="mut">Budget '+esc(rs(bud))+'</div>':'')+
       projHtml+bkHtml+
       (g.iss.length&&!g.done?'<p class="warn" style="margin:10px 0 0">'+g.iss.map(esc).join(' · ')+' — use Edit to pick new slots.</p>':'')+
@@ -729,7 +753,25 @@ function renderProjects(){
       '</article>';
   }).join('');
 }
-$('#pl').addEventListener('change',async e=>{const i=e.target;
+async function reassign(el){
+  const nd=el.value,id=el.dataset.id;
+  if(el.dataset.re==='bk'){
+    const b=S.bookings.find(x=>x.id===id);if(!b||nd===b.designerId)return;
+    const O=occ(b.id),ok=(b.slots||[]).every(x=>!offReason(nd,x.date,x.k)&&cap(x.k)-usedM(O,nd,x)>=(x.s!=null?x.e-x.s:cap(x.k)));
+    if(ok&&b.slots&&b.slots.length){const{id:_,...rest}=b;await put('bookings',b.id,{...rest,designerId:nd,updatedAt:Date.now()});flash(SN[b.stage]+' for '+(b.client||b.pid)+' moved to '+dName(nd)+' — same time.');return}
+    loadBooking(b);F.designer=nd;F.sg.pick=null;renderPlan();flash(dName(nd)+' is not free at that time — choose a slot for '+SN[b.stage]+' below.');return;
+  }
+  const p=S.projects.find(x=>x.id===id),s=el.dataset.s;if(!p)return;const st=p.stages[s];if(nd===sdes(p,s))return;
+  const O=occ(p.id);
+  // the same project's other stages count too
+  const busySelf=x=>STG.some(t=>t!==s&&sdes(p,t)===nd&&!p.stages[t].done&&(p.stages[t].slots||[]).some(y=>y.date===x.date&&y.k===x.k));
+  const ok=(st.slots||[]).length&&(st.slots||[]).every(x=>!offReason(nd,x.date,x.k)&&!busySelf(x)&&cap(x.k)-usedM(O,nd,x)>=(s==='rgm'?rgmLen(x):cap(x.k)));
+  if(ok){const{id:_,...rest}=p;const stages={...p.stages};stages[s]={...st};if(nd===p.designerId)delete stages[s].designerId;else stages[s].designerId=nd;
+    await put('projects',p.id,{...rest,stages,updatedAt:Date.now()});flash(SN[s]+' for '+(p.client||p.pid)+' moved to '+dName(nd)+' — same time.');return}
+  loadProject(p);F.st[s].des=nd===F.designer?'':nd;STG.slice(STG.indexOf(s)).forEach(x=>F.st[x].pick=null);F.mode=s;renderPlan();
+  flash(dName(nd)+' is not free then — pick a new slot for '+SN[s]+' on their calendar below.');
+}
+$('#pl').addEventListener('change',async e=>{const i=e.target;if(i.dataset.re){reassign(i);return}
   if(i.dataset.chk==='bk'){const b=S.bookings.find(x=>x.id===i.dataset.id);if(!b)return;const{id:_,...rest}=b;await put('bookings',b.id,{...rest,done:i.checked});return}
   if(i.dataset.chk!=='done')return;const p=S.projects.find(x=>x.id===i.dataset.id);if(!p)return;const{id:_,...rest}=p;const st={...p.stages};st[i.dataset.s]={...st[i.dataset.s],done:i.checked};await put('projects',p.id,{...rest,stages:st})});
 $('#fq').addEventListener('input',renderProjects);$('#fs').addEventListener('change',renderProjects);
@@ -737,8 +779,9 @@ function renderTeam(){
   const td=today(),O=occ(null);
   $('#dl').innerHTML=S.designers.length?S.designers.map(d=>{
     let pos=startPos(),i=0;while(i++<400&&!isEmpty(d.id,pos,O))pos=nextPos(pos);
-    const n=S.projects.filter(p=>p.stages&&p.designerId===d.id&&!isComplete(p)).length+S.bookings.filter(b=>b.designerId===d.id&&!b.done).length;
-    return '<li><div><b>'+esc(d.name)+'</b><div class="mut">'+n+' open booking'+(n===1?'':'s')+' · next full free slot: '+esc(short(pos))+'</div></div><button class="btn danger sm" data-act="delDes" data-arm="0" data-id="'+esc(d.id)+'">Delete</button></li>';
+    const n=S.projects.filter(p=>p.stages&&STG.some(s=>p.stages[s]&&!p.stages[s].done&&sdes(p,s)===d.id)).length+S.bookings.filter(b=>b.designerId===d.id&&!b.done).length;
+    const sel=(f,opts)=>'<select class="re" data-df="'+f+'" data-id="'+esc(d.id)+'" aria-label="'+f+'"><option value="">'+(f==='role'?'Role…':'Sub-dept…')+'</option>'+opts.map(o=>'<option'+(d[f]===o?' selected':'')+'>'+o+'</option>').join('')+'</select>';
+    return '<li><div><b>'+esc(d.name)+'</b>'+dTag(d.id)+'<div class="mut">'+n+' open booking'+(n===1?'':'s')+' · next full free slot: '+esc(short(pos))+'</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+sel('role',['SID/ID','DA/DE','AID'])+sel('dept',['NET','MILESTONE','BOTH'])+'<button class="btn danger sm" data-act="delDes" data-arm="0" data-id="'+esc(d.id)+'">Delete</button></div></li>';
   }).join(''):'<li class="empty" style="display:block">No designers yet — add the first one above.</li>';
   const lv=S.leaves.filter(l=>l.to>=td).sort((a,b)=>a.from<b.from?-1:1);const pn={M:' (morning)',E:' (evening)'};
   $('#ll').innerHTML=lv.length?lv.map(l=>'<li><div><b>'+esc(dName(l.designerId)||'Removed designer')+'</b><div class="mut">'+esc(fmtD(l.from))+(l.to!==l.from?' – '+esc(fmtD(l.to)):'')+(pn[l.part]||'')+(l.reason?' · '+esc(l.reason):'')+'</div></div><button class="btn danger sm" data-act="delLeave" data-arm="0" data-id="'+esc(l.id)+'">Remove</button></li>').join(''):'<li class="mut" style="display:block">No upcoming leaves.</li>';
@@ -761,7 +804,7 @@ async function exportData(a){
   }else{
     const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
     const rows=[['PID','Client','Budget','Booking','Type','Stage','Designer','Date','Day','Slot','Start','End','Minutes','Done']];
-    const add=(r,st,x,done)=>rows.push([r.pid,r.client,r.budget,r.stages?'CDP package':'Single stage',r.type?TY[r.type]:'',SN[st],dName(r.designerId)||'Removed designer',x?x.date:'',x?DAYS[dow(x.date)]:'',x?(x.k==='M'?'Morning':'Evening'):'',x?fmtT(x.s??SL(x.k)[0]):'',x?fmtT(x.e??SL(x.k)[1]):'',x?(x.s!=null?x.e-x.s:cap(x.k)):'',done?'Yes':'No']);
+    const add=(r,st,x,done)=>rows.push([r.pid,r.client,r.budget,r.stages?'CDP package':'Single stage',r.type?TY[r.type]:'',SN[st],dName(r.stages?sdes(r,st):r.designerId)||'Removed designer',x?x.date:'',x?DAYS[dow(x.date)]:'',x?(x.k==='M'?'Morning':'Evening'):'',x?fmtT(x.s??SL(x.k)[0]):'',x?fmtT(x.e??SL(x.k)[1]):'',x?(x.s!=null?x.e-x.s:cap(x.k)):'',done?'Yes':'No']);
     for(const p of S.projects.filter(p=>p.stages))for(const st of STG){const g=p.stages[st];if(!g)continue;if(!g.slots||!g.slots.length)add(p,st,null,g.done);else g.slots.forEach(x=>add(p,st,x,g.done))}
     for(const b of S.bookings)(b.slots||[]).forEach(x=>add(b,b.stage,x,b.done));
     for(const l of S.leaves)rows.push(['','','','Leave','',l.part&&l.part!=='all'?(l.part==='M'?'Morning leave':'Evening leave'):'Full-day leave',dName(l.designerId)||'Removed designer',l.from+(l.to!==l.from?' to '+l.to:''),'','','','','',l.reason||'']);
