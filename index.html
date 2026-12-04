@@ -350,7 +350,6 @@ body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=
 <div id="dlg" class="dlgbg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row" id="dlgA"></div></div></div>
 <div id="gate"><div class="gc"><h1>CDP planner</h1><p id="gMsg">Loading…</p>
   <button class="btn" id="gIn" type="button" hidden style="width:100%">Sign in with Google</button>
-  <button class="btn ghost" id="gMs" type="button" hidden style="width:100%;margin-top:10px">Sign in with Microsoft</button>
   <button class="btn ghost" id="gOut" type="button" hidden style="width:100%;margin-top:10px">Use a different Google account</button></div></div>
 
 <script>
@@ -1219,16 +1218,13 @@ const firebaseConfig = {
   measurementId: "G-KWGNVY22CL"
 };
 const OWNER='aakash.ext.05@gmail.com';
-// Microsoft sign-in: 'consumers' = personal Microsoft accounts (Outlook/Hotmail/Live) only;
-// or your company's Microsoft 365 tenant ID (from Microsoft Entra → Overview) for work accounts only.
-const MS_TENANT='consumers';
 // =====================================================================================================
 const V='10.12.2';
-const gate=document.getElementById('gate'),gMsg=document.getElementById('gMsg'),gIn=document.getElementById('gIn'),gMs=document.getElementById('gMs'),gOut=document.getElementById('gOut');
-const show=(m,signin,other)=>{gate.hidden=false;gMsg.textContent=m;gIn.hidden=!signin;gMs.hidden=!signin;gOut.hidden=!other};
+const gate=document.getElementById('gate'),gMsg=document.getElementById('gMsg'),gIn=document.getElementById('gIn'),gOut=document.getElementById('gOut');
+const show=(m,signin,other)=>{gate.hidden=false;gMsg.textContent=m;gIn.hidden=!signin;gOut.hidden=!other};
 try{
   const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-  const {getAuth,GoogleAuthProvider,OAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
   const {initializeFirestore,doc,collection,setDoc,deleteDoc,onSnapshot,writeBatch}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
   const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=initializeFirestore(app,{ignoreUndefinedProperties:true});
   const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
@@ -1238,15 +1234,13 @@ try{
   const accRef=doc(fs,'access/team');
   window.FBAPI={signOut:()=>signOut(auth),setAccess:a=>setDoc(accRef,a)};
   const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
-  const ms=new OAuthProvider('microsoft.com');ms.setCustomParameters({prompt:'select_account',tenant:MS_TENANT});
   const signIn=async(pv,name)=>{try{await signInWithPopup(auth,pv)}catch(e){
     if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){signInWithRedirect(auth,pv);return}
     if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return;
     const why=e.code==='auth/unauthorized-domain'?' — add this website address under Firebase → Authentication → Settings → Authorized domains.':
-      e.code==='auth/account-exists-with-different-credential'?' — this email already signs in another way (probably Google). Use that button instead.':
       e.code==='auth/operation-not-allowed'?' — '+name+' sign-in is not switched on in Firebase yet (Authentication → Sign-in method).':'';
     show(name+' sign-in failed: '+(e.code||e.message)+why,true,false)}};
-  gIn.onclick=()=>signIn(provider,'Google');gMs.onclick=()=>signIn(ms,'Microsoft');
+  gIn.onclick=()=>signIn(provider,'Google');
   gOut.onclick=()=>signOut(auth);
   let unsub=null,live=false;
   onAuthStateChanged(auth,user=>{
