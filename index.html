@@ -27,6 +27,18 @@ h1{font-size:clamp(32px,5vw,46px)}h2{font-size:21px;margin-bottom:12px}h3{font-s
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 section[hidden],[hidden]{display:none!important}
 .flow{max-width:860px}
+.wk .sb{border-radius:7px;padding:2px;margin-bottom:3px;cursor:pointer}
+.wk .sb:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.wk .sb.over{outline:2px dashed var(--acc);outline-offset:1px;background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.wk{table-layout:fixed;min-width:1180px}.wk th.dn{width:170px}.wk .blk{white-space:normal;overflow:visible;line-height:1.3;padding:3px 6px}.wk .fr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk .blk[draggable=true]{cursor:grab}.wk .blk{margin-bottom:2px}
+.wk .nb{display:block;font-size:12px;font-style:italic;padding:2px 6px;border-radius:6px;white-space:normal}
+.wk .nb.bl{background:repeating-linear-gradient(135deg,var(--off) 0 6px,transparent 6px 10px);font-style:normal;font-weight:600}
+.dlgbg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.dlg{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:480px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.dlg h3{margin-bottom:10px}.dlg p{margin:6px 0}.dlg .row{margin-top:14px;justify-content:flex-end}.dlg .row>*{flex:0 0 auto}
+.dlg ul{margin:6px 0;padding-left:18px;font-size:14px}
+body.ro .wk .sb{cursor:default}
 #gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
 #gate .gc{max-width:420px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
 #gate .gc h1{color:var(--acc);margin-bottom:8px}
@@ -129,7 +141,20 @@ table{border-collapse:collapse;width:100%}
 .sl.part{background:linear-gradient(90deg,color-mix(in srgb,var(--rgm) 14%,var(--panel)) 0 38%,var(--bg) 38%)}
 .sl.notable{border-style:dashed}
 .modes button.note{--c:var(--acc)}
-.im{--c:#2f8f83}.dem1p{--c:#b5654a}.dem1{--c:#7a5bb5}.dem2p{--c:#5a7f9a}.dem2{--c:#6f7f2a}.cm{--c:#a0522d}
+.im{--c:#2f8f83}.dem1p{--c:#b5654a}.dem1{--c:#7a5bb5}.dem2p{--c:#5a7f9a}.dem2{--c:#6f7f2a}.cm{--c:#a0522d}.vrmp{--c:#9a7b45}.vrm{--c:#b8860b}.dem3p{--c:#5f86b0}.dem3{--c:#2e5e8e}.hotop{--c:#9a6b96}.hoto{--c:#6d3b6a}.qa3p{--c:#6f9a6f}.qa3{--c:#3f6b3f}.pkop{--c:#b06a6a}.pko{--c:#7a2e2e}
+.sec{font:600 13px Inter,sans-serif;color:var(--mut);margin:14px 0 6px;letter-spacing:.02em}
+.sales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sales>div{border-left:4px solid var(--c);padding:2px 0 2px 10px;font-size:14px}
+.msg{border-left:4px solid var(--c);padding:6px 0 6px 10px;margin-top:8px}
+.msg .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.mr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;padding:3px 0;font-size:14px}
+.ed{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.ed input[type=date]{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+.ed select{width:auto;min-height:36px;padding:4px 6px;font-size:13px;max-width:200px}
+.ed .sw{margin:0}
+.unb{color:var(--mut);font-size:14px}
+body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=editPair]{pointer-events:none;opacity:.7}
+@media(max-width:760px){.sales{grid-template-columns:minmax(0,1fr)}.mr{grid-template-columns:minmax(0,1fr)}}
 .seg.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg label .dot{margin-right:6px}
 .grp{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
@@ -175,11 +200,14 @@ table{border-collapse:collapse;width:100%}
     <div class="seg k3" id="kSeg">
      <label><input type="radio" name="kd" value="cdp"><i class="dot" style="background:var(--prep)"></i>CDP package<small>RGM → prep → presentation</small></label>
      <label class="im"><input type="radio" name="kd" value="im"><i class="dot"></i>IM visit<small>1 slot</small></label>
-     <label class="dem1p"><input type="radio" name="kd" value="dem1p"><i class="dot"></i>DEM1 prep<small>2 slots</small></label>
-     <label class="dem1"><input type="radio" name="kd" value="dem1"><i class="dot"></i>DEM1<small>1 slot</small></label>
-     <label class="dem2p"><input type="radio" name="kd" value="dem2p"><i class="dot"></i>DEM2 prep<small>1 slot</small></label>
-     <label class="dem2"><input type="radio" name="kd" value="dem2"><i class="dot"></i>DEM2<small>1 slot</small></label>
+     <label class="dem1"><input type="radio" name="kd" value="dem1"><i class="dot"></i>DEM1<small>prep 2 + 1 slot</small></label>
+     <label class="dem2"><input type="radio" name="kd" value="dem2"><i class="dot"></i>DEM2<small>prep 1 + 1 slot</small></label>
      <label class="cm"><input type="radio" name="kd" value="cm"><i class="dot"></i>CM<small>1 slot</small></label>
+     <label class="vrm"><input type="radio" name="kd" value="vrm"><i class="dot"></i>VRM Quote<small>prep 1 + 1 slot</small></label>
+     <label class="dem3"><input type="radio" name="kd" value="dem3"><i class="dot"></i>DEM3<small>prep 1 + 1 slot</small></label>
+     <label class="hoto"><input type="radio" name="kd" value="hoto"><i class="dot"></i>HOTO VL<small>prep 1 + 1 slot</small></label>
+     <label class="qa3"><input type="radio" name="kd" value="qa3"><i class="dot"></i>3DQA<small>prep 1 + 1 slot</small></label>
+     <label class="pko"><input type="radio" name="kd" value="pko"><i class="dot"></i>PKO<small>prep 1 + 1 slot</small></label>
     </div>
    </div>
    <div class="card" id="sgCard" hidden>
@@ -188,6 +216,18 @@ table{border-collapse:collapse;width:100%}
     <span class="hrs" id="sgHrsW" hidden><input type="number" id="sgHrs" min="0.5" step="0.5" aria-label="Hours"> hours</span>
     <p class="mut" id="sgHint" style="margin:6px 0 0"></p>
     <p class="warn" id="sgMsg" style="margin:8px 0 0"></p>
+   </div>
+   <div class="card" id="prCard" hidden>
+    <h2 id="prTitle">3 · Prep and meeting</h2>
+    <div class="stg" data-pp="p"><div class="nm"><i class="dot"></i><span class="pn"></span></div>
+     <label class="sw"><input type="checkbox" data-f="done">Already done</label>
+     <span class="hrs" data-w="n"><input type="number" data-f="n" min="1" step="1" aria-label="Prep slots"> slot(s) of 4 h</span>
+     <label class="dsel">Designer <select data-f="des" aria-label="Designer for prep"></select></label><div class="when"></div></div>
+    <div class="stg" data-pp="m"><div class="nm"><i class="dot"></i><span class="pn"></span></div>
+     <label class="sw"><input type="checkbox" data-f="done">Already done</label><label class="sw"><input type="checkbox" data-f="custom">Custom time</label>
+     <span class="hrs" data-w="hrs" hidden><input type="number" data-f="hrs" min="0.5" step="0.5" aria-label="Meeting hours"> hours</span>
+     <label class="dsel">Designer <select data-f="des" aria-label="Designer for meeting"></select></label><div class="when"></div></div>
+    <p class="warn" id="prMsg" style="margin:8px 0 0"></p>
    </div>
    <div class="card" id="tyCard" hidden>
     <h2>3 · New CDP or Re-CDP?</h2>
@@ -232,7 +272,7 @@ table{border-collapse:collapse;width:100%}
 <section id="week" hidden>
   <div class="bar"><span class="lbl" id="wkLbl"></span>
     <button class="btn ghost sm" data-act="wk" data-n="-7">‹ Previous</button><button class="btn ghost sm" data-act="wk" data-n="0">This week</button><button class="btn ghost sm" data-act="wk" data-n="7">Next ›</button></div>
-  <div class="legend"><span class="rgm"><i class="dot"></i>RGM</span><span class="prep"><i class="dot"></i>CDP prep</span><span class="pres"><i class="dot"></i>Presentation</span><span class="im"><i class="dot"></i>IM visit</span><span class="dem1p"><i class="dot"></i>DEM1 prep</span><span class="dem1"><i class="dot"></i>DEM1</span><span class="dem2p"><i class="dot"></i>DEM2 prep</span><span class="dem2"><i class="dot"></i>DEM2</span><span class="cm"><i class="dot"></i>CM</span><span class="mut">M = morning, E = evening · italic = note · hatched = off, holiday or leave</span></div>
+  <div class="legend"><span class="rgm"><i class="dot"></i>RGM</span><span class="prep"><i class="dot"></i>CDP prep</span><span class="pres"><i class="dot"></i>Presentation</span><span class="im"><i class="dot"></i>IM visit</span><span class="dem1p"><i class="dot"></i>DEM1 prep</span><span class="dem1"><i class="dot"></i>DEM1</span><span class="dem2p"><i class="dot"></i>DEM2 prep</span><span class="dem2"><i class="dot"></i>DEM2</span><span class="cm"><i class="dot"></i>CM</span><span class="vrm"><i class="dot"></i>VRM Quote</span><span class="dem3"><i class="dot"></i>DEM3</span><span class="hoto"><i class="dot"></i>HOTO VL</span><span class="qa3"><i class="dot"></i>3DQA</span><span class="pko"><i class="dot"></i>PKO</span><span class="mut">(prep shown in a lighter shade)</span><span class="mut">M = morning, E = evening · italic = note · hatched = off, holiday, leave or blocked · click a slot to add a note or block time · drag a booking to move it</span></div>
   <div class="scroll" id="wkW"></div>
 </section>
 
@@ -307,6 +347,7 @@ table{border-collapse:collapse;width:100%}
   </div>
 </section>
 </div></main>
+<div id="dlg" class="dlgbg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row" id="dlgA"></div></div></div>
 <div id="gate"><div class="gc"><h1>CDP planner</h1><p id="gMsg">Loading…</p>
   <button class="btn" id="gIn" type="button" hidden style="width:100%">Sign in with Google</button>
   <button class="btn ghost" id="gOut" type="button" hidden style="width:100%;margin-top:10px">Use a different Google account</button></div></div>
@@ -317,9 +358,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={v:3,mS:630,mE:870,eS:900,eE:1140,off:[1],holidays:[],workdays:[],rgm:90,cdp:2,recdp:1};
 const S={designers:[],leaves:[],projects:[],bookings:[],notes:[],cfg:{...DEF}};
-const STG=['rgm','prep','pres'],SINGLE=['im','dem1p','dem1','dem2p','dem2','cm'],TY={cdp:'New CDP',recdp:'Re-CDP'};
-const SN={rgm:'RGM',prep:'CDP prep',pres:'Presentation',im:'IM visit',dem1p:'DEM1 prep',dem1:'DEM1',dem2p:'DEM2 prep',dem2:'DEM2',cm:'CM'};
-const SGN={dem1p:2}; // default whole slots per single stage (others 1)
+const STG=['rgm','prep','pres'],TY={cdp:'New CDP',recdp:'Re-CDP'};
+// Milestone journey: p = default prep slots (0 = no prep). Each prep + meeting is booked and edited as a pair.
+const MS=[{k:'im',n:'IM visit',p:0},{k:'dem1',n:'DEM1',p:2},{k:'dem2',n:'DEM2',p:1},{k:'cm',n:'CM',p:0},{k:'vrm',n:'VRM Quote',p:1},{k:'dem3',n:'DEM3',p:1},{k:'hoto',n:'HOTO VL',p:1},{k:'qa3',n:'3DQA',p:1},{k:'pko',n:'PKO',p:1}];
+const PAIR=Object.fromEntries(MS.filter(m=>m.p).map(m=>[m.k,m.p])),SOLO=MS.filter(m=>!m.p).map(m=>m.k);
+const SINGLE=MS.flatMap(m=>m.p?[m.k+'p',m.k]:[m.k]);
+const pairOf=st=>PAIR[st]?st:(st.endsWith('p')&&PAIR[st.slice(0,-1)])?st.slice(0,-1):null;
+const SN={rgm:'RGM',prep:'CDP prep',pres:'Presentation'};MS.forEach(m=>{SN[m.k]=m.n;if(m.p)SN[m.k+'p']=m.n+' prep'});
+const SGN=Object.fromEntries(MS.filter(m=>m.p).map(m=>[m.k+'p',m.p])); // default whole slots per single stage (others 1)
 const sgN=k=>SGN[k]||1,slotsTxt=n=>n+' slot'+(n>1?'s':'');
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 let db=null,wk=null;
@@ -336,6 +382,7 @@ const hm=m=>{const h=Math.floor(m/60),r=m%60;return(h?h+' h':'')+(h&&r?' ':'')+(
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const dName=id=>(S.designers.find(d=>d.id===id)||{}).name;
 const dTag=id=>{const d=S.designers.find(d=>d.id===id);return d&&(d.role||d.dept)?'<span class="tag">'+esc([d.role,d.dept].filter(Boolean).join(' · '))+'</span>':''};
+const cname=p=>(p.client||'').trim()||p.pid||'';
 const sdes=(p,s)=>(p.stages&&p.stages[s]&&p.stages[s].designerId)||p.designerId; // stage designer (falls back to project designer)
 const dOpts=(sel,first)=>(first!=null?'<option value="">'+esc(first)+'</option>':'')+S.designers.map(d=>'<option value="'+esc(d.id)+'"'+(d.id===sel?' selected':'')+'>'+esc(d.name)+'</option>').join('');
 const deptOk=d=>{const f=$('#avF').value;return !f||!d.dept||d.dept===f||d.dept==='BOTH'};
@@ -368,10 +415,11 @@ function occ(skip){
   return O;
 }
 const slotO=(O,id,p)=>O.get(id+'|'+p.date+p.k);
-const usedM=(O,id,p)=>{const o=slotO(O,id,p);return !o?0:o.note?cap(p.k):Math.min(o.used,cap(p.k))};
+const blocks=n=>n&&n.block!==false;
+const usedM=(O,id,p)=>{const o=slotO(O,id,p);return !o?0:blocks(o.note)?cap(p.k):Math.min(o.used,cap(p.k))};
 const isEmpty=(id,p,O)=>!offReason(id,p.date,p.k)&&usedM(O,id,p)===0;
 const fitsRgm=(id,p,O,m)=>!offReason(id,p.date,p.k)&&cap(p.k)-usedM(O,id,p)>=m;
-const rgmAt=(id,p,O,m)=>{const o=slotO(O,id,p),s=SL(p.k)[0]+(o?o.used:0);return{date:p.date,k:p.k,s,e:s+m}};
+const rgmAt=(id,p,O,m)=>{const o=slotO(O,id,p),s=SL(p.k)[0]+(o?Math.min(o.used,cap(p.k)):0);return{date:p.date,k:p.k,s,e:s+m}};
 const prepN=F=>F.n>0?Math.round(F.n):(S.cfg[F.type]||2);
 const rgmMin=F=>F.st.rgm.custom&&F.st.rgm.min>0?F.st.rgm.min:S.cfg.rgm;
 function planFor(id,F,O){
@@ -405,9 +453,32 @@ function planSingle(id,F,O){
   if(a.length<need)return{err:'No free slot in the next year.',out};
   return{out};
 }
+const prMin=F=>{const M=F.pr&&F.pr[F.kind];return M&&M.custom&&M.hrs>0?Math.round(M.hrs*60):null};
+const prPartial=F=>{const m=prMin(F);return m!=null&&m<maxCap()};
+const prepCount=F=>{const P=F.pr[F.kind+'p'];return P.n>0?Math.round(P.n):PAIR[F.kind]};
+function planPair(id,F,O){
+  const k=F.kind,pk=k+'p',out={[pk]:[],[k]:[]},P=F.pr[pk],M=F.pr[k];let cur=startPos();
+  const full=p=>({date:p.date,k:p.k,s:SL(p.k)[0],e:SL(p.k)[1]});
+  if(!P.done){const dd=P.des||id,need=prepCount(F);let pos=cur;
+    if(P.pick){if(ord(P.pick)<ord(cur))return{err:'That slot has passed.',out};if(!isEmpty(dd,P.pick,O))return{err:'The slot picked for '+SN[pk]+' is not free.',out};pos=P.pick}
+    let i=0;while(out[pk].length<need&&i++<900){if(isEmpty(dd,pos,O))out[pk].push(full(pos));pos=nextPos(pos)}
+    if(out[pk].length<need)return{err:'No room for '+SN[pk]+' in the next year.',out};
+    cur=nextPos(out[pk][out[pk].length-1])}
+  if(!M.done){const dd=M.des||id,m=prMin(F),part=prPartial(F),need=part?1:m==null?1:Math.ceil(m/maxCap());
+    const ok=p=>part?fitsRgm(dd,p,O,m):isEmpty(dd,p,O);let pos=cur;
+    if(M.pick){if(ord(M.pick)<ord(cur))return{err:SN[k]+' must come after '+(P.done?'now':SN[pk])+'.',out};if(!ok(M.pick))return{err:'The slot picked for '+SN[k]+' is not free.',out};pos=M.pick}
+    let i=0;while(out[k].length<need&&i++<900){if(ok(pos))out[k].push(part?rgmAt(dd,pos,O,m):full(pos));pos=nextPos(pos)}
+    if(out[k].length<need)return{err:'No room for '+SN[k]+' in the next year.',out}}
+  return{out};
+}
 const bkIssues=b=>{const out=[];if(!dName(b.designerId))out.push('Designer removed');if(b.done)return out;const O=occ(b.id);
   for(const x of b.slots||[]){const r=offReason(b.designerId,x.date,x.k),need=x.s!=null?x.e-x.s:cap(x.k);if(r)out.push(r+' on '+fmtD(x.date));else if(cap(x.k)-usedM(O,b.designerId,x)<need)out.push('Clash '+short(x))}
+  const po=pairOrder(b);if(po)out.push(po);
   return[...new Set(out)]};
+const pairOrder=b=>{const k=pairOf(b.stage);if(!k||b.done||!(b.slots||[]).length)return '';
+  const other=S.bookings.filter(x=>samePid(x.pid,b.pid)&&x.stage===(b.stage===k?k+'p':k)&&!x.done&&(x.slots||[]).length);
+  if(b.stage===k){const pe=other.map(x=>ord(x.slots[x.slots.length-1])).sort().pop();return pe&&pe>=ord(b.slots[0])?'prep is not before the meeting':''}
+  return '';};
 const bkPast=b=>!b.done&&b.slots&&b.slots.length&&ord(b.slots[b.slots.length-1])<ord(startPos());
 const finKey=r=>{for(const s of['pres','prep','rgm'])if(r.out[s].length)return ord(r.out[s][r.out[s].length-1]);return ''};
 function issues(p){
@@ -417,6 +488,7 @@ function issues(p){
     for(const x of st.slots||[]){
     const r=offReason(sd_,x.date,x.k);const need=s==='rgm'?rgmLen(x):cap(x.k);
     if(r)out.push(SN[s]+': '+r+' on '+fmtD(x.date));else if(cap(x.k)-usedM(O,sd_,x)<need)out.push(SN[s]+': clash '+short(x))}}
+  for(let i=1;i<STG.length;i++){const a=p.stages[STG[i-1]],b=p.stages[STG[i]];if(a&&b&&!a.done&&!b.done&&(a.slots||[]).length&&(b.slots||[]).length&&ord(a.slots[a.slots.length-1])>=ord(b.slots[0]))out.push(SN[STG[i]]+' is not after '+SN[STG[i-1]])}
   return[...new Set(out)];
 }
 const isComplete=p=>STG.every(s=>!p.stages[s]||p.stages[s].done);
@@ -435,7 +507,7 @@ async function saveCfg(c){if(db){try{await db.doc('config/main').set(c)}catch(e)
 function flash(m){$('#note').innerHTML='<div class="note">'+esc(m)+'</div>';clearTimeout(flash.t);flash.t=setTimeout(()=>{$('#note').innerHTML=''},7000)}
 
 /* ---------- booking state ---------- */
-const blank=()=>({designer:'',editId:null,kind:'',sg:{custom:false,hrs:0,pick:null},type:'',n:0,mode:'rgm',cal:monday(),noteAt:null,st:{rgm:{done:false,custom:false,min:0,pick:null,des:''},prep:{done:false,pick:null,des:''},pres:{done:false,pick:null,des:''}}});
+const blank=()=>({designer:'',editId:null,kind:'',sg:{custom:false,hrs:0,pick:null},pr:null,prIds:{},type:'',n:0,mode:'rgm',cal:monday(),noteAt:null,st:{rgm:{done:false,custom:false,min:0,pick:null,des:''},prep:{done:false,pick:null,des:''},pres:{done:false,pick:null,des:''}}});
 let F=blank(),cur=null;
 function syncInputs(){
   $$('[name=ty]').forEach(r=>r.checked=r.value===F.type);
@@ -452,24 +524,26 @@ $('#stCard').addEventListener('input',e=>{
   if(f==='done'){o.done=i.checked;o.pick=null}
   if(f==='custom'){o.custom=i.checked;if(!o.min)o.min=S.cfg.rgm}
   if(f==='min')o.min=parseInt(i.value)||0;
-  if(f==='des'){o.des=i.value===F.designer?'':i.value;STG.slice(STG.indexOf(s)).forEach(x=>F.st[x].pick=null);if(!o.done)F.mode=s}
+  if(f==='des'){o.des=i.value===F.designer?'':i.value;const nd=o.des||F.designer,O=occ(F.editId);
+    const okP=o.pick&&(s==='rgm'?fitsRgm(nd,o.pick,O,rgmMin(F)):isEmpty(nd,o.pick,O));if(!okP)STG.slice(STG.indexOf(s)).forEach(x=>F.st[x].pick=null);if(!o.done)F.mode=s}
   if(F.mode!=='note'&&F.st[F.mode].done)F.mode=STG.find(x=>!F.st[x].done)||'note';
   renderPlan();
 });
 ['#pPid','#pBud','#pClient'].forEach(s=>$(s).addEventListener('input',renderPlan));
 $('#avF').addEventListener('change',renderPlan);
-$('#calDes').addEventListener('change',e=>{F.designer=e.target.value;F.noteAt=null;F.sg.pick=null;STG.forEach(s=>F.st[s].pick=null);renderPlan()});
+$('#calDes').addEventListener('change',e=>{F.designer=e.target.value;F.noteAt=null;F.sg.pick=null;clearPrPicks();STG.forEach(s=>F.st[s].pick=null);renderPlan()});
 
 function renderPlan(){
   const pid=$('#pPid').value.trim();
   const dup=pid&&F.kind==='cdp'&&S.projects.find(p=>p.stages&&p.id!==F.editId&&(p.pid||'').toLowerCase()===pid.toLowerCase());
   $('#pidMsg').textContent=dup?'PID '+pid+' is already booked with '+(dName(dup.designerId)||'a removed designer')+' — edit it from the Projects tab.':'';
   $('#kCard').hidden=!pid;$$('[name=kd]').forEach(r=>r.checked=r.value===F.kind);
-  const single=SINGLE.includes(F.kind);
-  $('#tyCard').hidden=!pid||F.kind!=='cdp';$('#sgCard').hidden=!pid||!single;
-  const ready=!!pid&&(single||(F.kind==='cdp'&&!!F.type));
-  $('#avCard').hidden=!ready;$('#bookCard').hidden=!ready;$('#bkCdp').hidden=single;$('#bkSg').hidden=!single;
-  $('#desTitle').textContent=(single?'4':'5')+' · Select designer';$('#bookTitle').textContent=(single?'5':'6')+' · Book';
+  const single=SOLO.includes(F.kind),pair=!!PAIR[F.kind],ms=single||pair;
+  $('#tyCard').hidden=!pid||F.kind!=='cdp';$('#sgCard').hidden=!pid||!single;$('#prCard').hidden=!pid||!pair;
+  const ready=!!pid&&(ms||(F.kind==='cdp'&&!!F.type));
+  $('#avCard').hidden=!ready;$('#bookCard').hidden=!ready;$('#bkCdp').hidden=ms;$('#bkSg').hidden=!ms;
+  $('#desTitle').textContent=(ms?'4':'5')+' · Select designer';$('#bookTitle').textContent=(ms?'5':'6')+' · Book';
+  if(pid&&pair){$('#stCard').hidden=true;$('#pidMsg').textContent='';$('#fTitle').textContent=F.editId?'1 · Editing '+SN[F.kind]:'1 · Project';return renderPair(pid)}
   if(pid&&single){$('#stCard').hidden=true;$('#pidMsg').textContent='';$('#fTitle').textContent=F.editId?'1 · Editing booking':'1 · Project';return renderSingle(pid)}
   const on=!!pid&&F.kind==='cdp'&&!!F.type;$('#stCard').hidden=!on;$('#calCard').hidden=!on;
   $('#fTitle').textContent=F.editId?'1 · Editing project':'1 · Project';$('#cancelEdit').hidden=!F.editId;$('#book').textContent=F.editId?'Save changes':'Book project';
@@ -501,18 +575,19 @@ function renderPlan(){
 }
 function slotLines(o,k){
   let h='';if(!o)return h;
-  for(const it of o.items)h+='<span class="u">'+esc(it.p.pid)+' · '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)+'–'+fmtT(it.x.e)):'')+'</span>';
-  if(o.note)h+='<span class="nt">✎ '+esc(o.note.text)+'</span>';
+  for(const it of o.items)h+='<span class="u" title="PID '+esc(it.p.pid)+'">'+esc(cname(it.p))+' · '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)+'–'+fmtT(it.x.e)):'')+'</span>';
+  if(o.note)h+='<span class="nt">'+(blocks(o.note)?'⛔ ':'✎ ')+esc(o.note.text)+'</span>';
   return h;
 }
 function renderCal(O){
-  const sglC=SINGLE.includes(F.kind);
-  const calId=(!sglC&&STG.includes(F.mode)&&F.st[F.mode].des)||F.designer;
-  const stD=s=>sglC?F.designer:(F.st[s]&&F.st[s].des)||F.designer;
+  const isS=SOLO.includes(F.kind),isP=!!PAIR[F.kind];
+  const parts=isS?[F.kind]:isP?[F.kind+'p',F.kind].filter(x=>!F.pr[x].done):STG.filter(x=>!F.st[x].done);
+  const stD=x=>isS?F.designer:isP?((F.pr[x]&&F.pr[x].des)||F.designer):((F.st[x]&&F.st[x].des)||F.designer);
+  const calId=(parts.includes(F.mode)&&stD(F.mode))||F.designer;
   if(!F.designer){$('#cal').innerHTML='<p class="empty" style="grid-column:1/-1">Select a designer to see their calendar.</p>';$('#modes').innerHTML='';$('#noteEd').hidden=true;$('#calLbl').textContent='Designer calendar';return}
-  const sgl=SINGLE.includes(F.kind);
-  $('#modes').innerHTML='<span class="mut">Click a slot to set:</span>'+(sgl?[F.kind]:STG.filter(s=>!F.st[s].done)).map(s=>'<button class="'+s+'" data-act="mode" data-s="'+s+'" aria-pressed="'+(F.mode===s)+'"><i class="dot"></i>'+SN[s]+(s==='prep'?' start':'')+(!sgl&&F.st[s]&&F.st[s].des?' · '+esc(dName(F.st[s].des)||''):'')+'</button>').join('')+
-    '<button class="note" data-act="mode" data-s="note" aria-pressed="'+(F.mode==='note')+'">✎ Note in a slot</button>'+((sgl?F.sg.pick:STG.some(s=>F.st[s].pick))?'<button data-act="auto">Reset to earliest</button>':'');
+  const anyPick=isS?F.sg.pick:isP?parts.some(x=>F.pr[x].pick):STG.some(x=>F.st[x].pick);
+  $('#modes').innerHTML='<span class="mut">Click a slot to set:</span>'+parts.map(s=>'<button class="'+s+'" data-act="mode" data-s="'+s+'" aria-pressed="'+(F.mode===s)+'"><i class="dot"></i>'+SN[s]+((s==='prep'||(isP&&s.endsWith('p')))?' start':'')+(stD(s)!==F.designer?' · '+esc(dName(stD(s))||''):'')+'</button>').join('')+
+    '<button class="note" data-act="mode" data-s="note" aria-pressed="'+(F.mode==='note')+'">✎ Note in a slot</button>'+(anyPick?'<button data-act="auto">Reset to earliest</button>':'');
   const days=[...Array(21)].map((_,i)=>addD(F.cal,i)),td=today(),sp=ord(startPos()),m=F.mode;
   $('#calLbl').textContent=(calId!==F.designer?'Calendar of '+(dName(calId)||'')+' (for '+SN[F.mode]+') · ':'')+fmtD(days[0])+' – '+fmtD(days[20]);
   const mine={};if(cur)for(const s in cur.out)if(stD(s)===calId)for(const x of cur.out[s])mine[x.date+x.k]={s,x};
@@ -521,11 +596,12 @@ function renderCal(O){
     const cells=['M','E'].map(k=>{
       const key=d+k,pos={date:d,k},r=offReason(calId,d,k),o=slotO(O,calId,pos),u=usedM(O,calId,pos),left=cap(k)-u,past=ord(pos)<sp,mn=mine[key];
       const attrs=' data-act="cell" data-d="'+d+'" data-k="'+k+'"';
-      if(r)return '<button class="sl off" disabled><b>'+esc(r)+'</b>'+sName(k)+'</button>';
+      if(r&&m==='note')return '<button class="sl off notable"'+attrs+'><b>'+esc(r)+' · '+(o&&o.note?'edit note':'add note')+'</b>'+sName(k)+slotLines(o,k)+'</button>';
+      if(r)return '<button class="sl off" disabled><b>'+esc(r)+'</b>'+sName(k)+slotLines(o,k)+'</button>';
       if(past)return '<button class="sl past" disabled><b>Past</b>'+sName(k)+slotLines(o,k)+'</button>';
-      if(m==='note'){const can=left>0||(o&&o.note);return '<button class="sl '+(can?'free notable':'taken')+'"'+(can?attrs:' disabled')+'><b>'+(o&&o.note?'Edit note':left>0?'Add note · '+hm(left)+' free':'Full')+'</b>'+sName(k)+slotLines(o,k)+'</button>'}
+      if(m==='note')return '<button class="sl free notable"'+attrs+'><b>'+(o&&o.note?'Edit note':left>0?'Add note · '+hm(left)+' free':'Add note')+'</b>'+sName(k)+slotLines(o,k)+'</button>';
       if(mn)return '<button class="sl plan '+mn.s+'"'+attrs+'><b>'+SN[mn.s]+(mn.x.s!=null&&mn.x.e-mn.x.s<cap(k)?' '+fmtT(mn.x.s):'')+'</b>'+sName(k)+slotLines(o,k)+'</button>';
-      const ok=sgl?(sgPartial(F)?left>=sgMin(F):u===0):m==='rgm'?left>=rgmMin(F):u===0;
+      const ok=isS?(sgPartial(F)?left>=sgMin(F):u===0):isP?(m===F.kind&&prPartial(F)?left>=prMin(F):u===0):m==='rgm'?left>=rgmMin(F):u===0;
       const cls=u===0?'free':left>0?'part':'taken';
       const t=u===0?'Free':left>0?hm(left)+' free':'Full';
       return '<button class="sl '+cls+'"'+(ok?attrs:' disabled')+'><b>'+t+'</b>'+sName(k)+slotLines(o,k)+'</button>';
@@ -534,9 +610,10 @@ function renderCal(O){
   }).join('');
   renderNoteEd(O);
 }
+function calOwner(){const isS=SOLO.includes(F.kind),isP=!!PAIR[F.kind];const x=F.mode;return (isP&&F.pr&&F.pr[x]&&F.pr[x].des)||(!isS&&!isP&&F.st[x]&&F.st[x].des)||F.designer}
 function renderNoteEd(O){
-  const ed=$('#noteEd'),at=F.noteAt;
-  if(F.mode!=='note'||!at){ed.hidden=F.mode!=='note';ed.innerHTML=F.mode==='note'?'<p class="mut" style="margin:0">Click a slot to add a note for its free time (e.g. site visit, client call). A note fills the rest of that slot so nothing else gets booked there.</p>':'';return}
+  const ed=$('#noteEd'),at=null;
+  if(true){ed.hidden=F.mode!=='note';ed.innerHTML=F.mode==='note'?'<p class="mut" style="margin:0">Click any slot to add a note. Tick “Block” to keep the free time from being booked; otherwise it is just a comment.</p>':'';return}
   const o=slotO(O,F.designer,at),u=o?Math.min(o.used,cap(at.k)):0,from=SL(at.k)[0]+u;
   ed.hidden=false;
   ed.innerHTML='<h3>'+esc(dName(F.designer))+' · '+esc(fmtD(at.date))+' · '+(at.k==='M'?'Morning':'Evening')+'</h3><p class="mut" style="margin:4px 0 8px">'+(u?'Booked until '+esc(fmtT(from))+'. Note covers '+esc(fmtT(from))+'–'+esc(fmtT(SL(at.k)[1]))+'.':'Note covers the whole slot.')+'</p>'+
@@ -544,6 +621,60 @@ function renderNoteEd(O){
   $('#ntx').value=o&&o.note?o.note.text:'';
 }
 const noteId=(id,p)=>id+'_'+p.date+p.k;
+/* ---------- in-page dialog ---------- */
+let dlgActs=[];
+function openDlg(title,body,acts){$('#dlgT').textContent=title;$('#dlgB').innerHTML=body;dlgActs=acts;
+  $('#dlgA').innerHTML=acts.map((a,i)=>'<button class="btn '+(a.cls||'')+'" data-dlg="'+i+'" type="button">'+esc(a.label)+'</button>').join('');$('#dlg').hidden=false;
+  const f=$('#dlgB textarea')||$('#dlgA .btn:not(.ghost)');if(f)f.focus()}
+function closeDlg(){$('#dlg').hidden=true;dlgActs=[]}
+$('#dlg').addEventListener('click',async e=>{if(e.target===$('#dlg')){closeDlg();return}const b=e.target.closest('[data-dlg]');if(!b)return;const a=dlgActs[+b.dataset.dlg];if(!a)return;if(a.fn){const keep=await a.fn();if(keep===true)return}closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').hidden)closeDlg()});
+const kName=k=>k==='M'?'morning':'evening';
+/* ---------- notes: block time or comment on any slot ---------- */
+function openNote(des,date,k){
+  if(document.body.classList.contains('ro'))return;
+  const O=occ(null),pos={date,k},o=slotO(O,des,pos),n=o&&o.note,r=offReason(des,date,k);
+  const items=o?o.items:[],used=o?Math.min(o.used,cap(k)):0,left=cap(k)-used,canBlock=!r&&left>0;
+  const what=(r?'<li>'+esc(r)+'</li>':'')+items.map(it=>'<li>'+esc(cname(it.p))+' · '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)+'–'+fmtT(it.x.e)):'')+'</li>').join('');
+  const blockOn=n?blocks(n):canBlock&&!items.length;
+  openDlg((dName(des)||'')+' · '+fmtD(date)+' '+kName(k),
+    (what?'<p class="mut">In this slot:</p><ul>'+what+'</ul>':'<p class="mut">This slot is free.</p>')+
+    '<label for="dlgTx">Note</label><textarea id="dlgTx" placeholder="e.g. Site visit, training, client call">'+esc(n?n.text:'')+'</textarea>'+
+    '<label class="sw"'+(canBlock?'':' style="opacity:.5"')+'><input type="checkbox" id="dlgBl"'+(blockOn&&canBlock?' checked':'')+(canBlock?'':' disabled')+'>Block '+(used?'the remaining '+hm(left)+' ('+fmtT(SL(k)[0]+used)+'–'+fmtT(SL(k)[1])+')':'this slot')+' so nothing else gets booked</label>'+
+    (canBlock?'':'<p class="mut">'+(r?'Designer is off in this slot — the note is a comment.':'Slot is fully booked — the note is a comment.')+'</p>'),
+    [...(n?[{label:'Remove note',cls:'danger',fn:async()=>{await del('notes',noteId(des,pos))}}]:[]),{label:'Cancel',cls:'ghost'},
+     {label:'Save',fn:async()=>{const t=$('#dlgTx').value.trim();if(!t){$('#dlgTx').focus();return true}
+       await put('notes',noteId(des,pos),{designerId:des,date,k,text:t,block:canBlock&&$('#dlgBl').checked})}}]);
+}
+/* ---------- drag a booking to another designer / slot (week board) ---------- */
+function findItem(src){const[t,id,st,i]=src.split('|');if(t==='cdp'){const p=S.projects.find(x=>x.id===id);return p&&{t,doc:p,st,i:+i,x:p.stages[st].slots[+i],des:sdes(p,st),slots:p.stages[st].slots}}
+  const b=S.bookings.find(x=>x.id===id);return b&&{t,doc:b,st,i:+i,x:b.slots[+i],des:b.designerId,slots:b.slots}}
+function askMove(src,des,date,k){
+  const it=findItem(src);if(!it||!it.x)return;
+  if(it.des===des&&it.x.date===date&&it.x.k===k)return;
+  const O=occ(it.doc.id),part=it.x.s!=null&&it.x.e-it.x.s<cap(it.x.k),need=part?it.x.e-it.x.s:cap(k);
+  const r=offReason(des,date,k),self=it.t==='cdp'?it.doc:null,busy=!r&&cap(k)-usedBy(O,des,{date,k},it.doc.id,self,it.st)<need;
+  const multi=it.slots.length>1&&des!==it.des;
+  const warn=(r?'<li>'+esc(dName(des))+' is off then ('+esc(r)+').</li>':'')+(busy?'<li>'+esc(dName(des))+' already has something then — it will show as a clash.</li>':'')+
+    (multi?(it.t==='bk'?'<li>Only this slot moves to '+esc(dName(des))+'; the other '+(it.slots.length-1)+' slot(s) of '+SN[it.st]+' stay with '+esc(dName(it.des))+'.</li>':'<li>All of '+SN[it.st]+' moves to '+esc(dName(des))+' (other slot times unchanged).</li>'):'');
+  openDlg('Move this booking?','<p><b>'+esc(cname(it.doc))+'</b> · '+SN[it.st]+'</p><p>From <b>'+esc(dName(it.des)||'')+'</b>, '+esc(fmtD(it.x.date))+' '+kName(it.x.k)+'<br>To <b>'+esc(dName(des)||'')+'</b>, '+esc(fmtD(date))+' '+kName(k)+'</p>'+(warn?'<ul class="warn">'+warn+'</ul>':''),
+    [{label:'Cancel',cls:'ghost'},{label:'Confirm move',fn:()=>doMove(it,des,date,k)}]);
+}
+async function doMove(it,des,date,k){
+  const O=occ(it.doc.id),self=it.t==='cdp'?it.doc:null,part=it.x.s!=null&&it.x.e-it.x.s<cap(it.x.k),len=part?it.x.e-it.x.s:0;
+  let nx;if(part){const u=Math.min(usedBy(O,des,{date,k},it.doc.id,self,it.st),cap(k)-len),s0=SL(k)[0]+Math.max(0,u);nx={date,k,s:s0,e:s0+len}}
+  else nx=it.t==='cdp'?{date,k}:{date,k,s:SL(k)[0],e:SL(k)[1]};
+  const srt=a=>a.slice().sort((a,b)=>ord(a)<ord(b)?-1:1);
+  const{id:_,...rest}=it.doc;
+  if(it.t==='cdp'){const stages={...it.doc.stages},st={...stages[it.st]},sl=st.slots.slice();sl[it.i]=nx;st.slots=srt(sl);
+    if(des!==it.des){if(des===it.doc.designerId)delete st.designerId;else st.designerId=des}stages[it.st]=st;
+    await put('projects',it.doc.id,{...rest,stages,updatedAt:Date.now()})}
+  else if(des!==it.des&&it.slots.length>1){const sl=it.slots.filter((_,j)=>j!==it.i);
+    await put('bookings',it.doc.id,{...rest,slots:sl,n:sl.length,updatedAt:Date.now()});
+    await put('bookings',uid(),{...rest,designerId:des,slots:[nx],n:1,createdAt:Date.now(),updatedAt:Date.now()})}
+  else{const sl=it.slots.slice();sl[it.i]=nx;await put('bookings',it.doc.id,{...rest,designerId:des,slots:srt(sl),updatedAt:Date.now()})}
+  flash(cname(it.doc)+' · '+SN[it.st]+' moved to '+dName(des)+', '+fmtD(date)+' '+kName(k)+'.');
+}
 
 /* ---------- clicks ---------- */
 document.addEventListener('click',async e=>{
@@ -551,19 +682,20 @@ document.addEventListener('click',async e=>{
   if(t.dataset.tab){$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===t));$$('main section').forEach(s=>s.hidden=s.id!==t.dataset.tab);return}
   if(t.id==='book')return book(t);
   if(t.id==='cancelEdit'||t.dataset.act==='cancelEdit'){resetForm();return}
-  if(t.id==='bookSg')return bookSg(t);
+  if(t.id==='bookSg')return PAIR[F.kind]?bookPair(t):bookSg(t);
   const a=t.dataset.act;if(!a)return;
   if(t.dataset.arm!==undefined&&t.dataset.arm!=='1'){t.dataset.arm='1';t.dataset.txt=t.textContent;t.textContent='Click again to confirm';setTimeout(()=>{if(t.isConnected){t.dataset.arm='0';t.textContent=t.dataset.txt}},3500);return}
   const id=t.dataset.id;
-  if(a==='choose'){F.designer=id;F.noteAt=null;F.sg.pick=null;STG.forEach(s=>F.st[s].pick=null);renderPlan();$('#calCard').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(a==='choose'){F.designer=id;F.noteAt=null;F.sg.pick=null;clearPrPicks();STG.forEach(s=>F.st[s].pick=null);renderPlan();$('#calCard').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='mode'){F.mode=t.dataset.s;F.noteAt=null;renderPlan()}
-  else if(a==='auto'){STG.forEach(s=>F.st[s].pick=null);F.sg.pick=null;renderPlan()}
+  else if(a==='auto'){STG.forEach(s=>F.st[s].pick=null);F.sg.pick=null;clearPrPicks();renderPlan()}
   else if(a==='nDef'){F.n=0;renderPlan()}
   else if(a==='cal'){const n=+t.dataset.n;F.cal=n?addD(F.cal,n):monday();renderPlan()}
   else if(a==='cell'){
     const pos={date:t.dataset.d,k:t.dataset.k};
-    if(F.mode==='note'){F.noteAt=pos;renderPlan();$('#ntx')?.focus();return}
-    if(SINGLE.includes(F.kind)){F.sg.pick=pos;renderPlan();return}
+    if(F.mode==='note'){const cid=$('#calLbl').textContent.startsWith('Calendar of ')?null:null;openNote(calOwner(),pos.date,pos.k);return}
+    if(SOLO.includes(F.kind)){F.sg.pick=pos;renderPlan();return}
+    if(PAIR[F.kind]){const m=F.mode;if(!F.pr[m]||F.pr[m].done)return;F.pr[m].pick=pos;if(m===F.kind+'p'){F.pr[F.kind].pick=null;if(!F.pr[F.kind].done)F.mode=F.kind}renderPlan();return}
     const s=F.mode;if(!s||F.st[s].done)return;
     F.st[s].pick=pos;
     STG.slice(STG.indexOf(s)+1).forEach(x=>F.st[x].pick=null);
@@ -594,6 +726,9 @@ document.addEventListener('click',async e=>{
   else if(a==='delHol')saveCfg({...S.cfg,holidays:S.cfg.holidays.filter(h=>h.date!==t.dataset.d)});
   else if(a==='edit')loadProject(S.projects.find(p=>p.id===id));
   else if(a==='editBk')loadBooking(S.bookings.find(b=>b.id===id));
+  else if(a==='editPair')loadPair(t.dataset.pid,t.dataset.k);
+  else if(a==='sched')schedule(t.dataset.pid,t.dataset.k);
+  else if(a==='clrSt'){const p=S.projects.find(x=>x.id===id);if(!p)return;const{id:_,...rest}=p;const stages={...p.stages};stages[t.dataset.s]={...stages[t.dataset.s],slots:[]};await put('projects',p.id,{...rest,stages,updatedAt:Date.now()});flash(SN[t.dataset.s]+' cleared for '+cname(p)+' — set a new date on the card or use Edit CDP package.')}
   else if(a==='delBk'){await del('bookings',id);if(F.editId===id)resetForm()}
 });
 async function book(btn){
@@ -605,14 +740,110 @@ async function book(btn){
   flash((F.editId?'Updated ':'Booked ')+pid+' ('+TY[F.type]+') with '+dName(F.designer)+'.');resetForm();
 }
 $('#kSeg').addEventListener('change',e=>{
-  F.kind=e.target.value;F.sg.pick=null;STG.forEach(s=>F.st[s].pick=null);F.noteAt=null;
-  F.mode=F.kind==='cdp'?(STG.find(s=>!F.st[s].done)||'rgm'):F.kind;
-  if(SINGLE.includes(F.kind)&&!F.designer){const pr=projOf($('#pPid').value.trim());if(pr&&dName(pr.designerId))F.designer=pr.designerId}
+  setKind(e.target.value);
   renderPlan();
 });
 $('#sgCustom').addEventListener('change',e=>{F.sg.custom=e.target.checked;if(!F.sg.hrs)F.sg.hrs=sgN(F.kind)*maxCap()/60;F.sg.pick=null;renderPlan()});
 $('#sgHrs').addEventListener('input',e=>{F.sg.hrs=parseFloat(e.target.value)||0;F.sg.pick=null;renderPlan()});
 const projOf=pid=>pid&&S.projects.find(p=>p.stages&&(p.pid||'').toLowerCase()===pid.toLowerCase());
+const samePid=(a,b)=>(a||'').toLowerCase()===(b||'').toLowerCase();
+function guessDes(pid){const pr=projOf(pid);const bs=S.bookings.filter(b=>samePid(b.pid,pid)&&dName(b.designerId)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));return (bs[0]&&bs[0].designerId)||(pr&&dName(pr.designerId)&&pr.designerId)||''}
+const newPr=k=>({[k+'p']:{done:false,n:0,des:'',pick:null},[k]:{done:false,custom:false,hrs:0,des:'',pick:null}});
+function clearPrPicks(){if(F.pr)Object.values(F.pr).forEach(o=>o.pick=null)}
+function setKind(k){
+  F.kind=k;F.sg.pick=null;STG.forEach(s=>F.st[s].pick=null);F.noteAt=null;F.prIds={};
+  F.pr=PAIR[k]?newPr(k):null;
+  F.mode=k==='cdp'?(STG.find(s=>!F.st[s].done)||'rgm'):PAIR[k]?k+'p':k;
+  if(k!=='cdp'&&!F.designer)F.designer=guessDes($('#pPid').value.trim());
+}
+$('#prCard').addEventListener('input',e=>{
+  const i=e.target,w=i.closest('.stg');if(!w||!F.pr)return;const part=w.dataset.pp==='p'?F.kind+'p':F.kind,o=F.pr[part],f=i.dataset.f;if(!f)return;
+  if(f==='done'){o.done=i.checked;o.pick=null;if(part===F.kind+'p')F.pr[F.kind].pick=null}
+  if(f==='n'){o.n=parseInt(i.value)||0;o.pick=null;F.pr[F.kind].pick=null}
+  if(f==='custom'){o.custom=i.checked;if(!o.hrs)o.hrs=maxCap()/60;o.pick=null}
+  if(f==='hrs'){o.hrs=parseFloat(i.value)||0;o.pick=null}
+  if(f==='des'){o.des=i.value===F.designer?'':i.value;const nd=o.des||F.designer;let O=occ(F.prIds.p||null);if(F.prIds.m)O=occ2(O,F.prIds.m);
+    if(o.pick&&!isEmpty(nd,o.pick,O)){o.pick=null;if(part===F.kind+'p')F.pr[F.kind].pick=null}if(!o.done)F.mode=part}
+  if(F.mode!=='note'&&F.pr[F.mode]&&F.pr[F.mode].done)F.mode=[F.kind+'p',F.kind].find(x=>!F.pr[x].done)||'note';
+  renderPlan();
+});
+function renderPair(pid){
+  const k=F.kind,pk=k+'p',P=F.pr[pk],M=F.pr[k];
+  $('#prTitle').textContent='3 · '+SN[k]+' — prep and meeting';
+  const rows={p:$('#prCard [data-pp=p]'),m:$('#prCard [data-pp=m]')};
+  rows.p.className='stg '+pk;rows.m.className='stg '+k;
+  rows.p.querySelector('.pn').textContent=SN[pk];rows.m.querySelector('.pn').textContent=SN[k]+' · 1 slot by default';
+  const fill=(row,o)=>{row.querySelector('[data-f=done]').checked=o.done;const ds=row.querySelector('[data-f=des]');if(document.activeElement!==ds)ds.innerHTML=dOpts(o.des,'Project designer'+(F.designer?' ('+(dName(F.designer)||'')+')':''));ds.closest('.dsel').hidden=o.done};
+  fill(rows.p,P);fill(rows.m,M);
+  const ni=rows.p.querySelector('[data-f=n]');if(document.activeElement!==ni)ni.value=prepCount(F);rows.p.querySelector('[data-w=n]').hidden=P.done;
+  rows.m.querySelector('[data-f=custom]').checked=M.custom;rows.m.querySelector('[data-w=hrs]').hidden=!M.custom||M.done;const hi=rows.m.querySelector('[data-f=hrs]');if(document.activeElement!==hi)hi.value=M.hrs||maxCap()/60;
+  $('#calCard').hidden=false;$('#cancelSg').hidden=!F.editId;$('#bookSg').textContent=F.editId?'Save changes':'Book '+SN[k];
+  const dup=!F.editId&&S.bookings.find(b=>b.stage===k&&samePid(b.pid,pid));
+  $('#prMsg').textContent=dup?SN[k]+' is already booked for '+pid+' — use Edit on its card to change it; booking again adds a second one.':'';
+  const O=occ(F.prIds.p||F.prIds.m||null),Ox=F.prIds.p&&F.prIds.m?(()=>{const o=occ(F.prIds.p);return occ2(o,F.prIds.m)})():O;
+  if(!S.designers.length){$('#av').innerHTML='<p class="empty">No designers yet — add them under Designers &amp; leaves.</p>';$('#calCard').hidden=true;$('#bookSg').disabled=true;$('#sgSum').textContent='';return}
+  const auto={...F,pr:Object.fromEntries(Object.entries(F.pr).map(([x,o])=>[x,{...o,pick:null}]))};
+  const rowsA=S.designers.filter(d=>deptOk(d)||d.id===F.designer).map(d=>({d,r:planPair(d.id,auto,Ox)})).sort((a,b)=>a.r.err?1:b.r.err?-1:(a.r.out[k][0]?ord(a.r.out[k][0]):'z')<(b.r.out[k][0]?ord(b.r.out[k][0]):'z')?-1:1);
+  const ct=(r,x)=>F.pr[x].done?'<span class="pill">Done</span>':r.out[x].length?esc(r.out[x].length>1?short(r.out[x][0])+' → '+short(r.out[x][r.out[x].length-1]):lab(r.out[x][0])):'—';
+  const g=guessDes(pid);
+  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+SN[k]+' · prep '+slotsTxt(prepCount(F))+' + meeting '+(M.custom?hm(prMin(F)||0):'1 slot')+'</p><table class="av"><thead><tr><th>Designer</th><th>'+SN[pk]+'</th><th>'+SN[k]+'</th><th></th></tr></thead><tbody>'+rowsA.map(({d,r},i)=>
+    '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(g===d.id?' <span class="pill">Project designer</span>':'')+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td>'+(r.err?'<td colspan="2" class="warn">'+esc(r.err)+'</td>':'<td>'+ct(r,pk)+'</td><td>'+ct(r,k)+'</td>')+
+    '<td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>').join('')+'</tbody></table>';
+  $('#calDes').innerHTML='<option value="">Select designer…</option>'+S.designers.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');
+  if(!S.designers.some(d=>d.id===F.designer))F.designer='';
+  $('#calDes').value=F.designer;
+  if(F.mode!=='note'&&!(F.pr[F.mode]&&!F.pr[F.mode].done))F.mode=[pk,k].find(x=>!F.pr[x].done)||'note';
+  cur=F.designer?planPair(F.designer,F,Ox):null;
+  renderCal(Ox);
+  for(const [row,x] of [[rows.p,pk],[rows.m,k]]){const w=row.querySelector('.when'),o=F.pr[x];
+    if(o.done){w.innerHTML='<span class="mut">Marked as done — no slot booked.</span>';continue}
+    if(!cur){w.innerHTML='<span class="mut">Choose a designer to see slots.</span>';continue}
+    const sl=cur.out[x];w.innerHTML=sl.length?'<b>'+sl.map(y=>esc(lab(y))).join('<br>')+'</b><br><span class="mut">'+(o.des?'with '+esc(dName(o.des)||'')+' · ':'')+(o.pick?'picked by you':'earliest free')+'</span>':'<span class="mut">—</span>'}
+  $('#sgWhen').innerHTML='';
+  $('#bookSg').disabled=!(cur&&!cur.err);
+  $('#sgSum').innerHTML=!F.designer?'Pick a designer from the list or the dropdown.':cur.err?'<span class="warn">'+esc(cur.err)+'</span>':'<b>'+esc(pid)+'</b> · '+SN[k]+' with <b>'+esc(dName(F.designer))+'</b>'+(cur.out[k].length?'<br>Meeting: '+esc(lab(cur.out[k][0])):'');
+}
+function occ2(O,skip){ // occupancy without a second document
+  const b=S.bookings.find(x=>x.id===skip);if(!b||b.done)return O;
+  const N=new Map();for(const [key,o] of O)N.set(key,{...o,items:o.items.filter(it=>it.p.id!==skip),used:o.used});
+  for(const x of b.slots||[]){const key=b.designerId+'|'+x.date+x.k,o=N.get(key);if(o)o.used-=x.s!=null?x.e-x.s:cap(x.k)}
+  return N;
+}
+async function bookPair(btn){
+  const pid=$('#pPid').value.trim(),k=F.kind;if(!pid||!cur||cur.err||!PAIR[k])return;
+  btn.disabled=true;const plan=cur,FF=F;
+  const base={pid,client:$('#pClient').value.trim(),budget:$('#pBud').value?Number($('#pBud').value):null};
+  for(const [part,x] of [['p',k+'p'],['m',k]]){
+    const o=FF.pr[x],oldId=FF.prIds[part],old=oldId&&S.bookings.find(b=>b.id===oldId);
+    if(o.done&&!old){await put('bookings',uid(),{...base,stage:x,designerId:o.des||FF.designer,custom:false,min:null,slots:[],done:true,createdAt:Date.now(),updatedAt:Date.now()});continue}
+    if(o.done&&old){const{id:_,...rest}=old;await put('bookings',old.id,{...rest,...base,done:true,updatedAt:Date.now()});continue}
+    if(o.done)continue;
+    const doc={...base,stage:x,designerId:o.des||FF.designer,slots:plan.out[x],done:false,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()};
+    if(part==='p'){doc.n=prepCount(FF);doc.custom=false;doc.min=null}else{doc.custom=!!o.custom;doc.min=prMin(FF)}
+    await put('bookings',oldId||uid(),old?{...Object.fromEntries(Object.entries(old).filter(([q])=>q!=='id')),...doc}:doc);
+  }
+  flash((FF.editId?'Updated ':'Booked ')+SN[k]+' (prep + meeting) for '+pid+' with '+dName(FF.designer)+'.');resetForm();
+}
+function loadPair(pid,k){
+  const pick=st=>S.bookings.filter(b=>b.stage===st&&samePid(b.pid,pid)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
+  const bp=pick(k+'p'),bm=pick(k),any=bm||bp;
+  F=blank();F.kind=k;F.pr=newPr(k);F.prIds={p:bp&&bp.id,m:bm&&bm.id};F.editId=(bm&&bm.id)||(bp&&bp.id)||null;
+  F.designer=(bm&&bm.designerId)||(bp&&bp.designerId)||guessDes(pid);
+  const sp=ord(startPos());
+  const fillO=(o,b)=>{if(!b)return;o.done=!!b.done;o.des=b.designerId!==F.designer?b.designerId:'';o.pick=!b.done&&b.slots&&b.slots[0]&&ord(b.slots[0])>=sp?{date:b.slots[0].date,k:b.slots[0].k}:null};
+  fillO(F.pr[k+'p'],bp);fillO(F.pr[k],bm);
+  if(bp&&!bp.done)F.pr[k+'p'].n=bp.n||(bp.slots||[]).length||0;
+  if(bm){F.pr[k].custom=!!bm.custom;F.pr[k].hrs=bm.custom&&bm.min?bm.min/60:0}
+  F.mode=[k+'p',k].find(x=>!F.pr[x].done)||'note';
+  $('#pPid').value=pid||'';$('#pBud').value=any&&any.budget!=null?any.budget:'';$('#pClient').value=(any&&any.client)||'';
+  $('[data-tab=plan]').click();renderPlan();window.scrollTo({top:0});
+}
+function schedule(pid,k){
+  const g=projOf(pid)||S.bookings.find(b=>samePid(b.pid,pid));
+  F=blank();$('#pPid').value=pid;$('#pBud').value=g&&g.budget!=null?g.budget:'';$('#pClient').value=(g&&g.client)||'';
+  setKind(k);if(k==='cdp')F.designer=guessDes(pid);
+  $('[data-tab=plan]').click();renderPlan();window.scrollTo({top:0});
+}
 function renderSingle(pid){
   const k=F.kind,m=sgMin(F);
   $('#sgTitle').textContent='3 · '+SN[k]+' — time required';
@@ -647,7 +878,7 @@ async function bookSg(btn){
   flash((F.editId?'Updated ':'Booked ')+SN[F.kind]+' for '+pid+' with '+dName(F.designer)+'.');resetForm();
 }
 function loadBooking(b){
-  if(!b)return;F=blank();F.kind=b.stage;F.mode=b.stage;F.editId=b.id;F.designer=b.designerId;
+  if(!b)return;if(pairOf(b.stage)){loadPair(b.pid,pairOf(b.stage));return}F=blank();F.kind=b.stage;F.mode=b.stage;F.editId=b.id;F.designer=b.designerId;
   F.sg={custom:!!b.custom,hrs:b.custom&&b.min?b.min/60:0,pick:b.slots&&b.slots[0]&&ord(b.slots[0])>=ord(startPos())?{date:b.slots[0].date,k:b.slots[0].k}:null};
   $('#pPid').value=b.pid||'';$('#pBud').value=b.budget??'';$('#pClient').value=b.client||'';
   $('[data-tab=plan]').click();renderPlan();window.scrollTo({top:0});
@@ -696,23 +927,37 @@ $('#cf').addEventListener('submit',e=>{
 });
 
 /* ---------- other views ---------- */
+const ROLE_ORDER={'SID/ID':0,'AID':1,'DA/DE':2};
+const boardOrder=()=>S.designers.slice().sort((a,b)=>((ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3))||((a.sr??999)-(b.sr??999))||((a.createdAt||0)-(b.createdAt||0)));
 function renderWeek(){
-  wk=wk||monday();const days=[...Array(7)].map((_,i)=>addD(wk,i)),td=today();
+  wk=wk||monday();const days=[...Array(7)].map((_,i)=>addD(wk,i)),td=today(),ro=document.body.classList.contains('ro');
   $('#wkLbl').textContent=fmtD(days[0])+' – '+fmtD(days[6]);
   if(!S.designers.length){$('#wkW').innerHTML='<p class="empty">No designers yet. Add them under Designers &amp; leaves.</p>';return}
-  const O=occ(null);
+  const O=occ(null);let lastRole=null;
   let h='<table class="wk"><thead><tr><th class="dn">Designer</th>'+days.map(d=>'<th class="'+(d===td?'today':'')+'">'+esc(fmtD(d))+'</th>').join('')+'</tr></thead><tbody>';
-  for(const des of S.designers){
-    h+='<tr><th class="dn">'+esc(des.name)+'</th>'+days.map(d=>{
+  for(const des of boardOrder()){
+    const rl=des.role||'';if(rl!==lastRole){h+='<tr><th colspan="8" style="background:var(--off);font-size:12px;color:var(--mut)">'+esc(rl||'No role set')+'</th></tr>';lastRole=rl}
+    h+='<tr><th class="dn">'+esc(des.name)+dTag(des.id)+'</th>'+days.map(d=>{
       const full=offReason(des.id,d,'M')&&offReason(des.id,d,'E');
       return '<td class="'+(full?'off ':'')+(d===td?'today':'')+'">'+['M','E'].map(k=>{const r=offReason(des.id,d,k),o=slotO(O,des.id,{date:d,k});
-        if(r)return '<span class="fr">'+k+' · '+esc(r)+'</span>';
-        let x=(o?o.items:[]).map(it=>'<span class="blk '+it.s+'">'+k+' · '+esc(it.p.pid)+' '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)):'')+'</span>').join('');
-        if(o&&o.note)x+='<span class="fr ntxt">'+k+' · ✎ '+esc(o.note.text)+'</span>';
-        const left=cap(k)-usedM(O,des.id,{date:d,k});if(left>0)x+='<span class="fr">'+k+' · '+(left===cap(k)?'free':hm(left)+' free')+'</span>';
-        return x}).join('')+'</td>'}).join('')+'</tr>';
+        let x='';
+        if(r)x+='<span class="fr">'+k+' · '+esc(r)+'</span>';
+        x+=(o?o.items:[]).map(it=>{const sl=it.p.stages?it.p.stages[it.s].slots:it.p.slots,i=sl.indexOf(it.x),src=(it.p.stages?'cdp':'bk')+'|'+it.p.id+'|'+it.s+'|'+i;
+          return '<span class="blk '+it.s+'"'+(ro?'':' draggable="true" data-src="'+esc(src)+'"')+' title="'+esc('PID '+it.p.pid+' · '+cname(it.p)+' · '+SN[it.s])+'">'+k+' · '+esc(cname(it.p))+' · '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)):'')+'</span>'}).join('');
+        if(o&&o.note)x+='<span class="nb'+(blocks(o.note)?' bl':'')+'">'+(blocks(o.note)?'⛔ ':'✎ ')+esc(o.note.text)+'</span>';
+        const left=r?0:cap(k)-usedM(O,des.id,{date:d,k});if(left>0)x+='<span class="fr">'+k+' · '+(left===cap(k)?'free':hm(left)+' free')+'</span>';
+        return '<div class="sb" data-drop="'+esc(des.id+'|'+d+'|'+k)+'" title="Click to add a note or block time">'+x+'</div>'}).join('')+'</td>'}).join('')+'</tr>';
   }
   $('#wkW').innerHTML=h+'</tbody></table>';
+}
+{ // week board interactions
+  const W=$('#wkW');let dragSrc=null;
+  W.addEventListener('click',e=>{const sb=e.target.closest('.sb');if(!sb)return;const[des,d,k]=sb.dataset.drop.split('|');openNote(des,d,k)});
+  W.addEventListener('dragstart',e=>{const b=e.target.closest('[data-src]');if(!b)return;dragSrc=b.dataset.src;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragSrc)}catch(_){}});
+  W.addEventListener('dragover',e=>{const sb=e.target.closest('.sb');if(!sb||!dragSrc)return;e.preventDefault();e.dataTransfer.dropEffect='move';$$('.sb.over').forEach(x=>x!==sb&&x.classList.remove('over'));sb.classList.add('over')});
+  W.addEventListener('dragleave',e=>{const sb=e.target.closest('.sb');if(sb&&!sb.contains(e.relatedTarget))sb.classList.remove('over')});
+  W.addEventListener('drop',e=>{const sb=e.target.closest('.sb');$$('.sb.over').forEach(x=>x.classList.remove('over'));if(!sb||!dragSrc)return;e.preventDefault();const src=dragSrc;dragSrc=null;const[des,d,k]=sb.dataset.drop.split('|');askMove(src,des,d,k)});
+  W.addEventListener('dragend',()=>{dragSrc=null;$$('.sb.over').forEach(x=>x.classList.remove('over'))});
 }
 function renderProjects(){
   const q=$('#fq').value.trim().toLowerCase(),f=$('#fs').value;
@@ -732,26 +977,80 @@ function renderProjects(){
   gs.sort((a,b)=>a.first<b.first?-1:1);
   if(!gs.length){$('#pl').innerHTML='<p class="empty">'+(G.size?'Nothing matches this view.':'No projects yet. Book one from the first tab.')+'</p>';return}
   const chk=(col,id,s,on)=>'<label class="sw" style="margin-top:4px"><input type="checkbox" data-chk="'+col+'" data-id="'+esc(id)+'" data-s="'+s+'"'+(on?' checked':'')+'>Done</label>';
+  const OALL=occ(null);
+  // inline editor: designer · date · slot · done
+  const editor=o=>{
+    const x=o.slots[0],last=o.slots[o.slots.length-1],col=o.t==='cdp'?'done':'bk';
+    const reSel='<select class="re" data-re="'+o.t+'" data-id="'+esc(o.id)+'" data-s="'+o.s+'" aria-label="Designer">'+dOpts(o.des)+'</select>';
+    if(o.done)return '<div class="ed">'+(x?'<span class="mut">'+esc(lab(x))+' · '+esc(dName(o.des)||'')+'</span>':'<span class="mut">Completed</span>')+chk(col,o.id,o.s,true)+'</div>';
+    const d=x?x.date:'';
+    const opt=k=>{if(!d)return '<option value="'+k+'">'+(k==='M'?'Morning':'Evening')+'</option>';
+      const r=offReason(o.des,d,k),fr=slotFree(OALL,o.des,{date:d,k},o.own,o.need,o.self,o.s);
+      return '<option value="'+k+'"'+(x&&x.k===k?' selected':'')+'>'+(k==='M'?'Morning':'Evening')+' '+fmtT(SL(k)[0])+'–'+fmtT(SL(k)[1])+(r?' · '+r:fr?'':' · busy')+'</option>'};
+    return '<div class="ed">'+reSel+'<input type="date" data-ie="date" data-t="'+o.t+'" data-id="'+esc(o.id)+'" data-s="'+o.s+'" value="'+esc(d)+'" aria-label="Date">'+
+      '<select data-ie="k" data-t="'+o.t+'" data-id="'+esc(o.id)+'" data-s="'+o.s+'" aria-label="Slot"'+(d?'':' disabled')+'>'+(d?'':'<option value="">Slot</option>')+opt('M')+opt('E')+'</select>'+chk(col,o.id,o.s,false)+'</div>'+
+      (x&&x.s!=null&&x.e-x.s<cap(x.k)?'<div class="mut">'+esc(fmtT(x.s)+'–'+fmtT(x.e))+'</div>':'')+
+      (o.slots.length>1?'<div class="mut">→ until '+esc(short(last))+' ('+o.slots.length+' slots)</div>':'');
+  };
   $('#pl').innerHTML=gs.map(g=>{
     const info=g.info,bud=g.projs.find(p=>p.budget!=null)?.budget??g.bks.find(b=>b.budget!=null)?.budget;
     const status=g.done?'<span class="pill">Completed</span>':g.iss.length?'<span class="pill bad">Needs re-plan</span>':g.due.length?'<span class="pill bad">Mark done?</span>':'<span class="pill ok">Scheduled</span>';
-    const projHtml=g.projs.map(p=>{
-      const cell=s=>{const st=p.stages[s]||{},sl=st.slots||[];
-        const len=s==='rgm'?hm(st.min||S.cfg.rgm):s==='prep'?(st.n||sl.length)+' slot'+((st.n||sl.length)>1?'s':''):'1 slot';
-        const sd_=sdes(p,s),reSel=st.done?'':'<br><select class="re" data-re="cdp" data-id="'+esc(p.id)+'" data-s="'+s+'" aria-label="Reassign '+SN[s]+'">'+dOpts(sd_)+'</select>';
-        return '<div class="'+s+'"><b>'+SN[s]+'</b> <span class="mut">'+len+(st.custom?' (custom)':'')+(sd_!==p.designerId?' · '+esc(dName(sd_)||'removed'):'')+'</span>'+reSel+'<br>'+(st.done&&!sl.length?'Done earlier':sl.length?(s==='prep'&&sl.length>1?esc(short(sl[0])+' → '+short(sl[sl.length-1])):esc(lab(sl[0]))):'—')+'<br>'+chk('done',p.id,s,st.done)+'</div>'};
-      return '<div class="mut">'+(p.type?TY[p.type]:'CDP')+' · '+esc(dName(p.designerId)||'Designer removed')+'</div><div class="st">'+STG.map(cell).join('')+'</div><div class="ac"><button class="btn sm" data-act="edit" data-id="'+esc(p.id)+'">Edit CDP</button><button class="btn danger sm" data-act="delProj" data-arm="0" data-id="'+esc(p.id)+'">Delete CDP</button></div>';
+    const O=OALL;
+    // ---- Sales (NET): RGM · CDP prep · Presentation, side by side ----
+    const salesHtml=g.projs.length?g.projs.map(p=>{
+      const cell=st_=>{const st=p.stages[st_]||{},sl=st.slots||[],sd_=sdes(p,st_);
+        const len=st_==='rgm'?hm(st.min||S.cfg.rgm):st_==='prep'?slotsTxt(st.n||sl.length||prepN({n:0,type:p.type})):'1 slot';
+        const need=st_==='rgm'?{part:st.min||S.cfg.rgm}:{n:st_==='prep'?(st.n||sl.length||1):1};
+        return '<div class="'+st_+'"><b>'+SN[st_]+'</b> <span class="mut">'+len+(st.custom?' (custom)':'')+'</span>'+(sl.length&&!st.done?' <button class="btn danger sm" data-act="clrSt" data-arm="0" data-id="'+esc(p.id)+'" data-s="'+st_+'" style="min-height:28px;padding:2px 8px">Clear</button>':'')+
+          editor({t:'cdp',id:p.id,s:st_,des:sd_,slots:sl,done:st.done,need,own:p.id,self:p})+'</div>'};
+      return '<div class="mut">'+(p.type?TY[p.type]:'CDP')+' · project designer '+esc(dName(p.designerId)||'removed')+'</div><div class="sales">'+STG.map(cell).join('')+'</div>'+
+        '<div class="ac" style="margin-top:8px"><button class="btn ghost sm" data-act="edit" data-id="'+esc(p.id)+'">Edit CDP package</button><button class="btn danger sm" data-act="delProj" data-arm="0" data-id="'+esc(p.id)+'">Delete CDP</button></div>';
+    }).join(''):'<div class="unb">Not booked yet. <button class="btn ghost sm" data-act="sched" data-pid="'+esc(g.pid)+'" data-k="cdp">Schedule CDP</button></div>';
+    // ---- Milestone: IM → … → PKO, one under another; prep + meeting grouped ----
+    const bOf=st=>g.bks.filter(b=>b.stage===st).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+    const row=(b,label)=>'<div class="mr"><span><b>'+esc(label)+'</b><br><span class="mut">'+(b.custom&&b.min?hm(b.min):slotsTxt(b.n||(b.slots||[]).length||sgN(b.stage)))+'</span><br><button class="btn danger sm" data-act="delBk" data-arm="0" data-id="'+esc(b.id)+'" style="min-height:28px;padding:2px 8px;margin-top:4px">Delete</button></span><div>'+
+      editor({t:'bk',id:b.id,s:b.stage,des:b.designerId,slots:b.slots||[],done:b.done,need:b.custom&&b.min&&b.min<maxCap()?{part:b.min}:{n:b.custom&&b.min?Math.ceil(b.min/maxCap()):(b.n||(b.slots||[]).length||sgN(b.stage))},own:b.id})+'</div></div>';
+    const msHtml=MS.map(m=>{
+      const pr=m.p?bOf(m.k+'p'):[],mt=bOf(m.k);
+      if(!pr.length&&!mt.length)return '<div class="msg '+m.k+'"><div class="gh"><span><b>'+m.n+'</b> <span class="unb">· not scheduled'+(m.p?' (prep '+slotsTxt(m.p)+' + meeting)':'')+'</span></span><button class="btn ghost sm" data-act="sched" data-pid="'+esc(g.pid)+'" data-k="'+m.k+'">Schedule</button></div></div>';
+      const del=[...pr,...mt].map(b=>b.id);
+      return '<div class="msg '+m.k+'"><div class="gh"><b>'+m.n+(m.p?' <span class="mut">· prep + meeting</span>':'')+'</b><span class="ac"><button class="btn ghost sm" data-act="'+(m.p?'editPair':'editBk')+'" data-pid="'+esc(g.pid)+'" data-k="'+m.k+'" data-id="'+esc(mt[0]?mt[0].id:pr[0].id)+'">Edit'+(m.p?' both':'')+'</button></span></div>'+
+        pr.map((b,i)=>row(b,'Prep'+(pr.length>1?' '+(i+1):''))).join('')+mt.map((b,i)=>row(b,m.p?'Meeting'+(mt.length>1?' '+(i+1):''):'Visit'+(mt.length>1?' '+(i+1):''))).join('')+'</div>';
     }).join('');
-    const bks=g.bks.slice().sort((a,b)=>SINGLE.indexOf(a.stage)-SINGLE.indexOf(b.stage)||((a.slots?.[0]&&b.slots?.[0]&&ord(a.slots[0])<ord(b.slots[0]))?-1:1));
-    const bkHtml=bks.length?'<div class="grp"><b style="font-size:14px">Other stages</b>'+bks.map(b=>{const sl=b.slots||[];
-      return '<div class="bk '+b.stage+'"><div><b>'+SN[b.stage]+'</b> <span class="mut">'+(b.custom&&b.min?hm(b.min):slotsTxt(b.n||sgN(b.stage)))+' · '+esc(dName(b.designerId)||'Designer removed')+'</span><br>'+(sl.length?esc(sl.length>1?short(sl[0])+' → '+short(sl[sl.length-1]):lab(sl[0])):'—')+'</div>'+
-        '<div class="ac">'+(b.done?'':'<select class="re" data-re="bk" data-id="'+esc(b.id)+'" aria-label="Reassign '+SN[b.stage]+'">'+dOpts(b.designerId)+'</select>')+chk('bk',b.id,'',b.done)+'<button class="btn ghost sm" data-act="editBk" data-id="'+esc(b.id)+'">Edit</button><button class="btn danger sm" data-act="delBk" data-arm="0" data-id="'+esc(b.id)+'">Delete</button></div></div>'}).join('')+'</div>':'';
     return '<article class="pj"><div class="hd"><h3>'+esc(g.pid)+(info.client?' · '+esc(info.client):'')+'</h3>'+status+'</div>'+(bud!=null?'<div class="mut">Budget '+esc(rs(bud))+'</div>':'')+
-      projHtml+bkHtml+
+      '<div class="sec">SALES (NET)</div>'+salesHtml+'<div class="sec">MILESTONE</div>'+msHtml+
       (g.iss.length&&!g.done?'<p class="warn" style="margin:10px 0 0">'+g.iss.map(esc).join(' · ')+' — use Edit to pick new slots.</p>':'')+
       (g.due.length&&!g.iss.length?'<p class="mut" style="margin:10px 0 0">'+[...new Set(g.due)].join(', ')+' slot has passed — tick Done if it happened, or Edit to re-book.</p>':'')+
       '</article>';
   }).join('');
+}
+// minutes used in a slot by others (ignores the given document; for CDP also counts that project's other stages)
+function usedBy(O,dd,p,own,self,stage){
+  const o=slotO(O,dd,p);let u=0;
+  if(o){if(blocks(o.note))return cap(p.k);for(const it of o.items){if(it.p.id===own)continue;u+=it.s==='rgm'?rgmLen(it.x):it.x.s!=null?it.x.e-it.x.s:cap(p.k)}}
+  if(self)for(const t of STG){if(t===stage||!self.stages[t]||self.stages[t].done||sdes(self,t)!==dd)continue;for(const y of self.stages[t].slots||[])if(y.date===p.date&&y.k===p.k)u+=t==='rgm'?rgmLen(y):cap(p.k)}
+  return Math.min(u,cap(p.k));
+}
+const slotFree=(O,dd,p,own,need,self,stage)=>!offReason(dd,p.date,p.k)&&cap(p.k)-usedBy(O,dd,p,own,self,stage)>=(need.part||cap(p.k));
+async function setWhen(t,id,stage,date,k){
+  if(!date)return;
+  const O=occ(null);let doc,dd,need,self=null;
+  if(t==='cdp'){doc=S.projects.find(x=>x.id===id);if(!doc)return;self=doc;const st=doc.stages[stage];dd=sdes(doc,stage);
+    need=stage==='rgm'?{part:st.min||S.cfg.rgm}:{n:stage==='prep'?(st.n||(st.slots||[]).length||prepN({n:0,type:doc.type})):1}}
+  else{doc=S.bookings.find(x=>x.id===id);if(!doc)return;dd=doc.designerId;
+    need=doc.custom&&doc.min&&doc.min<maxCap()?{part:doc.min}:{n:doc.custom&&doc.min?Math.ceil(doc.min/maxCap()):(doc.n||(doc.slots||[]).length||sgN(doc.stage))}}
+  const cur0=(t==='cdp'?doc.stages[stage].slots:doc.slots)||[];
+  if(!k){const pref=cur0[0]?cur0[0].k:'M';k=[pref,pref==='M'?'E':'M'].find(q=>slotFree(O,dd,{date,k:q},id,need,self,stage))||pref}
+  const used=p=>usedBy(O,dd,p,id,self,stage);
+  const first={date,k},slots=[];
+  if(need.part){const u=Math.min(used(first),cap(k)-need.part),s0=SL(k)[0]+Math.max(0,u);slots.push({date,k,s:s0,e:s0+need.part})}
+  else{const full=p=>t==='cdp'?{date:p.date,k:p.k}:{date:p.date,k:p.k,s:SL(p.k)[0],e:SL(p.k)[1]};slots.push(full(first));
+    let pos=nextPos(first),i=0;while(slots.length<need.n&&i++<900){if(!offReason(dd,pos.date,pos.k)&&used(pos)===0)slots.push(full(pos));pos=nextPos(pos)}}
+  const clash=!slotFree(O,dd,first,id,need,self,stage);
+  const{id:_,...rest}=doc;
+  if(t==='cdp'){const stages={...doc.stages};stages[stage]={...stages[stage],slots};await put('projects',doc.id,{...rest,stages,updatedAt:Date.now()})}
+  else await put('bookings',doc.id,{...rest,slots,updatedAt:Date.now()});
+  flash(SN[stage]+' for '+(doc.client||doc.pid)+' set to '+lab(slots[0])+(slots.length>1?' → '+short(slots[slots.length-1]):'')+(clash?' — '+(dName(dd)||'designer')+' already has something then; it shows under Needs attention.':'.'));
 }
 async function reassign(el){
   const nd=el.value,id=el.dataset.id;
@@ -772,6 +1071,8 @@ async function reassign(el){
   flash(dName(nd)+' is not free then — pick a new slot for '+SN[s]+' on their calendar below.');
 }
 $('#pl').addEventListener('change',async e=>{const i=e.target;if(i.dataset.re){reassign(i);return}
+  if(i.dataset.ie){const box=i.closest('.ed'),dEl=box.querySelector('[data-ie=date]'),kEl=box.querySelector('[data-ie=k]');
+    setWhen(i.dataset.t,i.dataset.id,i.dataset.s,dEl.value,i.dataset.ie==='k'?kEl.value:null);return}
   if(i.dataset.chk==='bk'){const b=S.bookings.find(x=>x.id===i.dataset.id);if(!b)return;const{id:_,...rest}=b;await put('bookings',b.id,{...rest,done:i.checked});return}
   if(i.dataset.chk!=='done')return;const p=S.projects.find(x=>x.id===i.dataset.id);if(!p)return;const{id:_,...rest}=p;const st={...p.stages};st[i.dataset.s]={...st[i.dataset.s],done:i.checked};await put('projects',p.id,{...rest,stages:st})});
 $('#fq').addEventListener('input',renderProjects);$('#fs').addEventListener('change',renderProjects);
