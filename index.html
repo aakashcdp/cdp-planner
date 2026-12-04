@@ -221,7 +221,7 @@ body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=
     <h2 id="prTitle">3 · Prep and meeting</h2>
     <div class="stg" data-pp="p"><div class="nm"><i class="dot"></i><span class="pn"></span></div>
      <label class="sw"><input type="checkbox" data-f="done">Already done</label>
-     <span class="hrs" data-w="n"><input type="number" data-f="n" min="1" step="1" aria-label="Prep slots"> slot(s) of 4 h</span>
+     <span class="hrs" data-w="n"><input type="number" data-f="n" min="0.5" step="0.5" aria-label="Prep hours"> hours <span class="mut" data-w="ntx"></span></span>
      <label class="dsel">Designer <select data-f="des" aria-label="Designer for prep"></select></label><div class="when"></div></div>
     <div class="stg" data-pp="m"><div class="nm"><i class="dot"></i><span class="pn"></span></div>
      <label class="sw"><input type="checkbox" data-f="done">Already done</label><label class="sw"><input type="checkbox" data-f="custom">Custom time</label>
@@ -237,7 +237,7 @@ body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=
     </div>
     <div id="tyTime" hidden>
      <label for="pN">CDP prep time required</label>
-     <div class="hrs" style="margin:0"><input id="pN" type="number" min="1" max="20" step="1" style="width:90px;min-height:44px"> <span>slot(s) of 4 h</span> <button class="btn ghost sm" data-act="nDef" type="button">Use default</button></div>
+     <div class="hrs" style="margin:0"><input id="pN" type="number" min="0.5" max="80" step="0.5" style="width:90px;min-height:44px"> <span>hours</span> <span class="mut" id="pNtx"></span> <button class="btn ghost sm" data-act="nDef" type="button">Use default</button></div>
     </div>
    </div>
    <div class="card" id="stCard" hidden>
@@ -350,6 +350,7 @@ body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=
 <div id="dlg" class="dlgbg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row" id="dlgA"></div></div></div>
 <div id="gate"><div class="gc"><h1>CDP planner</h1><p id="gMsg">Loading…</p>
   <button class="btn" id="gIn" type="button" hidden style="width:100%">Sign in with Google</button>
+  <button class="btn ghost" id="gMs" type="button" hidden style="width:100%;margin-top:10px">Sign in with Microsoft</button>
   <button class="btn ghost" id="gOut" type="button" hidden style="width:100%;margin-top:10px">Use a different Google account</button></div></div>
 
 <script>
@@ -408,7 +409,7 @@ const rgmLen=x=>x.s!=null&&x.e!=null?x.e-x.s:S.cfg.rgm;
 function occ(skip){
   const O=new Map(),g=k=>{if(!O.has(k))O.set(k,{used:0,items:[],note:null});return O.get(k)};
   for(const p of S.projects){if(p.id===skip||!p.stages)continue;for(const s of STG){const st=p.stages[s];if(!st||st.done)continue;
-    const sd_=sdes(p,s);for(const x of st.slots||[]){const o=g(sd_+'|'+x.date+x.k);o.used+=s==='rgm'?rgmLen(x):cap(x.k);o.items.push({p,s,x,d:sd_})}}}
+    const sd_=sdes(p,s);for(const x of st.slots||[]){const o=g(sd_+'|'+x.date+x.k);o.used+=xLen(x,x.k,s==='rgm');o.items.push({p,s,x,d:sd_})}}}
   for(const b of S.bookings){if(b.id===skip||b.done)continue;for(const x of b.slots||[]){const o=g(b.designerId+'|'+x.date+x.k);o.used+=x.s!=null?x.e-x.s:cap(x.k);o.items.push({p:b,s:b.stage,x})}}
   for(const n of S.notes){const o=g(n.designerId+'|'+n.date+n.k);o.note=n}
   for(const o of O.values())o.items.sort((a,b)=>(a.x.s??0)-(b.x.s??0));
@@ -420,20 +421,38 @@ const usedM=(O,id,p)=>{const o=slotO(O,id,p);return !o?0:blocks(o.note)?cap(p.k)
 const isEmpty=(id,p,O)=>!offReason(id,p.date,p.k)&&usedM(O,id,p)===0;
 const fitsRgm=(id,p,O,m)=>!offReason(id,p.date,p.k)&&cap(p.k)-usedM(O,id,p)>=m;
 const rgmAt=(id,p,O,m)=>{const o=slotO(O,id,p),s=SL(p.k)[0]+(o?Math.min(o.used,cap(p.k)):0);return{date:p.date,k:p.k,s,e:s+m}};
-const prepN=F=>F.n>0?Math.round(F.n):(S.cfg[F.type]||2);
+const SLOTM=()=>Math.max(cap('M'),cap('E')); // one slot in minutes (4 h)
+const prepN=F=>Math.max(1,Math.ceil(prepMin(F)/SLOTM()));
+const prepMin=F=>F.ph>0?Math.round(F.ph*60):(S.cfg[F.type]||2)*SLOTM(); // CDP prep total minutes
+const durTxt=m=>{const c=SLOTM(),w=Math.floor(m/c),r=m-w*c;return w&&!r?slotsTxt(w):w?slotsTxt(w)+' + '+hm(r):hm(r)};
+const firstOk=(dd,p,O,tot)=>tot>=cap(p.k)?isEmpty(dd,p,O):fitsRgm(dd,p,O,tot);
+// whole free slots for each full 4 h, then the remainder in the next slot that has room for it
+function allocate(dd,start,tot,O,fixed,fmt){
+  const out=[];let rem=tot,pos=start,i=0;fmt=fmt||(x=>x);
+  const take=p=>{const c=cap(p.k);if(rem>=c){if(!isEmpty(dd,p,O))return false;out.push(fmt({date:p.date,k:p.k,s:SL(p.k)[0],e:SL(p.k)[1]}));rem-=c;return true}
+    if(!fitsRgm(dd,p,O,rem))return false;out.push(rgmAt(dd,p,O,rem));rem=0;return true};
+  if(fixed){if(!take(pos))return null;pos=nextPos(pos)}
+  while(rem>0&&i++<1500){take(pos);pos=nextPos(pos)}
+  return rem>0?null:out;
+}
+const cdpFmt=x=>x.s===SL(x.k)[0]&&x.e===SL(x.k)[1]?{date:x.date,k:x.k}:x;
+const stTot=(p,st)=>{const g=p.stages[st]||{};return st==='rgm'?(g.min||S.cfg.rgm):st==='prep'?(g.min||(g.n||(g.slots||[]).length||S.cfg[p.type]||2)*SLOTM()):SLOTM()};
+const bTot=b=>b.min||(b.n||(b.slots||[]).length||sgN(b.stage))*SLOTM();
+const xLen=(x,k,rgm)=>x.s!=null&&x.e!=null?x.e-x.s:rgm?S.cfg.rgm:cap(k);
 const rgmMin=F=>F.st.rgm.custom&&F.st.rgm.min>0?F.st.rgm.min:S.cfg.rgm;
 function planFor(id,F,O){
   let cur=startPos();const out={rgm:[],prep:[],pres:[]};let prev='';
   for(const s of STG){
     const o=F.st[s];if(o.done)continue;let pos=cur;const dd=o.des||id;
-    const ok=s==='rgm'?p=>fitsRgm(dd,p,O,rgmMin(F)):p=>isEmpty(dd,p,O);
+    const ok=s==='rgm'?p=>fitsRgm(dd,p,O,rgmMin(F)):s==='prep'?p=>firstOk(dd,p,O,prepMin(F)):p=>isEmpty(dd,p,O);
     if(s==='rgm'&&rgmMin(F)>Math.max(cap('M'),cap('E')))return{err:'RGM is longer than a slot.',out};
     if(o.pick){
       if(ord(o.pick)<ord(cur))return{err:SN[s]+' must come after '+(prev||'now')+'.',out};
       if(!ok(o.pick))return{err:'The slot picked for '+SN[s]+' is not free.',out};
       pos=o.pick;
     }
-    const need=s==='prep'?prepN(F):1;let i=0;
+    if(s==='prep'){const a=allocate(dd,pos,prepMin(F),O,!!o.pick,cdpFmt);if(!a)return{err:'No room for CDP prep in the next year.',out};out[s]=a;cur=nextPos(a[a.length-1]);prev=SN[s];continue}
+    const need=1;let i=0;
     while(out[s].length<need&&i++<900){if(ok(pos))out[s].push(s==='rgm'?rgmAt(dd,pos,O,rgmMin(F)):{date:pos.date,k:pos.k});pos=nextPos(pos)}
     if(out[s].length<need)return{err:'No room for '+SN[s]+' in the next year.',out};
     cur=nextPos(out[s][out[s].length-1]);prev=SN[s];
@@ -443,32 +462,30 @@ function planFor(id,F,O){
 const maxCap=()=>Math.max(cap('M'),cap('E'));
 const sgMin=F=>F.sg.custom&&F.sg.hrs>0?Math.round(F.sg.hrs*60):null; // null = one whole slot
 const sgPartial=F=>{const m=sgMin(F);return m!=null&&m<maxCap()};
-const sgOk=(id,p,O,F)=>sgPartial(F)?fitsRgm(id,p,O,sgMin(F)):isEmpty(id,p,O);
+const sgTot=F=>sgMin(F)||sgN(F.kind)*SLOTM();
+const sgOk=(id,p,O,F)=>firstOk(id,p,O,sgTot(F));
 function planSingle(id,F,O){
-  const out={[F.kind]:[]},st=startPos(),m=sgMin(F),part=sgPartial(F),need=part?1:m==null?sgN(F.kind):Math.ceil(m/maxCap());
+  const out={[F.kind]:[]},st=startPos(),tot=sgTot(F);
   let pos=st;
-  if(F.sg.pick){if(ord(F.sg.pick)<ord(st))return{err:'That slot has passed.',out};if(!sgOk(id,F.sg.pick,O,F))return{err:'The picked slot does not have enough free time.',out};pos=F.sg.pick}
-  let i=0;const a=out[F.kind];
-  while(a.length<need&&i++<900){if(sgOk(id,pos,O,F))a.push(part?rgmAt(id,pos,O,m):{date:pos.date,k:pos.k,s:SL(pos.k)[0],e:SL(pos.k)[1]});pos=nextPos(pos)}
-  if(a.length<need)return{err:'No free slot in the next year.',out};
-  return{out};
+  if(F.sg.pick){if(ord(F.sg.pick)<ord(st))return{err:'That slot has passed.',out};if(!firstOk(id,F.sg.pick,O,tot))return{err:'The picked slot does not have enough free time.',out};pos=F.sg.pick}
+  const a=allocate(id,pos,tot,O,!!F.sg.pick);if(!a)return{err:'No free slot in the next year.',out};
+  out[F.kind]=a;return{out};
 }
 const prMin=F=>{const M=F.pr&&F.pr[F.kind];return M&&M.custom&&M.hrs>0?Math.round(M.hrs*60):null};
 const prPartial=F=>{const m=prMin(F);return m!=null&&m<maxCap()};
-const prepCount=F=>{const P=F.pr[F.kind+'p'];return P.n>0?Math.round(P.n):PAIR[F.kind]};
+const prepTotP=F=>{const P=F.pr[F.kind+'p'];return P.hrs>0?Math.round(P.hrs*60):PAIR[F.kind]*SLOTM()};
+const prepCount=F=>Math.max(1,Math.ceil(prepTotP(F)/SLOTM()));
+const meetTot=F=>prMin(F)||SLOTM();
 function planPair(id,F,O){
   const k=F.kind,pk=k+'p',out={[pk]:[],[k]:[]},P=F.pr[pk],M=F.pr[k];let cur=startPos();
   const full=p=>({date:p.date,k:p.k,s:SL(p.k)[0],e:SL(p.k)[1]});
-  if(!P.done){const dd=P.des||id,need=prepCount(F);let pos=cur;
-    if(P.pick){if(ord(P.pick)<ord(cur))return{err:'That slot has passed.',out};if(!isEmpty(dd,P.pick,O))return{err:'The slot picked for '+SN[pk]+' is not free.',out};pos=P.pick}
-    let i=0;while(out[pk].length<need&&i++<900){if(isEmpty(dd,pos,O))out[pk].push(full(pos));pos=nextPos(pos)}
-    if(out[pk].length<need)return{err:'No room for '+SN[pk]+' in the next year.',out};
-    cur=nextPos(out[pk][out[pk].length-1])}
-  if(!M.done){const dd=M.des||id,m=prMin(F),part=prPartial(F),need=part?1:m==null?1:Math.ceil(m/maxCap());
-    const ok=p=>part?fitsRgm(dd,p,O,m):isEmpty(dd,p,O);let pos=cur;
-    if(M.pick){if(ord(M.pick)<ord(cur))return{err:SN[k]+' must come after '+(P.done?'now':SN[pk])+'.',out};if(!ok(M.pick))return{err:'The slot picked for '+SN[k]+' is not free.',out};pos=M.pick}
-    let i=0;while(out[k].length<need&&i++<900){if(ok(pos))out[k].push(part?rgmAt(dd,pos,O,m):full(pos));pos=nextPos(pos)}
-    if(out[k].length<need)return{err:'No room for '+SN[k]+' in the next year.',out}}
+  if(!P.done){const dd=P.des||id,tot=prepTotP(F);let pos=cur;
+    if(P.pick){if(ord(P.pick)<ord(cur))return{err:'That slot has passed.',out};if(!firstOk(dd,P.pick,O,tot))return{err:'The slot picked for '+SN[pk]+' is not free.',out};pos=P.pick}
+    const a=allocate(dd,pos,tot,O,!!P.pick);if(!a)return{err:'No room for '+SN[pk]+' in the next year.',out};
+    out[pk]=a;cur=nextPos(a[a.length-1])}
+  if(!M.done){const dd=M.des||id,tot=meetTot(F);let pos=cur;
+    if(M.pick){if(ord(M.pick)<ord(cur))return{err:SN[k]+' must come after '+(P.done?'now':SN[pk])+'.',out};if(!firstOk(dd,M.pick,O,tot))return{err:'The slot picked for '+SN[k]+' is not free.',out};pos=M.pick}
+    const a=allocate(dd,pos,tot,O,!!M.pick);if(!a)return{err:'No room for '+SN[k]+' in the next year.',out};out[k]=a}
   return{out};
 }
 const bkIssues=b=>{const out=[];if(!dName(b.designerId))out.push('Designer removed');if(b.done)return out;const O=occ(b.id);
@@ -486,7 +503,7 @@ function issues(p){
   const O=occ(p.id);
   for(const s of STG){const st=p.stages[s];if(!st||st.done)continue;const sd_=sdes(p,s);if(sd_!==p.designerId&&!dName(sd_))out.push(SN[s]+': designer removed');
     for(const x of st.slots||[]){
-    const r=offReason(sd_,x.date,x.k);const need=s==='rgm'?rgmLen(x):cap(x.k);
+    const r=offReason(sd_,x.date,x.k);const need=xLen(x,x.k,s==='rgm');
     if(r)out.push(SN[s]+': '+r+' on '+fmtD(x.date));else if(cap(x.k)-usedM(O,sd_,x)<need)out.push(SN[s]+': clash '+short(x))}}
   for(let i=1;i<STG.length;i++){const a=p.stages[STG[i-1]],b=p.stages[STG[i]];if(a&&b&&!a.done&&!b.done&&(a.slots||[]).length&&(b.slots||[]).length&&ord(a.slots[a.slots.length-1])>=ord(b.slots[0]))out.push(SN[STG[i]]+' is not after '+SN[STG[i-1]])}
   return[...new Set(out)];
@@ -507,18 +524,18 @@ async function saveCfg(c){if(db){try{await db.doc('config/main').set(c)}catch(e)
 function flash(m){$('#note').innerHTML='<div class="note">'+esc(m)+'</div>';clearTimeout(flash.t);flash.t=setTimeout(()=>{$('#note').innerHTML=''},7000)}
 
 /* ---------- booking state ---------- */
-const blank=()=>({designer:'',editId:null,kind:'',sg:{custom:false,hrs:0,pick:null},pr:null,prIds:{},type:'',n:0,mode:'rgm',cal:monday(),noteAt:null,st:{rgm:{done:false,custom:false,min:0,pick:null,des:''},prep:{done:false,pick:null,des:''},pres:{done:false,pick:null,des:''}}});
+const blank=()=>({ph:0,designer:'',editId:null,kind:'',sg:{custom:false,hrs:0,pick:null},pr:null,prIds:{},type:'',n:0,mode:'rgm',cal:monday(),noteAt:null,st:{rgm:{done:false,custom:false,min:0,pick:null,des:''},prep:{done:false,pick:null,des:''},pres:{done:false,pick:null,des:''}}});
 let F=blank(),cur=null;
 function syncInputs(){
   $$('[name=ty]').forEach(r=>r.checked=r.value===F.type);
   $('#tyC').textContent='Prep '+S.cfg.cdp+' slot'+(S.cfg.cdp>1?'s':'')+' by default';$('#tyR').textContent='Prep '+S.cfg.recdp+' slot'+(S.cfg.recdp>1?'s':'')+' by default';
-  $('#tyTime').hidden=!F.type;if(document.activeElement!==$('#pN'))$('#pN').value=prepN(F);
+  $('#tyTime').hidden=!F.type;if(document.activeElement!==$('#pN'))$('#pN').value=prepMin(F)/60;$('#pNtx').textContent='= '+durTxt(prepMin(F))+' (1 slot = '+SLOTM()/60+' h)';
   for(const s of STG){const el=$('.stg[data-s='+s+']'),o=F.st[s];el.querySelector('[data-f=done]').checked=o.done;
     const ds=el.querySelector('[data-f=des]');if(document.activeElement!==ds)ds.innerHTML=dOpts(o.des,'Project designer'+(F.designer?' ('+(dName(F.designer)||'')+')':''));ds.closest('.dsel').hidden=o.done;
     if(s==='rgm'){el.querySelector('[data-f=custom]').checked=o.custom;el.querySelector('.hrs').hidden=!o.custom||o.done;const h=el.querySelector('[data-f=min]');if(document.activeElement!==h)h.value=o.min||S.cfg.rgm}}
 }
-$('#tySeg').addEventListener('change',e=>{F.type=e.target.value;F.n=0;F.st.prep.pick=null;F.st.pres.pick=null;renderPlan()});
-$('#pN').addEventListener('input',e=>{F.n=parseInt(e.target.value)||0;F.st.pres.pick=null;renderPlan()});
+$('#tySeg').addEventListener('change',e=>{F.type=e.target.value;F.ph=0;F.st.prep.pick=null;F.st.pres.pick=null;renderPlan()});
+$('#pN').addEventListener('input',e=>{F.ph=parseFloat(e.target.value)||0;$('#pNtx').textContent='= '+durTxt(prepMin(F));F.st.prep.pick=null;F.st.pres.pick=null;renderPlan()});
 $('#stCard').addEventListener('input',e=>{
   const i=e.target,s=i.closest('.stg')?.dataset.s,f=i.dataset.f;if(!s||!f)return;const o=F.st[s];
   if(f==='done'){o.done=i.checked;o.pick=null}
@@ -555,7 +572,7 @@ function renderPlan(){
   const rows=S.designers.filter(d=>deptOk(d)||d.id===F.designer).map(d=>({d,r:planFor(d.id,auto,O)})).sort((a,b)=>a.r.err?1:b.r.err?-1:finKey(a.r)<finKey(b.r)?-1:1);
   const cellTxt=(r,s)=>{if(F.st[s].done)return '<span class="pill">Done</span>';const a=r.out[s];if(!a.length)return '—';
     return s==='rgm'?esc(fmtD(a[0].date)+' '+fmtT(a[0].s)):esc(a.length>1?short(a[0])+' → '+short(a[a.length-1]):short(a[0]))};
-  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+TY[F.type]+' · prep '+prepN(F)+' slot'+(prepN(F)>1?'s':'')+'</p><table class="av"><thead><tr><th>Designer</th><th>RGM</th><th>CDP prep</th><th>Presentation</th><th></th></tr></thead><tbody>'+rows.map(({d,r},i)=>
+  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+TY[F.type]+' · prep '+durTxt(prepMin(F))+'</p><table class="av"><thead><tr><th>Designer</th><th>RGM</th><th>CDP prep</th><th>Presentation</th><th></th></tr></thead><tbody>'+rows.map(({d,r},i)=>
     '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td>'+(r.err?'<td colspan="3" class="warn">'+esc(r.err)+'</td>':STG.map(s=>'<td>'+cellTxt(r,s)+'</td>').join(''))+
     '<td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>').join('')+'</tbody></table>';
   $('#calDes').innerHTML='<option value="">Select designer…</option>'+S.designers.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');
@@ -566,7 +583,7 @@ function renderPlan(){
   for(const s of STG){const w=$('.stg[data-s='+s+'] .when'),o=F.st[s];
     if(o.done){w.innerHTML='<span class="mut">Marked as done — no slot booked.</span>';continue}
     if(!cur){w.innerHTML='<span class="mut">Choose a designer to see slots.</span>';continue}
-    const sl=cur.out[s];const len=s==='rgm'?hm(rgmMin(F)):s==='prep'?prepN(F)+' slot'+(prepN(F)>1?'s':''):'1 slot';
+    const sl=cur.out[s];const len=s==='rgm'?hm(rgmMin(F)):s==='prep'?durTxt(prepMin(F)):'1 slot';
     w.innerHTML=sl.length?'<b>'+sl.map(x=>esc(lab(x))).join('<br>')+'</b><br><span class="mut">'+len+(o.des?' · with '+esc(dName(o.des)||''):'')+(o.pick?' · picked by you':' · earliest free')+'</span>':'<span class="mut">—</span>';
   }
   $('#book').disabled=!(cur&&!cur.err&&!dup);
@@ -601,7 +618,8 @@ function renderCal(O){
       if(past)return '<button class="sl past" disabled><b>Past</b>'+sName(k)+slotLines(o,k)+'</button>';
       if(m==='note')return '<button class="sl free notable"'+attrs+'><b>'+(o&&o.note?'Edit note':left>0?'Add note · '+hm(left)+' free':'Add note')+'</b>'+sName(k)+slotLines(o,k)+'</button>';
       if(mn)return '<button class="sl plan '+mn.s+'"'+attrs+'><b>'+SN[mn.s]+(mn.x.s!=null&&mn.x.e-mn.x.s<cap(k)?' '+fmtT(mn.x.s):'')+'</b>'+sName(k)+slotLines(o,k)+'</button>';
-      const ok=isS?(sgPartial(F)?left>=sgMin(F):u===0):isP?(m===F.kind&&prPartial(F)?left>=prMin(F):u===0):m==='rgm'?left>=rgmMin(F):u===0;
+      const fo=t=>t>=cap(k)?u===0:left>=t;
+      const ok=isS?fo(sgTot(F)):isP?fo(m===F.kind?meetTot(F):prepTotP(F)):m==='rgm'?left>=rgmMin(F):m==='prep'?fo(prepMin(F)):u===0;
       const cls=u===0?'free':left>0?'part':'taken';
       const t=u===0?'Free':left>0?hm(left)+' free':'Full';
       return '<button class="sl '+cls+'"'+(ok?attrs:' disabled')+'><b>'+t+'</b>'+sName(k)+slotLines(o,k)+'</button>';
@@ -689,7 +707,7 @@ document.addEventListener('click',async e=>{
   if(a==='choose'){F.designer=id;F.noteAt=null;F.sg.pick=null;clearPrPicks();STG.forEach(s=>F.st[s].pick=null);renderPlan();$('#calCard').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='mode'){F.mode=t.dataset.s;F.noteAt=null;renderPlan()}
   else if(a==='auto'){STG.forEach(s=>F.st[s].pick=null);F.sg.pick=null;clearPrPicks();renderPlan()}
-  else if(a==='nDef'){F.n=0;renderPlan()}
+  else if(a==='nDef'){F.ph=0;renderPlan()}
   else if(a==='cal'){const n=+t.dataset.n;F.cal=n?addD(F.cal,n):monday();renderPlan()}
   else if(a==='cell'){
     const pos={date:t.dataset.d,k:t.dataset.k};
@@ -728,13 +746,16 @@ document.addEventListener('click',async e=>{
   else if(a==='editBk')loadBooking(S.bookings.find(b=>b.id===id));
   else if(a==='editPair')loadPair(t.dataset.pid,t.dataset.k);
   else if(a==='sched')schedule(t.dataset.pid,t.dataset.k);
+  else if(a==='delPid'){const pid=t.dataset.pid,ps=S.projects.filter(x=>samePid(x.pid,pid)),bs=S.bookings.filter(x=>samePid(x.pid,pid)),nm=(ps[0]||bs[0]||{}).client||pid;
+    openDlg('Delete this project?','<p><b>'+esc(nm)+'</b> · PID '+esc(pid)+'</p><p>This removes '+(ps.length?'the CDP package (RGM, prep, presentation)':'')+(ps.length&&bs.length?' and ':'')+(bs.length?bs.length+' milestone booking(s)':'')+' and frees all their slots. It cannot be undone — take a Full backup first if unsure.</p>',
+      [{label:'Cancel',cls:'ghost'},{label:'Delete project',cls:'danger',fn:async()=>{for(const x of ps)await del('projects',x.id);for(const x of bs)await del('bookings',x.id);if(F.editId&&[...ps,...bs].some(x=>x.id===F.editId))resetForm();flash(nm+' deleted.')}}])}
   else if(a==='clrSt'){const p=S.projects.find(x=>x.id===id);if(!p)return;const{id:_,...rest}=p;const stages={...p.stages};stages[t.dataset.s]={...stages[t.dataset.s],slots:[]};await put('projects',p.id,{...rest,stages,updatedAt:Date.now()});flash(SN[t.dataset.s]+' cleared for '+cname(p)+' — set a new date on the card or use Edit CDP package.')}
   else if(a==='delBk'){await del('bookings',id);if(F.editId===id)resetForm()}
 });
 async function book(btn){
   const pid=$('#pPid').value.trim();if(!pid||!F.type||!cur||cur.err)return;
   btn.disabled=true;
-  const stages={};for(const s of STG){const o=F.st[s];stages[s]={done:o.done,slots:o.done?[]:cur.out[s]};if(s==='rgm'){stages[s].min=rgmMin(F);stages[s].custom=o.custom}if(s==='prep'){stages[s].n=prepN(F);stages[s].custom=F.n>0&&F.n!==S.cfg[F.type]}if(o.des&&o.des!==F.designer)stages[s].designerId=o.des}
+  const stages={};for(const s of STG){const o=F.st[s];stages[s]={done:o.done,slots:o.done?[]:cur.out[s]};if(s==='rgm'){stages[s].min=rgmMin(F);stages[s].custom=o.custom}if(s==='prep'){stages[s].n=prepN(F);stages[s].min=prepMin(F);stages[s].custom=prepMin(F)!==(S.cfg[F.type]||2)*SLOTM()}if(o.des&&o.des!==F.designer)stages[s].designerId=o.des}
   const old=F.editId&&S.projects.find(p=>p.id===F.editId);
   await put('projects',F.editId||uid(),{pid,type:F.type,budget:$('#pBud').value?Number($('#pBud').value):null,client:$('#pClient').value.trim(),designerId:F.designer,stages,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()});
   flash((F.editId?'Updated ':'Booked ')+pid+' ('+TY[F.type]+') with '+dName(F.designer)+'.');resetForm();
@@ -748,7 +769,7 @@ $('#sgHrs').addEventListener('input',e=>{F.sg.hrs=parseFloat(e.target.value)||0;
 const projOf=pid=>pid&&S.projects.find(p=>p.stages&&(p.pid||'').toLowerCase()===pid.toLowerCase());
 const samePid=(a,b)=>(a||'').toLowerCase()===(b||'').toLowerCase();
 function guessDes(pid){const pr=projOf(pid);const bs=S.bookings.filter(b=>samePid(b.pid,pid)&&dName(b.designerId)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));return (bs[0]&&bs[0].designerId)||(pr&&dName(pr.designerId)&&pr.designerId)||''}
-const newPr=k=>({[k+'p']:{done:false,n:0,des:'',pick:null},[k]:{done:false,custom:false,hrs:0,des:'',pick:null}});
+const newPr=k=>({[k+'p']:{done:false,hrs:0,des:'',pick:null},[k]:{done:false,custom:false,hrs:0,des:'',pick:null}});
 function clearPrPicks(){if(F.pr)Object.values(F.pr).forEach(o=>o.pick=null)}
 function setKind(k){
   F.kind=k;F.sg.pick=null;STG.forEach(s=>F.st[s].pick=null);F.noteAt=null;F.prIds={};
@@ -759,7 +780,7 @@ function setKind(k){
 $('#prCard').addEventListener('input',e=>{
   const i=e.target,w=i.closest('.stg');if(!w||!F.pr)return;const part=w.dataset.pp==='p'?F.kind+'p':F.kind,o=F.pr[part],f=i.dataset.f;if(!f)return;
   if(f==='done'){o.done=i.checked;o.pick=null;if(part===F.kind+'p')F.pr[F.kind].pick=null}
-  if(f==='n'){o.n=parseInt(i.value)||0;o.pick=null;F.pr[F.kind].pick=null}
+  if(f==='n'){o.hrs=parseFloat(i.value)||0;o.pick=null;F.pr[F.kind].pick=null}
   if(f==='custom'){o.custom=i.checked;if(!o.hrs)o.hrs=maxCap()/60;o.pick=null}
   if(f==='hrs'){o.hrs=parseFloat(i.value)||0;o.pick=null}
   if(f==='des'){o.des=i.value===F.designer?'':i.value;const nd=o.des||F.designer;let O=occ(F.prIds.p||null);if(F.prIds.m)O=occ2(O,F.prIds.m);
@@ -772,10 +793,10 @@ function renderPair(pid){
   $('#prTitle').textContent='3 · '+SN[k]+' — prep and meeting';
   const rows={p:$('#prCard [data-pp=p]'),m:$('#prCard [data-pp=m]')};
   rows.p.className='stg '+pk;rows.m.className='stg '+k;
-  rows.p.querySelector('.pn').textContent=SN[pk];rows.m.querySelector('.pn').textContent=SN[k]+' · 1 slot by default';
+  rows.p.querySelector('.pn').textContent=SN[pk];rows.m.querySelector('.pn').textContent=SN[k]+' · 1 slot by default';rows.p.querySelector('.pn').textContent=SN[pk]+' · '+durTxt(PAIR[k]*SLOTM())+' by default';
   const fill=(row,o)=>{row.querySelector('[data-f=done]').checked=o.done;const ds=row.querySelector('[data-f=des]');if(document.activeElement!==ds)ds.innerHTML=dOpts(o.des,'Project designer'+(F.designer?' ('+(dName(F.designer)||'')+')':''));ds.closest('.dsel').hidden=o.done};
   fill(rows.p,P);fill(rows.m,M);
-  const ni=rows.p.querySelector('[data-f=n]');if(document.activeElement!==ni)ni.value=prepCount(F);rows.p.querySelector('[data-w=n]').hidden=P.done;
+  const ni=rows.p.querySelector('[data-f=n]');if(document.activeElement!==ni)ni.value=prepTotP(F)/60;rows.p.querySelector('[data-w=ntx]').textContent='= '+durTxt(prepTotP(F));rows.p.querySelector('[data-w=n]').hidden=P.done;
   rows.m.querySelector('[data-f=custom]').checked=M.custom;rows.m.querySelector('[data-w=hrs]').hidden=!M.custom||M.done;const hi=rows.m.querySelector('[data-f=hrs]');if(document.activeElement!==hi)hi.value=M.hrs||maxCap()/60;
   $('#calCard').hidden=false;$('#cancelSg').hidden=!F.editId;$('#bookSg').textContent=F.editId?'Save changes':'Book '+SN[k];
   const dup=!F.editId&&S.bookings.find(b=>b.stage===k&&samePid(b.pid,pid));
@@ -786,7 +807,7 @@ function renderPair(pid){
   const rowsA=S.designers.filter(d=>deptOk(d)||d.id===F.designer).map(d=>({d,r:planPair(d.id,auto,Ox)})).sort((a,b)=>a.r.err?1:b.r.err?-1:(a.r.out[k][0]?ord(a.r.out[k][0]):'z')<(b.r.out[k][0]?ord(b.r.out[k][0]):'z')?-1:1);
   const ct=(r,x)=>F.pr[x].done?'<span class="pill">Done</span>':r.out[x].length?esc(r.out[x].length>1?short(r.out[x][0])+' → '+short(r.out[x][r.out[x].length-1]):lab(r.out[x][0])):'—';
   const g=guessDes(pid);
-  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+SN[k]+' · prep '+slotsTxt(prepCount(F))+' + meeting '+(M.custom?hm(prMin(F)||0):'1 slot')+'</p><table class="av"><thead><tr><th>Designer</th><th>'+SN[pk]+'</th><th>'+SN[k]+'</th><th></th></tr></thead><tbody>'+rowsA.map(({d,r},i)=>
+  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+SN[k]+' · prep '+durTxt(prepTotP(F))+' + meeting '+durTxt(meetTot(F))+'</p><table class="av"><thead><tr><th>Designer</th><th>'+SN[pk]+'</th><th>'+SN[k]+'</th><th></th></tr></thead><tbody>'+rowsA.map(({d,r},i)=>
     '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(g===d.id?' <span class="pill">Project designer</span>':'')+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td>'+(r.err?'<td colspan="2" class="warn">'+esc(r.err)+'</td>':'<td>'+ct(r,pk)+'</td><td>'+ct(r,k)+'</td>')+
     '<td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>').join('')+'</tbody></table>';
   $('#calDes').innerHTML='<option value="">Select designer…</option>'+S.designers.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');
@@ -819,7 +840,7 @@ async function bookPair(btn){
     if(o.done&&old){const{id:_,...rest}=old;await put('bookings',old.id,{...rest,...base,done:true,updatedAt:Date.now()});continue}
     if(o.done)continue;
     const doc={...base,stage:x,designerId:o.des||FF.designer,slots:plan.out[x],done:false,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()};
-    if(part==='p'){doc.n=prepCount(FF);doc.custom=false;doc.min=null}else{doc.custom=!!o.custom;doc.min=prMin(FF)}
+    if(part==='p'){doc.n=prepCount(FF);doc.min=prepTotP(FF);doc.custom=doc.min!==PAIR[k]*SLOTM()}else{doc.custom=!!o.custom;doc.min=prMin(FF)}
     await put('bookings',oldId||uid(),old?{...Object.fromEntries(Object.entries(old).filter(([q])=>q!=='id')),...doc}:doc);
   }
   flash((FF.editId?'Updated ':'Booked ')+SN[k]+' (prep + meeting) for '+pid+' with '+dName(FF.designer)+'.');resetForm();
@@ -832,7 +853,7 @@ function loadPair(pid,k){
   const sp=ord(startPos());
   const fillO=(o,b)=>{if(!b)return;o.done=!!b.done;o.des=b.designerId!==F.designer?b.designerId:'';o.pick=!b.done&&b.slots&&b.slots[0]&&ord(b.slots[0])>=sp?{date:b.slots[0].date,k:b.slots[0].k}:null};
   fillO(F.pr[k+'p'],bp);fillO(F.pr[k],bm);
-  if(bp&&!bp.done)F.pr[k+'p'].n=bp.n||(bp.slots||[]).length||0;
+  if(bp&&!bp.done)F.pr[k+'p'].hrs=bTot(bp)/60;
   if(bm){F.pr[k].custom=!!bm.custom;F.pr[k].hrs=bm.custom&&bm.min?bm.min/60:0}
   F.mode=[k+'p',k].find(x=>!F.pr[x].done)||'note';
   $('#pPid').value=pid||'';$('#pBud').value=any&&any.budget!=null?any.budget:'';$('#pClient').value=(any&&any.client)||'';
@@ -848,7 +869,7 @@ function renderSingle(pid){
   const k=F.kind,m=sgMin(F);
   $('#sgTitle').textContent='3 · '+SN[k]+' — time required';
   $('#sgCustom').checked=F.sg.custom;$('#sgHrsW').hidden=!F.sg.custom;if(document.activeElement!==$('#sgHrs'))$('#sgHrs').value=F.sg.hrs||sgN(k)*maxCap()/60;
-  $('#sgHint').textContent=!F.sg.custom?slotsTxt(sgN(k))+' (default).':m<maxCap()?hm(m)+' — uses part of a slot; the rest stays free.':hm(m)+' — takes '+Math.ceil(m/maxCap())+' whole slots.';
+  $('#sgHint').textContent=!F.sg.custom?slotsTxt(sgN(k))+' (default).':'= '+durTxt(m)+(m%SLOTM()?' — the part-slot leaves the rest of that slot free.':'')+'';
   $('#calCard').hidden=false;$('#cancelSg').hidden=!F.editId;$('#bookSg').textContent=F.editId?'Save changes':'Book '+SN[k];
   const dupB=S.bookings.find(b=>b.id!==F.editId&&b.stage===k&&(b.pid||'').toLowerCase()===pid.toLowerCase());
   $('#sgMsg').textContent=dupB?SN[k]+' is already booked for '+pid+(dupB.slots&&dupB.slots[0]?' ('+short(dupB.slots[0])+')':'')+'. Booking again adds a second one.':'';
@@ -889,7 +910,7 @@ function loadProject(p){
   const sp=ord(startPos());
   for(const s of STG){const st=p.stages[s]||{};F.st[s].done=!!st.done;F.st[s].des=st.designerId&&st.designerId!==p.designerId?st.designerId:'';F.st[s].pick=!st.done&&st.slots&&st.slots[0]&&ord(st.slots[0])>=sp?{date:st.slots[0].date,k:st.slots[0].k}:null}
   const r=p.stages.rgm||{};F.st.rgm.custom=!!r.custom;F.st.rgm.min=r.custom?r.min:0;
-  const pr=p.stages.prep||{};F.n=pr.n||(pr.slots&&pr.slots.length)||0;
+  const pr=p.stages.prep||{};F.ph=(pr.min||(pr.n||(pr.slots&&pr.slots.length)||0)*SLOTM())/60;
   F.mode=STG.find(s=>!F.st[s].done)||'note';
   $('#pPid').value=p.pid||'';$('#pBud').value=p.budget??'';$('#pClient').value=p.client||'';
   $('[data-tab=plan]').click();renderPlan();window.scrollTo({top:0});
@@ -999,8 +1020,8 @@ function renderProjects(){
     // ---- Sales (NET): RGM · CDP prep · Presentation, side by side ----
     const salesHtml=g.projs.length?g.projs.map(p=>{
       const cell=st_=>{const st=p.stages[st_]||{},sl=st.slots||[],sd_=sdes(p,st_);
-        const len=st_==='rgm'?hm(st.min||S.cfg.rgm):st_==='prep'?slotsTxt(st.n||sl.length||prepN({n:0,type:p.type})):'1 slot';
-        const need=st_==='rgm'?{part:st.min||S.cfg.rgm}:{n:st_==='prep'?(st.n||sl.length||1):1};
+        const tt=stTot(p,st_),len=st_==='rgm'?hm(tt):durTxt(tt);
+        const need={part:Math.min(tt,SLOTM())};
         return '<div class="'+st_+'"><b>'+SN[st_]+'</b> <span class="mut">'+len+(st.custom?' (custom)':'')+'</span>'+(sl.length&&!st.done?' <button class="btn danger sm" data-act="clrSt" data-arm="0" data-id="'+esc(p.id)+'" data-s="'+st_+'" style="min-height:28px;padding:2px 8px">Clear</button>':'')+
           editor({t:'cdp',id:p.id,s:st_,des:sd_,slots:sl,done:st.done,need,own:p.id,self:p})+'</div>'};
       return '<div class="mut">'+(p.type?TY[p.type]:'CDP')+' · project designer '+esc(dName(p.designerId)||'removed')+'</div><div class="sales">'+STG.map(cell).join('')+'</div>'+
@@ -1008,8 +1029,8 @@ function renderProjects(){
     }).join(''):'<div class="unb">Not booked yet. <button class="btn ghost sm" data-act="sched" data-pid="'+esc(g.pid)+'" data-k="cdp">Schedule CDP</button></div>';
     // ---- Milestone: IM → … → PKO, one under another; prep + meeting grouped ----
     const bOf=st=>g.bks.filter(b=>b.stage===st).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-    const row=(b,label)=>'<div class="mr"><span><b>'+esc(label)+'</b><br><span class="mut">'+(b.custom&&b.min?hm(b.min):slotsTxt(b.n||(b.slots||[]).length||sgN(b.stage)))+'</span><br><button class="btn danger sm" data-act="delBk" data-arm="0" data-id="'+esc(b.id)+'" style="min-height:28px;padding:2px 8px;margin-top:4px">Delete</button></span><div>'+
-      editor({t:'bk',id:b.id,s:b.stage,des:b.designerId,slots:b.slots||[],done:b.done,need:b.custom&&b.min&&b.min<maxCap()?{part:b.min}:{n:b.custom&&b.min?Math.ceil(b.min/maxCap()):(b.n||(b.slots||[]).length||sgN(b.stage))},own:b.id})+'</div></div>';
+    const row=(b,label)=>'<div class="mr"><span><b>'+esc(label)+'</b><br><span class="mut">'+durTxt(bTot(b))+'</span><br><button class="btn danger sm" data-act="delBk" data-arm="0" data-id="'+esc(b.id)+'" style="min-height:28px;padding:2px 8px;margin-top:4px">Delete</button></span><div>'+
+      editor({t:'bk',id:b.id,s:b.stage,des:b.designerId,slots:b.slots||[],done:b.done,need:{part:Math.min(bTot(b),SLOTM())},own:b.id})+'</div></div>';
     const msHtml=MS.map(m=>{
       const pr=m.p?bOf(m.k+'p'):[],mt=bOf(m.k);
       if(!pr.length&&!mt.length)return '<div class="msg '+m.k+'"><div class="gh"><span><b>'+m.n+'</b> <span class="unb">· not scheduled'+(m.p?' (prep '+slotsTxt(m.p)+' + meeting)':'')+'</span></span><button class="btn ghost sm" data-act="sched" data-pid="'+esc(g.pid)+'" data-k="'+m.k+'">Schedule</button></div></div>';
@@ -1017,7 +1038,7 @@ function renderProjects(){
       return '<div class="msg '+m.k+'"><div class="gh"><b>'+m.n+(m.p?' <span class="mut">· prep + meeting</span>':'')+'</b><span class="ac"><button class="btn ghost sm" data-act="'+(m.p?'editPair':'editBk')+'" data-pid="'+esc(g.pid)+'" data-k="'+m.k+'" data-id="'+esc(mt[0]?mt[0].id:pr[0].id)+'">Edit'+(m.p?' both':'')+'</button></span></div>'+
         pr.map((b,i)=>row(b,'Prep'+(pr.length>1?' '+(i+1):''))).join('')+mt.map((b,i)=>row(b,m.p?'Meeting'+(mt.length>1?' '+(i+1):''):'Visit'+(mt.length>1?' '+(i+1):''))).join('')+'</div>';
     }).join('');
-    return '<article class="pj"><div class="hd"><h3>'+esc(g.pid)+(info.client?' · '+esc(info.client):'')+'</h3>'+status+'</div>'+(bud!=null?'<div class="mut">Budget '+esc(rs(bud))+'</div>':'')+
+    return '<article class="pj"><div class="hd"><h3>'+esc(g.pid)+(info.client?' · '+esc(info.client):'')+'</h3><span class="ac" style="align-items:center">'+status+'<button class="btn danger sm" data-act="delPid" data-pid="'+esc(g.pid)+'">Delete project</button></span></div>'+(bud!=null?'<div class="mut">Budget '+esc(rs(bud))+'</div>':'')+
       '<div class="sec">SALES (NET)</div>'+salesHtml+'<div class="sec">MILESTONE</div>'+msHtml+
       (g.iss.length&&!g.done?'<p class="warn" style="margin:10px 0 0">'+g.iss.map(esc).join(' · ')+' — use Edit to pick new slots.</p>':'')+
       (g.due.length&&!g.iss.length?'<p class="mut" style="margin:10px 0 0">'+[...new Set(g.due)].join(', ')+' slot has passed — tick Done if it happened, or Edit to re-book.</p>':'')+
@@ -1027,8 +1048,8 @@ function renderProjects(){
 // minutes used in a slot by others (ignores the given document; for CDP also counts that project's other stages)
 function usedBy(O,dd,p,own,self,stage){
   const o=slotO(O,dd,p);let u=0;
-  if(o){if(blocks(o.note))return cap(p.k);for(const it of o.items){if(it.p.id===own)continue;u+=it.s==='rgm'?rgmLen(it.x):it.x.s!=null?it.x.e-it.x.s:cap(p.k)}}
-  if(self)for(const t of STG){if(t===stage||!self.stages[t]||self.stages[t].done||sdes(self,t)!==dd)continue;for(const y of self.stages[t].slots||[])if(y.date===p.date&&y.k===p.k)u+=t==='rgm'?rgmLen(y):cap(p.k)}
+  if(o){if(blocks(o.note))return cap(p.k);for(const it of o.items){if(it.p.id===own)continue;u+=xLen(it.x,p.k,it.s==='rgm')}}
+  if(self)for(const t of STG){if(t===stage||!self.stages[t]||self.stages[t].done||sdes(self,t)!==dd)continue;for(const y of self.stages[t].slots||[])if(y.date===p.date&&y.k===p.k)u+=xLen(y,p.k,t==='rgm')}
   return Math.min(u,cap(p.k));
 }
 const slotFree=(O,dd,p,own,need,self,stage)=>!offReason(dd,p.date,p.k)&&cap(p.k)-usedBy(O,dd,p,own,self,stage)>=(need.part||cap(p.k));
@@ -1036,16 +1057,19 @@ async function setWhen(t,id,stage,date,k){
   if(!date)return;
   const O=occ(null);let doc,dd,need,self=null;
   if(t==='cdp'){doc=S.projects.find(x=>x.id===id);if(!doc)return;self=doc;const st=doc.stages[stage];dd=sdes(doc,stage);
-    need=stage==='rgm'?{part:st.min||S.cfg.rgm}:{n:stage==='prep'?(st.n||(st.slots||[]).length||prepN({n:0,type:doc.type})):1}}
-  else{doc=S.bookings.find(x=>x.id===id);if(!doc)return;dd=doc.designerId;
-    need=doc.custom&&doc.min&&doc.min<maxCap()?{part:doc.min}:{n:doc.custom&&doc.min?Math.ceil(doc.min/maxCap()):(doc.n||(doc.slots||[]).length||sgN(doc.stage))}}
+    need={tot:stTot(doc,stage)}}
+  else{doc=S.bookings.find(x=>x.id===id);if(!doc)return;dd=doc.designerId;need={tot:bTot(doc)}}
+  need.part=Math.min(need.tot,SLOTM());
   const cur0=(t==='cdp'?doc.stages[stage].slots:doc.slots)||[];
   if(!k){const pref=cur0[0]?cur0[0].k:'M';k=[pref,pref==='M'?'E':'M'].find(q=>slotFree(O,dd,{date,k:q},id,need,self,stage))||pref}
   const used=p=>usedBy(O,dd,p,id,self,stage);
-  const first={date,k},slots=[];
-  if(need.part){const u=Math.min(used(first),cap(k)-need.part),s0=SL(k)[0]+Math.max(0,u);slots.push({date,k,s:s0,e:s0+need.part})}
-  else{const full=p=>t==='cdp'?{date:p.date,k:p.k}:{date:p.date,k:p.k,s:SL(p.k)[0],e:SL(p.k)[1]};slots.push(full(first));
-    let pos=nextPos(first),i=0;while(slots.length<need.n&&i++<900){if(!offReason(dd,pos.date,pos.k)&&used(pos)===0)slots.push(full(pos));pos=nextPos(pos)}}
+  const first={date,k},slots=[];let rem=need.tot;
+  const fmt=x=>t==='cdp'&&x.s===SL(x.k)[0]&&x.e===SL(x.k)[1]?{date:x.date,k:x.k}:x;
+  const put1=(p,forced)=>{const c=cap(p.k),u=used(p);
+    if(rem>=c){if(!forced&&(offReason(dd,p.date,p.k)||u>0))return;slots.push(fmt({date:p.date,k:p.k,s:SL(p.k)[0],e:SL(p.k)[1]}));rem-=c}
+    else{if(!forced&&(offReason(dd,p.date,p.k)||c-u<rem))return;const s0=SL(p.k)[0]+Math.max(0,Math.min(u,c-rem));slots.push(fmt({date:p.date,k:p.k,s:s0,e:s0+rem}));rem=0}};
+  if(stage==='rgm'&&t==='cdp'){const u=Math.min(used(first),cap(k)-rem),s0=SL(k)[0]+Math.max(0,u);slots.push({date,k,s:s0,e:s0+rem});rem=0}
+  else{put1(first,true);let pos=nextPos(first),i=0;while(rem>0&&i++<1500){put1(pos,false);pos=nextPos(pos)}}
   const clash=!slotFree(O,dd,first,id,need,self,stage);
   const{id:_,...rest}=doc;
   if(t==='cdp'){const stages={...doc.stages};stages[stage]={...stages[stage],slots};await put('projects',doc.id,{...rest,stages,updatedAt:Date.now()})}
@@ -1195,13 +1219,16 @@ const firebaseConfig = {
   measurementId: "G-KWGNVY22CL"
 };
 const OWNER='aakash.ext.05@gmail.com';
+// Microsoft sign-in: 'consumers' = personal Microsoft accounts (Outlook/Hotmail/Live) only;
+// or your company's Microsoft 365 tenant ID (from Microsoft Entra → Overview) for work accounts only.
+const MS_TENANT='consumers';
 // =====================================================================================================
 const V='10.12.2';
-const gate=document.getElementById('gate'),gMsg=document.getElementById('gMsg'),gIn=document.getElementById('gIn'),gOut=document.getElementById('gOut');
-const show=(m,signin,other)=>{gate.hidden=false;gMsg.textContent=m;gIn.hidden=!signin;gOut.hidden=!other};
+const gate=document.getElementById('gate'),gMsg=document.getElementById('gMsg'),gIn=document.getElementById('gIn'),gMs=document.getElementById('gMs'),gOut=document.getElementById('gOut');
+const show=(m,signin,other)=>{gate.hidden=false;gMsg.textContent=m;gIn.hidden=!signin;gMs.hidden=!signin;gOut.hidden=!other};
 try{
   const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-  const {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const {getAuth,GoogleAuthProvider,OAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
   const {initializeFirestore,doc,collection,setDoc,deleteDoc,onSnapshot,writeBatch}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
   const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=initializeFirestore(app,{ignoreUndefinedProperties:true});
   const wrap=s=>({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
@@ -1211,13 +1238,21 @@ try{
   const accRef=doc(fs,'access/team');
   window.FBAPI={signOut:()=>signOut(auth),setAccess:a=>setDoc(accRef,a)};
   const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
-  gIn.onclick=async()=>{try{await signInWithPopup(auth,provider)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')signInWithRedirect(auth,provider);else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')show('Sign-in failed: '+(e.code||e.message)+(e.code==='auth/unauthorized-domain'?' — add this website address under Firebase → Authentication → Settings → Authorized domains.':''),true,false)}};
+  const ms=new OAuthProvider('microsoft.com');ms.setCustomParameters({prompt:'select_account',tenant:MS_TENANT});
+  const signIn=async(pv,name)=>{try{await signInWithPopup(auth,pv)}catch(e){
+    if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){signInWithRedirect(auth,pv);return}
+    if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return;
+    const why=e.code==='auth/unauthorized-domain'?' — add this website address under Firebase → Authentication → Settings → Authorized domains.':
+      e.code==='auth/account-exists-with-different-credential'?' — this email already signs in another way (probably Google). Use that button instead.':
+      e.code==='auth/operation-not-allowed'?' — '+name+' sign-in is not switched on in Firebase yet (Authentication → Sign-in method).':'';
+    show(name+' sign-in failed: '+(e.code||e.message)+why,true,false)}};
+  gIn.onclick=()=>signIn(provider,'Google');gMs.onclick=()=>signIn(ms,'Microsoft');
   gOut.onclick=()=>signOut(auth);
   let unsub=null,live=false;
   onAuthStateChanged(auth,user=>{
     if(unsub){unsub();unsub=null}
     if(!user){if(live){location.reload();return}show('Sign in with your Google account to continue.',true,false);return}
-    const email=(user.email||'').toLowerCase();
+    const email=(user.email||((user.providerData||[]).find(p=>p.email)||{}).email||'').toLowerCase();
     show('Checking access for '+email+'…',false,false);
     unsub=onSnapshot(accRef,snap=>{
       if(!snap.exists()){
