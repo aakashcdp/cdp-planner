@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CDP Planner</title>
+<title>CDP Planner · Bonito Designs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2245%20180%20270%20425%22%20role%3D%22img%22%20aria-label%3D%22Bonito%20Designs%22%3E%3Cpath%20fill%3D%22%23dd4b5c%22%20d%3D%22M%20293.1%20455.2%20C%20276.2%20430%20247.4%20413.4%20214.8%20413.4%20L%20214.8%20455.1%20C%20215.5%20455.1%20216.3%20455.1%20217.1%20455.2%20C%20245.1%20456.4%20267.5%20479.6%20267.5%20507.9%20C%20267.5%20536.3%20245.1%20559.5%20217.1%20560.7%20L%2096.4%20560.7%20L%2096.4%20455.2%20L%20173%20455.2%20L%20173%20378.6%20L%20211.5%20378.6%20C%20212.6%20378.6%20213.7%20378.6%20214.8%20378.5%20C%20246.1%20377.5%20273.5%20361.2%20289.9%20336.8%20C%20300.1%20321.8%20306%20303.6%20306%20284.1%20C%20306%20264.5%20300.1%20246.3%20289.9%20231.3%20C%20273.5%20206.9%20246.1%20190.6%20214.8%20189.6%20C%20213.7%20189.5%20212.6%20189.5%20211.5%20189.5%20L%2054.7%20189.5%20L%2054.7%20378.6%20L%2096.4%20378.6%20L%2096.4%20231.3%20L%20213.9%20231.3%20C%20214.2%20231.3%20214.5%20231.3%20214.8%20231.3%20C%20242.4%20233%20264.3%20256%20264.3%20284.1%20C%20264.3%20312.1%20242.4%20335.1%20214.8%20336.8%20C%20214.5%20336.8%20214.2%20336.8%20213.9%20336.8%20L%20138.2%20336.8%20L%20138.2%20413.4%20L%2054.7%20413.4%20L%2054.7%20602.5%20L%20214.8%20602.5%20C%20247.4%20602.5%20276.2%20585.9%20293.1%20560.7%20C%20303.3%20545.7%20309.2%20527.5%20309.2%20507.9%20C%20309.2%20488.4%20303.3%20470.2%20293.1%20455.2%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -12,8 +13,8 @@
    PICTURE: the designer's slot calendar with the three stages painted in.
    COLOUR and TYPE: warm white + deep studio teal; RGM blue, prep ochre, presentation plum. Outfit + Inter.
    LAYOUT: title band, tabs, booking steps left, availability + calendar right; stacks below 900px. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#131615);--panel:light-dark(#fff,#1c201f);--ink:light-dark(#1b1f1e,#ebe9e4);--mut:light-dark(#5f6664,#9ea5a2);--line:light-dark(#e2ded6,#2d3331);--acc:light-dark(#22575c,#86c4c9);--accbg:light-dark(#22575c,#1f4246);--rgm:#3d6db0;--prep:#c38522;--pres:#9a4b78;--bad:light-dark(#b3261e,#ff8a80);--off:light-dark(#efebe4,#252a28)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:light-dark(#f6f4f0,#131615);--panel:light-dark(#fff,#1c201f);--ink:light-dark(#1b1f1e,#ebe9e4);--mut:light-dark(#5f6664,#9ea5a2);--line:light-dark(#e2ded6,#2d3331);--acc:light-dark(#22575c,#86c4c9);--accbg:light-dark(#22575c,#1f4246);--rgm:#3d6db0;--prep:#c38522;--pres:#9a4b78;--bad:light-dark(#b3261e,#ff8a80);--off:light-dark(#efebe4,#252a28)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
@@ -27,6 +28,14 @@ h1{font-size:clamp(32px,5vw,46px)}h2{font-size:21px;margin-bottom:12px}h3{font-s
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 section[hidden],[hidden]{display:none!important}
 .flow{max-width:860px}
+.brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.brand .logo{height:46px;width:auto;flex:none}
+.brand h1{font-size:clamp(24px,3.4vw,34px);padding-left:18px;border-left:1px solid rgba(255,255,255,.25)}
+.top{background:#163a52}
+.soft{color:#d9a441;font-size:13px;margin-top:6px}
+.sl.ovr{box-shadow:inset 0 -2px 0 #d9a441}
+.wk .sb.ovr{box-shadow:inset 2px 0 0 #d9a441}.wk .ovt{display:block;font-size:11px;color:#d9a441;padding:0 6px}
+.rgmd{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.rgmd.hi{color:#d9a441;border-color:#d9a44166}
 .wk .sb{border-radius:7px;padding:2px;margin-bottom:3px;cursor:pointer}
 .wk .sb:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
 .wk .sb.over{outline:2px dashed var(--acc);outline-offset:1px;background:color-mix(in srgb,var(--acc) 14%,transparent)}
@@ -167,7 +176,7 @@ body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <h1>CDP planner</h1>
+  <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="45 180 1480 425" role="img" aria-label="Bonito Designs"><path fill="#eef2f5" d="M 449.6 506.2 L 449.6 573.7 L 461.6 573.7 C 470.3 573.7 477.1 571 482 565.6 C 486.8 560.1 489.3 552.4 489.3 542.3 L 489.3 537.3 C 489.3 527.5 487 519.9 482.4 514.5 C 477.8 509.1 471.3 506.3 462.9 506.2ZM 438.3 583 L 438.3 497 L 462.6 497 C 470 497 476.7 498.6 482.4 501.9 C 488.2 505.2 492.6 509.9 495.7 516.1 C 498.9 522.2 500.5 529.2 500.5 537.1 L 500.5 542.6 C 500.5 550.7 498.9 557.8 495.8 563.9 C 492.7 570 488.2 574.7 482.4 578 C 476.6 581.2 469.8 582.9 462.1 583ZM 438.3 583"/><path fill="#eef2f5" d="M 588 543.2 L 550.8 543.2 L 550.8 573.7 L 594.1 573.7 L 594.1 583 L 539.4 583 L 539.4 497 L 593.5 497 L 593.5 506.2 L 550.8 506.2 L 550.8 534 L 588 534ZM 588 543.2"/><path fill="#eef2f5" d="M 655.3 544.7 C 645.6 541.9 638.5 538.4 634.1 534.3 C 629.6 530.3 627.4 525.2 627.4 519.2 C 627.4 512.5 630.1 506.9 635.6 502.4 C 641 498 648 495.8 656.7 495.8 C 662.6 495.8 667.9 496.9 672.5 499.2 C 677.1 501.5 680.7 504.6 683.2 508.7 C 685.8 512.7 687.1 517.1 687.1 521.8 L 675.7 521.8 C 675.7 516.6 674 512.5 670.7 509.5 C 667.4 506.6 662.7 505.1 656.7 505.1 C 651.1 505.1 646.7 506.3 643.6 508.8 C 640.5 511.2 638.9 514.7 638.9 519 C 638.9 522.5 640.4 525.5 643.4 527.9 C 646.3 530.4 651.4 532.6 658.5 534.6 C 665.7 536.6 671.3 538.8 675.3 541.3 C 679.4 543.7 682.4 546.5 684.3 549.7 C 686.3 553 687.2 556.8 687.2 561.1 C 687.2 568.1 684.5 573.7 679.1 577.9 C 673.6 582.1 666.4 584.2 657.3 584.2 C 651.4 584.2 645.8 583 640.7 580.8 C 635.6 578.5 631.7 575.4 628.9 571.5 C 626.1 567.5 624.7 563.1 624.7 558.1 L 636.1 558.1 C 636.1 563.3 638 567.4 641.9 570.4 C 645.7 573.4 650.9 574.9 657.3 574.9 C 663.3 574.9 667.9 573.7 671 571.2 C 674.2 568.8 675.8 565.5 675.8 561.3 C 675.8 557 674.4 553.8 671.4 551.5 C 668.4 549.2 663.1 546.9 655.3 544.7"/><path fill="#eef2f5" d="M 735.7 583 L 724.4 583 L 724.4 497 L 735.7 497ZM 735.7 583"/><path fill="#eef2f5" d="M 841.8 571.7 C 838.9 575.9 834.8 579 829.6 581.1 C 824.3 583.1 818.3 584.2 811.3 584.2 C 804.3 584.2 798.1 582.5 792.7 579.2 C 787.2 576 783 571.3 780 565.2 C 777.1 559.1 775.5 552.1 775.5 544.1 L 775.5 536.6 C 775.5 523.7 778.5 513.6 784.5 506.5 C 790.6 499.4 799.1 495.8 810 495.8 C 819 495.8 826.2 498.1 831.7 502.7 C 837.2 507.3 840.5 513.8 841.8 522.2 L 830.4 522.2 C 828.3 510.8 821.5 505.1 810.1 505.1 C 802.5 505.1 796.7 507.7 792.8 513.1 C 788.9 518.4 786.9 526.2 786.9 536.3 L 786.9 543.3 C 786.9 553 789.1 560.7 793.5 566.4 C 797.9 572.1 803.9 574.9 811.4 574.9 C 815.6 574.9 819.4 574.4 822.6 573.5 C 825.8 572.5 828.4 571 830.5 568.7 L 830.5 549.4 L 810.6 549.4 L 810.6 540.2 L 841.8 540.2ZM 841.8 571.7"/><path fill="#eef2f5" d="M 948.6 583 L 937.2 583 L 893.9 515.6 L 893.9 583 L 882.5 583 L 882.5 497 L 893.9 497 L 937.3 564.7 L 937.3 497 L 948.6 497ZM 948.6 583"/><path fill="#eef2f5" d="M 1015.9 544.7 C 1006.1 541.9 999 538.4 994.6 534.3 C 990.2 530.3 988 525.2 988 519.2 C 988 512.5 990.7 506.9 996.1 502.4 C 1001.5 498 1008.5 495.8 1017.2 495.8 C 1023.1 495.8 1028.4 496.9 1033 499.2 C 1037.6 501.5 1041.2 504.6 1043.8 508.7 C 1046.3 512.7 1047.6 517.1 1047.6 521.8 L 1036.2 521.8 C 1036.2 516.6 1034.5 512.5 1031.2 509.5 C 1027.9 506.6 1023.2 505.1 1017.2 505.1 C 1011.6 505.1 1007.3 506.3 1004.1 508.8 C 1001 511.2 999.4 514.7 999.4 519 C 999.4 522.5 1000.9 525.5 1003.9 527.9 C 1006.9 530.4 1011.9 532.6 1019.1 534.6 C 1026.2 536.6 1031.8 538.8 1035.9 541.3 C 1039.9 543.7 1042.9 546.5 1044.8 549.7 C 1046.8 553 1047.8 556.8 1047.8 561.1 C 1047.8 568.1 1045 573.7 1039.6 577.9 C 1034.2 582.1 1026.9 584.2 1017.8 584.2 C 1011.9 584.2 1006.4 583 1001.3 580.8 C 996.1 578.5 992.2 575.4 989.4 571.5 C 986.6 567.5 985.2 563.1 985.2 558.1 L 996.7 558.1 C 996.7 563.3 998.6 567.4 1002.4 570.4 C 1006.3 573.4 1011.4 574.9 1017.8 574.9 C 1023.8 574.9 1028.4 573.7 1031.6 571.2 C 1034.8 568.8 1036.4 565.5 1036.4 561.3 C 1036.4 557 1034.9 553.8 1031.9 551.5 C 1029 549.2 1023.6 546.9 1015.9 544.7"/><path fill="#eef2f5" d="M 516.2 393.2 L 458.2 393.2 L 458.2 314.9 L 516.2 314.9 C 537.6 315.1 555 332.5 555 354.1 C 555 375.5 537.7 393 516.2 393.2 M 458.2 228.9 L 514.2 228.9 C 533.2 228.8 548.6 244.2 548.6 263.2 C 548.6 282.2 533.2 297.7 514.2 297.7 L 458.2 297.7ZM 541.4 305.2 C 541.4 305.2 541.3 305.2 541.2 305.1 C 541.4 305.1 541.5 305 541.7 304.9 C 557.7 296.6 568.6 280 568.6 260.7 C 568.6 233.4 546.6 211.2 519.3 211 L 423.4 211 L 423.4 220 L 426.8 220.7 C 433.5 222 438.3 227.8 438.3 234.6 L 438.3 410.9 L 519.4 410.9 C 519.4 410.9 521 410.9 521.1 410.9 C 551 410.3 575 385.9 575 355.9 C 575 333.1 561.2 313.6 541.4 305.2"/><path fill="#eef2f5" d="M 792.3 323.5 C 789.3 343.2 779.3 361.1 764.2 374 C 749.2 386.8 730.2 393.8 710.6 393.8 C 706.5 393.8 702.2 393.5 698.1 392.9 C 676.2 389.6 657 377.9 643.9 360.1 C 630.8 342.4 625.4 320.5 628.8 298.7 C 631.7 279 641.7 261.1 656.8 248.2 C 671.8 235.4 690.8 228.4 710.4 228.4 C 714.6 228.4 718.8 228.7 722.9 229.4 C 768 236.2 799.1 278.5 792.3 323.5 M 726 209.1 C 720.8 208.2 715.5 207.9 710.4 207.9 C 660.2 207.9 616.2 244.5 608.4 295.6 C 599.9 352 638.6 404.6 695 413.2 C 700.3 414 705.5 414.4 710.6 414.4 C 760.8 414.4 804.8 377.7 812.6 326.6 C 821.2 270.3 782.4 217.6 726 209.1"/><path fill="#eef2f5" d="M 1504.8 323.5 C 1501.8 343.2 1491.9 361.1 1476.8 374 C 1461.8 386.8 1442.8 393.8 1423.2 393.8 C 1419 393.8 1414.8 393.5 1410.6 392.9 C 1388.8 389.6 1369.6 377.9 1356.5 360.1 C 1343.4 342.4 1338 320.5 1341.3 298.7 C 1344.3 279 1354.3 261.1 1369.4 248.2 C 1384.4 235.4 1403.4 228.4 1422.9 228.4 C 1427.1 228.4 1431.3 228.7 1435.5 229.4 C 1480.6 236.2 1511.7 278.5 1504.8 323.5 M 1438.6 209.1 C 1433.3 208.2 1428.1 207.9 1422.9 207.9 C 1372.8 207.9 1328.8 244.5 1321 295.6 C 1312.4 352 1351.2 404.6 1407.6 413.2 C 1412.8 414 1418 414.4 1423.2 414.4 C 1473.4 414.4 1517.4 377.7 1525.1 326.6 C 1533.7 270.3 1495 217.6 1438.6 209.1"/><path fill="#eef2f5" d="M 981.9 220.7 L 978.5 220 L 978.5 211 L 1013.3 211 L 1013.3 410.9 L 993.4 410.9 L 874.6 242.7 L 874.6 410.9 L 854.7 410.9 L 854.7 234.6 C 854.7 227.8 849.9 222 843.2 220.7 L 839.8 220 L 839.8 211 L 874.6 211 L 993.4 379.5 L 993.4 234.6 C 993.4 227.8 988.6 222 981.9 220.7"/><path fill="#eef2f5" d="M 1307 211 L 1307 243.2 L 1298 243.2 L 1297.5 240.3 C 1296.1 233.6 1290.2 228.7 1283.4 228.7 L 1233.1 228.7 L 1233.1 410.9 L 1213.2 410.9 L 1213.2 228.7 L 1163 228.7 C 1156.1 228.7 1150.2 233.6 1148.9 240.3 L 1148.3 243.2 L 1139.3 243.2 L 1139.3 211ZM 1307 211"/><path fill="#eef2f5" d="M 1111.6 401.9 L 1111.6 410.9 L 1077.2 410.9 L 1077.2 234.7 C 1077.2 227.9 1072.4 222 1065.6 220.6 L 1062.7 220 L 1062.7 211 L 1097.1 211 L 1097.1 387.2 C 1097.1 394.1 1101.9 400 1108.6 401.3ZM 1111.6 401.9"/><path fill="#dd4b5c" d="M 293.1 455.2 C 276.2 430 247.4 413.4 214.8 413.4 L 214.8 455.1 C 215.5 455.1 216.3 455.1 217.1 455.2 C 245.1 456.4 267.5 479.6 267.5 507.9 C 267.5 536.3 245.1 559.5 217.1 560.7 L 96.4 560.7 L 96.4 455.2 L 173 455.2 L 173 378.6 L 211.5 378.6 C 212.6 378.6 213.7 378.6 214.8 378.5 C 246.1 377.5 273.5 361.2 289.9 336.8 C 300.1 321.8 306 303.6 306 284.1 C 306 264.5 300.1 246.3 289.9 231.3 C 273.5 206.9 246.1 190.6 214.8 189.6 C 213.7 189.5 212.6 189.5 211.5 189.5 L 54.7 189.5 L 54.7 378.6 L 96.4 378.6 L 96.4 231.3 L 213.9 231.3 C 214.2 231.3 214.5 231.3 214.8 231.3 C 242.4 233 264.3 256 264.3 284.1 C 264.3 312.1 242.4 335.1 214.8 336.8 C 214.5 336.8 214.2 336.8 213.9 336.8 L 138.2 336.8 L 138.2 413.4 L 54.7 413.4 L 54.7 602.5 L 214.8 602.5 C 247.4 602.5 276.2 585.9 293.1 560.7 C 303.3 545.7 309.2 527.5 309.2 507.9 C 309.2 488.4 303.3 470.2 293.1 455.2"/></svg><h1>CDP planner</h1></div>
   <p id="sum">RGM → CDP prep → Presentation, booked in morning and evening slots around Monday holidays and leaves.</p>
   <p id="st">Connecting…</p>
   <div class="who" id="who" hidden><span id="whoTxt"></span><button id="signOut" type="button">Sign out</button></div>
@@ -190,7 +199,7 @@ body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=
     <h2 id="fTitle">1 · Project</h2>
     <div class="row">
      <div><label for="pPid">PID</label><input id="pPid" placeholder="e.g. PID-2041"></div>
-     <div><label for="pBud">Budget (₹)</label><input id="pBud" type="number" min="0" step="1000" inputmode="numeric"></div>
+     <div><label for="pBud">Budget (in lakhs)</label><input id="pBud" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 15"></div>
     </div>
     <label for="pClient">Client name (optional)</label><input id="pClient">
     <p class="warn" id="pidMsg" style="margin:8px 0 0"></p>
@@ -348,7 +357,7 @@ body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=
 </section>
 </div></main>
 <div id="dlg" class="dlgbg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row" id="dlgA"></div></div></div>
-<div id="gate"><div class="gc"><h1>CDP planner</h1><p id="gMsg">Loading…</p>
+<div id="gate"><div class="gc"><svg class="logo" style="height:56px;margin:0 auto 14px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="45 180 1480 425" role="img" aria-label="Bonito Designs"><path fill="#eef2f5" d="M 449.6 506.2 L 449.6 573.7 L 461.6 573.7 C 470.3 573.7 477.1 571 482 565.6 C 486.8 560.1 489.3 552.4 489.3 542.3 L 489.3 537.3 C 489.3 527.5 487 519.9 482.4 514.5 C 477.8 509.1 471.3 506.3 462.9 506.2ZM 438.3 583 L 438.3 497 L 462.6 497 C 470 497 476.7 498.6 482.4 501.9 C 488.2 505.2 492.6 509.9 495.7 516.1 C 498.9 522.2 500.5 529.2 500.5 537.1 L 500.5 542.6 C 500.5 550.7 498.9 557.8 495.8 563.9 C 492.7 570 488.2 574.7 482.4 578 C 476.6 581.2 469.8 582.9 462.1 583ZM 438.3 583"/><path fill="#eef2f5" d="M 588 543.2 L 550.8 543.2 L 550.8 573.7 L 594.1 573.7 L 594.1 583 L 539.4 583 L 539.4 497 L 593.5 497 L 593.5 506.2 L 550.8 506.2 L 550.8 534 L 588 534ZM 588 543.2"/><path fill="#eef2f5" d="M 655.3 544.7 C 645.6 541.9 638.5 538.4 634.1 534.3 C 629.6 530.3 627.4 525.2 627.4 519.2 C 627.4 512.5 630.1 506.9 635.6 502.4 C 641 498 648 495.8 656.7 495.8 C 662.6 495.8 667.9 496.9 672.5 499.2 C 677.1 501.5 680.7 504.6 683.2 508.7 C 685.8 512.7 687.1 517.1 687.1 521.8 L 675.7 521.8 C 675.7 516.6 674 512.5 670.7 509.5 C 667.4 506.6 662.7 505.1 656.7 505.1 C 651.1 505.1 646.7 506.3 643.6 508.8 C 640.5 511.2 638.9 514.7 638.9 519 C 638.9 522.5 640.4 525.5 643.4 527.9 C 646.3 530.4 651.4 532.6 658.5 534.6 C 665.7 536.6 671.3 538.8 675.3 541.3 C 679.4 543.7 682.4 546.5 684.3 549.7 C 686.3 553 687.2 556.8 687.2 561.1 C 687.2 568.1 684.5 573.7 679.1 577.9 C 673.6 582.1 666.4 584.2 657.3 584.2 C 651.4 584.2 645.8 583 640.7 580.8 C 635.6 578.5 631.7 575.4 628.9 571.5 C 626.1 567.5 624.7 563.1 624.7 558.1 L 636.1 558.1 C 636.1 563.3 638 567.4 641.9 570.4 C 645.7 573.4 650.9 574.9 657.3 574.9 C 663.3 574.9 667.9 573.7 671 571.2 C 674.2 568.8 675.8 565.5 675.8 561.3 C 675.8 557 674.4 553.8 671.4 551.5 C 668.4 549.2 663.1 546.9 655.3 544.7"/><path fill="#eef2f5" d="M 735.7 583 L 724.4 583 L 724.4 497 L 735.7 497ZM 735.7 583"/><path fill="#eef2f5" d="M 841.8 571.7 C 838.9 575.9 834.8 579 829.6 581.1 C 824.3 583.1 818.3 584.2 811.3 584.2 C 804.3 584.2 798.1 582.5 792.7 579.2 C 787.2 576 783 571.3 780 565.2 C 777.1 559.1 775.5 552.1 775.5 544.1 L 775.5 536.6 C 775.5 523.7 778.5 513.6 784.5 506.5 C 790.6 499.4 799.1 495.8 810 495.8 C 819 495.8 826.2 498.1 831.7 502.7 C 837.2 507.3 840.5 513.8 841.8 522.2 L 830.4 522.2 C 828.3 510.8 821.5 505.1 810.1 505.1 C 802.5 505.1 796.7 507.7 792.8 513.1 C 788.9 518.4 786.9 526.2 786.9 536.3 L 786.9 543.3 C 786.9 553 789.1 560.7 793.5 566.4 C 797.9 572.1 803.9 574.9 811.4 574.9 C 815.6 574.9 819.4 574.4 822.6 573.5 C 825.8 572.5 828.4 571 830.5 568.7 L 830.5 549.4 L 810.6 549.4 L 810.6 540.2 L 841.8 540.2ZM 841.8 571.7"/><path fill="#eef2f5" d="M 948.6 583 L 937.2 583 L 893.9 515.6 L 893.9 583 L 882.5 583 L 882.5 497 L 893.9 497 L 937.3 564.7 L 937.3 497 L 948.6 497ZM 948.6 583"/><path fill="#eef2f5" d="M 1015.9 544.7 C 1006.1 541.9 999 538.4 994.6 534.3 C 990.2 530.3 988 525.2 988 519.2 C 988 512.5 990.7 506.9 996.1 502.4 C 1001.5 498 1008.5 495.8 1017.2 495.8 C 1023.1 495.8 1028.4 496.9 1033 499.2 C 1037.6 501.5 1041.2 504.6 1043.8 508.7 C 1046.3 512.7 1047.6 517.1 1047.6 521.8 L 1036.2 521.8 C 1036.2 516.6 1034.5 512.5 1031.2 509.5 C 1027.9 506.6 1023.2 505.1 1017.2 505.1 C 1011.6 505.1 1007.3 506.3 1004.1 508.8 C 1001 511.2 999.4 514.7 999.4 519 C 999.4 522.5 1000.9 525.5 1003.9 527.9 C 1006.9 530.4 1011.9 532.6 1019.1 534.6 C 1026.2 536.6 1031.8 538.8 1035.9 541.3 C 1039.9 543.7 1042.9 546.5 1044.8 549.7 C 1046.8 553 1047.8 556.8 1047.8 561.1 C 1047.8 568.1 1045 573.7 1039.6 577.9 C 1034.2 582.1 1026.9 584.2 1017.8 584.2 C 1011.9 584.2 1006.4 583 1001.3 580.8 C 996.1 578.5 992.2 575.4 989.4 571.5 C 986.6 567.5 985.2 563.1 985.2 558.1 L 996.7 558.1 C 996.7 563.3 998.6 567.4 1002.4 570.4 C 1006.3 573.4 1011.4 574.9 1017.8 574.9 C 1023.8 574.9 1028.4 573.7 1031.6 571.2 C 1034.8 568.8 1036.4 565.5 1036.4 561.3 C 1036.4 557 1034.9 553.8 1031.9 551.5 C 1029 549.2 1023.6 546.9 1015.9 544.7"/><path fill="#eef2f5" d="M 516.2 393.2 L 458.2 393.2 L 458.2 314.9 L 516.2 314.9 C 537.6 315.1 555 332.5 555 354.1 C 555 375.5 537.7 393 516.2 393.2 M 458.2 228.9 L 514.2 228.9 C 533.2 228.8 548.6 244.2 548.6 263.2 C 548.6 282.2 533.2 297.7 514.2 297.7 L 458.2 297.7ZM 541.4 305.2 C 541.4 305.2 541.3 305.2 541.2 305.1 C 541.4 305.1 541.5 305 541.7 304.9 C 557.7 296.6 568.6 280 568.6 260.7 C 568.6 233.4 546.6 211.2 519.3 211 L 423.4 211 L 423.4 220 L 426.8 220.7 C 433.5 222 438.3 227.8 438.3 234.6 L 438.3 410.9 L 519.4 410.9 C 519.4 410.9 521 410.9 521.1 410.9 C 551 410.3 575 385.9 575 355.9 C 575 333.1 561.2 313.6 541.4 305.2"/><path fill="#eef2f5" d="M 792.3 323.5 C 789.3 343.2 779.3 361.1 764.2 374 C 749.2 386.8 730.2 393.8 710.6 393.8 C 706.5 393.8 702.2 393.5 698.1 392.9 C 676.2 389.6 657 377.9 643.9 360.1 C 630.8 342.4 625.4 320.5 628.8 298.7 C 631.7 279 641.7 261.1 656.8 248.2 C 671.8 235.4 690.8 228.4 710.4 228.4 C 714.6 228.4 718.8 228.7 722.9 229.4 C 768 236.2 799.1 278.5 792.3 323.5 M 726 209.1 C 720.8 208.2 715.5 207.9 710.4 207.9 C 660.2 207.9 616.2 244.5 608.4 295.6 C 599.9 352 638.6 404.6 695 413.2 C 700.3 414 705.5 414.4 710.6 414.4 C 760.8 414.4 804.8 377.7 812.6 326.6 C 821.2 270.3 782.4 217.6 726 209.1"/><path fill="#eef2f5" d="M 1504.8 323.5 C 1501.8 343.2 1491.9 361.1 1476.8 374 C 1461.8 386.8 1442.8 393.8 1423.2 393.8 C 1419 393.8 1414.8 393.5 1410.6 392.9 C 1388.8 389.6 1369.6 377.9 1356.5 360.1 C 1343.4 342.4 1338 320.5 1341.3 298.7 C 1344.3 279 1354.3 261.1 1369.4 248.2 C 1384.4 235.4 1403.4 228.4 1422.9 228.4 C 1427.1 228.4 1431.3 228.7 1435.5 229.4 C 1480.6 236.2 1511.7 278.5 1504.8 323.5 M 1438.6 209.1 C 1433.3 208.2 1428.1 207.9 1422.9 207.9 C 1372.8 207.9 1328.8 244.5 1321 295.6 C 1312.4 352 1351.2 404.6 1407.6 413.2 C 1412.8 414 1418 414.4 1423.2 414.4 C 1473.4 414.4 1517.4 377.7 1525.1 326.6 C 1533.7 270.3 1495 217.6 1438.6 209.1"/><path fill="#eef2f5" d="M 981.9 220.7 L 978.5 220 L 978.5 211 L 1013.3 211 L 1013.3 410.9 L 993.4 410.9 L 874.6 242.7 L 874.6 410.9 L 854.7 410.9 L 854.7 234.6 C 854.7 227.8 849.9 222 843.2 220.7 L 839.8 220 L 839.8 211 L 874.6 211 L 993.4 379.5 L 993.4 234.6 C 993.4 227.8 988.6 222 981.9 220.7"/><path fill="#eef2f5" d="M 1307 211 L 1307 243.2 L 1298 243.2 L 1297.5 240.3 C 1296.1 233.6 1290.2 228.7 1283.4 228.7 L 1233.1 228.7 L 1233.1 410.9 L 1213.2 410.9 L 1213.2 228.7 L 1163 228.7 C 1156.1 228.7 1150.2 233.6 1148.9 240.3 L 1148.3 243.2 L 1139.3 243.2 L 1139.3 211ZM 1307 211"/><path fill="#eef2f5" d="M 1111.6 401.9 L 1111.6 410.9 L 1077.2 410.9 L 1077.2 234.7 C 1077.2 227.9 1072.4 222 1065.6 220.6 L 1062.7 220 L 1062.7 211 L 1097.1 211 L 1097.1 387.2 C 1097.1 394.1 1101.9 400 1108.6 401.3ZM 1111.6 401.9"/><path fill="#dd4b5c" d="M 293.1 455.2 C 276.2 430 247.4 413.4 214.8 413.4 L 214.8 455.1 C 215.5 455.1 216.3 455.1 217.1 455.2 C 245.1 456.4 267.5 479.6 267.5 507.9 C 267.5 536.3 245.1 559.5 217.1 560.7 L 96.4 560.7 L 96.4 455.2 L 173 455.2 L 173 378.6 L 211.5 378.6 C 212.6 378.6 213.7 378.6 214.8 378.5 C 246.1 377.5 273.5 361.2 289.9 336.8 C 300.1 321.8 306 303.6 306 284.1 C 306 264.5 300.1 246.3 289.9 231.3 C 273.5 206.9 246.1 190.6 214.8 189.6 C 213.7 189.5 212.6 189.5 211.5 189.5 L 54.7 189.5 L 54.7 378.6 L 96.4 378.6 L 96.4 231.3 L 213.9 231.3 C 214.2 231.3 214.5 231.3 214.8 231.3 C 242.4 233 264.3 256 264.3 284.1 C 264.3 312.1 242.4 335.1 214.8 336.8 C 214.5 336.8 214.2 336.8 213.9 336.8 L 138.2 336.8 L 138.2 413.4 L 54.7 413.4 L 54.7 602.5 L 214.8 602.5 C 247.4 602.5 276.2 585.9 293.1 560.7 C 303.3 545.7 309.2 527.5 309.2 507.9 C 309.2 488.4 303.3 470.2 293.1 455.2"/></svg><h1>CDP planner</h1><p id="gMsg">Loading…</p>
   <button class="btn" id="gIn" type="button" hidden style="width:100%">Sign in with Google</button>
   <button class="btn ghost" id="gOut" type="button" hidden style="width:100%;margin-top:10px">Use a different Google account</button></div></div>
 
@@ -384,9 +393,11 @@ const dName=id=>(S.designers.find(d=>d.id===id)||{}).name;
 const dTag=id=>{const d=S.designers.find(d=>d.id===id);return d&&(d.role||d.dept)?'<span class="tag">'+esc([d.role,d.dept].filter(Boolean).join(' · '))+'</span>':''};
 const cname=p=>(p.client||'').trim()||p.pid||'';
 const sdes=(p,s)=>(p.stages&&p.stages[s]&&p.stages[s].designerId)||p.designerId; // stage designer (falls back to project designer)
-const dOpts=(sel,first)=>(first!=null?'<option value="">'+esc(first)+'</option>':'')+S.designers.map(d=>'<option value="'+esc(d.id)+'"'+(d.id===sel?' selected':'')+'>'+esc(d.name)+'</option>').join('');
+const dOpts=(sel,first)=>(first!=null?'<option value="">'+esc(first)+'</option>':'')+boardOrder().map(d=>'<option value="'+esc(d.id)+'"'+(d.id===sel?' selected':'')+'>'+esc(d.name)+'</option>').join('');
 const deptOk=d=>{const f=$('#avF').value;return !f||!d.dept||d.dept===f||d.dept==='BOTH'};
-const rs=n=>n||n===0?'₹'+Number(n).toLocaleString('en-IN'):'';
+const rs=n=>n||n===0?'₹'+(+(Number(n)/1e5).toFixed(2)).toLocaleString('en-IN')+' lakhs':'';
+const budIn=()=>$('#pBud').value!==''?Math.round(Number($('#pBud').value)*1e5):null; // form value (lakhs) → rupees
+const budOut=n=>n!=null&&n!==''?+(Number(n)/1e5).toFixed(2):'';
 const monday=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
 
 /* ---------- slot engine ---------- */
@@ -419,7 +430,7 @@ const blocks=n=>n&&n.block!==false;
 const usedM=(O,id,p)=>{const o=slotO(O,id,p);return !o?0:blocks(o.note)?cap(p.k):Math.min(o.used,cap(p.k))};
 const isEmpty=(id,p,O)=>!offReason(id,p.date,p.k)&&usedM(O,id,p)===0;
 const fitsRgm=(id,p,O,m)=>!offReason(id,p.date,p.k)&&cap(p.k)-usedM(O,id,p)>=m;
-const rgmAt=(id,p,O,m)=>{const o=slotO(O,id,p),s=SL(p.k)[0]+(o?Math.min(o.used,cap(p.k)):0);return{date:p.date,k:p.k,s,e:s+m}};
+const rgmAt=(id,p,O,m)=>{const o=slotO(O,id,p),s=SL(p.k)[0]+Math.max(0,Math.min(o?o.used:0,cap(p.k)-m));return{date:p.date,k:p.k,s,e:s+m}};
 const SLOTM=()=>Math.max(cap('M'),cap('E')); // one slot in minutes (4 h)
 const prepN=F=>Math.max(1,Math.ceil(prepMin(F)/SLOTM()));
 const prepMin=F=>F.ph>0?Math.round(F.ph*60):(S.cfg[F.type]||2)*SLOTM(); // CDP prep total minutes
@@ -430,7 +441,7 @@ function allocate(dd,start,tot,O,fixed,fmt){
   const out=[];let rem=tot,pos=start,i=0;fmt=fmt||(x=>x);
   const take=p=>{const c=cap(p.k);if(rem>=c){if(!isEmpty(dd,p,O))return false;out.push(fmt({date:p.date,k:p.k,s:SL(p.k)[0],e:SL(p.k)[1]}));rem-=c;return true}
     if(!fitsRgm(dd,p,O,rem))return false;out.push(rgmAt(dd,p,O,rem));rem=0;return true};
-  if(fixed){if(!take(pos))return null;pos=nextPos(pos)}
+  if(fixed){if(!take(pos)){const c=cap(pos.k);if(rem>=c){out.push(fmt({date:pos.date,k:pos.k,s:SL(pos.k)[0],e:SL(pos.k)[1]}));rem-=c}else{out.push(rgmAt(dd,pos,O,rem));rem=0}out.over=true}pos=nextPos(pos)}
   while(rem>0&&i++<1500){take(pos);pos=nextPos(pos)}
   return rem>0?null:out;
 }
@@ -440,23 +451,25 @@ const bTot=b=>b.min||(b.n||(b.slots||[]).length||sgN(b.stage))*SLOTM();
 const xLen=(x,k,rgm)=>x.s!=null&&x.e!=null?x.e-x.s:rgm?S.cfg.rgm:cap(k);
 const rgmMin=F=>F.st.rgm.custom&&F.st.rgm.min>0?F.st.rgm.min:S.cfg.rgm;
 function planFor(id,F,O){
-  let cur=startPos();const out={rgm:[],prep:[],pres:[]};let prev='';
+  let cur=startPos();const out={rgm:[],prep:[],pres:[]},warn=[];let prev='';
   for(const s of STG){
     const o=F.st[s];if(o.done)continue;let pos=cur;const dd=o.des||id;
     const ok=s==='rgm'?p=>fitsRgm(dd,p,O,rgmMin(F)):s==='prep'?p=>firstOk(dd,p,O,prepMin(F)):p=>isEmpty(dd,p,O);
     if(s==='rgm'&&rgmMin(F)>Math.max(cap('M'),cap('E')))return{err:'RGM is longer than a slot.',out};
     if(o.pick){
       if(ord(o.pick)<ord(cur))return{err:SN[s]+' must come after '+(prev||'now')+'.',out};
-      if(!ok(o.pick))return{err:'The slot picked for '+SN[s]+' is not free.',out};
       pos=o.pick;
+      if(offReason(dd,pos.date,pos.k))return{err:'The slot picked for '+SN[s]+' is a day off.',out};
+      if(s!=='prep'&&!ok(pos)){
+        out[s].push(s==='rgm'?rgmAt(dd,pos,O,rgmMin(F)):{date:pos.date,k:pos.k});warn.push(SN[s]+' · '+short(pos));cur=nextPos(pos);prev=SN[s];continue}
     }
-    if(s==='prep'){const a=allocate(dd,pos,prepMin(F),O,!!o.pick,cdpFmt);if(!a)return{err:'No room for CDP prep in the next year.',out};out[s]=a;cur=nextPos(a[a.length-1]);prev=SN[s];continue}
+    if(s==='prep'){const a=allocate(dd,pos,prepMin(F),O,!!o.pick,cdpFmt);if(!a)return{err:'No room for CDP prep in the next year.',out};if(a.over)warn.push(SN[s]+' · '+short(a[0]));out[s]=a;cur=nextPos(a[a.length-1]);prev=SN[s];continue}
     const need=1;let i=0;
     while(out[s].length<need&&i++<900){if(ok(pos))out[s].push(s==='rgm'?rgmAt(dd,pos,O,rgmMin(F)):{date:pos.date,k:pos.k});pos=nextPos(pos)}
     if(out[s].length<need)return{err:'No room for '+SN[s]+' in the next year.',out};
     cur=nextPos(out[s][out[s].length-1]);prev=SN[s];
   }
-  return{out};
+  return{out,warn};
 }
 const maxCap=()=>Math.max(cap('M'),cap('E'));
 const sgMin=F=>F.sg.custom&&F.sg.hrs>0?Math.round(F.sg.hrs*60):null; // null = one whole slot
@@ -466,9 +479,10 @@ const sgOk=(id,p,O,F)=>firstOk(id,p,O,sgTot(F));
 function planSingle(id,F,O){
   const out={[F.kind]:[]},st=startPos(),tot=sgTot(F);
   let pos=st;
-  if(F.sg.pick){if(ord(F.sg.pick)<ord(st))return{err:'That slot has passed.',out};if(!firstOk(id,F.sg.pick,O,tot))return{err:'The picked slot does not have enough free time.',out};pos=F.sg.pick}
+  if(F.sg.pick){if(ord(F.sg.pick)<ord(st))return{err:'That slot has passed.',out};pos=F.sg.pick}
+  if(F.sg.pick&&offReason(id,pos.date,pos.k))return{err:'That slot is a day off.',out};
   const a=allocate(id,pos,tot,O,!!F.sg.pick);if(!a)return{err:'No free slot in the next year.',out};
-  out[F.kind]=a;return{out};
+  out[F.kind]=a;return{out,warn:a.over?[SN[F.kind]+' · '+short(a[0])]:[]};
 }
 const prMin=F=>{const M=F.pr&&F.pr[F.kind];return M&&M.custom&&M.hrs>0?Math.round(M.hrs*60):null};
 const prPartial=F=>{const m=prMin(F);return m!=null&&m<maxCap()};
@@ -476,19 +490,19 @@ const prepTotP=F=>{const P=F.pr[F.kind+'p'];return P.hrs>0?Math.round(P.hrs*60):
 const prepCount=F=>Math.max(1,Math.ceil(prepTotP(F)/SLOTM()));
 const meetTot=F=>prMin(F)||SLOTM();
 function planPair(id,F,O){
-  const k=F.kind,pk=k+'p',out={[pk]:[],[k]:[]},P=F.pr[pk],M=F.pr[k];let cur=startPos();
+  const k=F.kind,pk=k+'p',out={[pk]:[],[k]:[]},P=F.pr[pk],M=F.pr[k],warn=[];let cur=startPos();
   const full=p=>({date:p.date,k:p.k,s:SL(p.k)[0],e:SL(p.k)[1]});
   if(!P.done){const dd=P.des||id,tot=prepTotP(F);let pos=cur;
-    if(P.pick){if(ord(P.pick)<ord(cur))return{err:'That slot has passed.',out};if(!firstOk(dd,P.pick,O,tot))return{err:'The slot picked for '+SN[pk]+' is not free.',out};pos=P.pick}
+    if(P.pick){if(ord(P.pick)<ord(cur))return{err:'That slot has passed.',out};if(offReason(dd,P.pick.date,P.pick.k))return{err:'The slot picked for '+SN[pk]+' is a day off.',out};pos=P.pick}
     const a=allocate(dd,pos,tot,O,!!P.pick);if(!a)return{err:'No room for '+SN[pk]+' in the next year.',out};
-    out[pk]=a;cur=nextPos(a[a.length-1])}
+    out[pk]=a;if(a.over)warn.push(SN[pk]+' · '+short(a[0]));cur=nextPos(a[a.length-1])}
   if(!M.done){const dd=M.des||id,tot=meetTot(F);let pos=cur;
-    if(M.pick){if(ord(M.pick)<ord(cur))return{err:SN[k]+' must come after '+(P.done?'now':SN[pk])+'.',out};if(!firstOk(dd,M.pick,O,tot))return{err:'The slot picked for '+SN[k]+' is not free.',out};pos=M.pick}
-    const a=allocate(dd,pos,tot,O,!!M.pick);if(!a)return{err:'No room for '+SN[k]+' in the next year.',out};out[k]=a}
-  return{out};
+    if(M.pick){if(ord(M.pick)<ord(cur))return{err:SN[k]+' must come after '+(P.done?'now':SN[pk])+'.',out};if(offReason(dd,M.pick.date,M.pick.k))return{err:'The slot picked for '+SN[k]+' is a day off.',out};pos=M.pick}
+    const a=allocate(dd,pos,tot,O,!!M.pick);if(!a)return{err:'No room for '+SN[k]+' in the next year.',out};out[k]=a;if(a.over)warn.push(SN[k]+' · '+short(a[0]))}
+  return{out,warn};
 }
 const bkIssues=b=>{const out=[];if(!dName(b.designerId))out.push('Designer removed');if(b.done)return out;const O=occ(b.id);
-  for(const x of b.slots||[]){const r=offReason(b.designerId,x.date,x.k),need=x.s!=null?x.e-x.s:cap(x.k);if(r)out.push(r+' on '+fmtD(x.date));else if(cap(x.k)-usedM(O,b.designerId,x)<need)out.push('Clash '+short(x))}
+  for(const x of b.slots||[]){const r=offReason(b.designerId,x.date,x.k),need=x.s!=null?x.e-x.s:cap(x.k);if(r)out.push(r+' on '+fmtD(x.date));else if(cap(x.k)-usedM(O,b.designerId,x)<need)out.push('over capacity '+short(x))}
   const po=pairOrder(b);if(po)out.push(po);
   return[...new Set(out)]};
 const pairOrder=b=>{const k=pairOf(b.stage);if(!k||b.done||!(b.slots||[]).length)return '';
@@ -503,7 +517,7 @@ function issues(p){
   for(const s of STG){const st=p.stages[s];if(!st||st.done)continue;const sd_=sdes(p,s);if(sd_!==p.designerId&&!dName(sd_))out.push(SN[s]+': designer removed');
     for(const x of st.slots||[]){
     const r=offReason(sd_,x.date,x.k);const need=xLen(x,x.k,s==='rgm');
-    if(r)out.push(SN[s]+': '+r+' on '+fmtD(x.date));else if(cap(x.k)-usedM(O,sd_,x)<need)out.push(SN[s]+': clash '+short(x))}}
+    if(r)out.push(SN[s]+': '+r+' on '+fmtD(x.date));else if(cap(x.k)-usedM(O,sd_,x)<need)out.push(SN[s]+': over capacity '+short(x))}}
   for(let i=1;i<STG.length;i++){const a=p.stages[STG[i-1]],b=p.stages[STG[i]];if(a&&b&&!a.done&&!b.done&&(a.slots||[]).length&&(b.slots||[]).length&&ord(a.slots[a.slots.length-1])>=ord(b.slots[0]))out.push(SN[STG[i]]+' is not after '+SN[STG[i-1]])}
   return[...new Set(out)];
 }
@@ -587,12 +601,13 @@ function renderPlan(){
   }
   $('#book').disabled=!(cur&&!cur.err&&!dup);
   $('#bookSum').innerHTML=!F.designer?'Pick a designer from the list or the dropdown.':cur.err?'<span class="warn">'+esc(cur.err)+'</span>':
-    '<b>'+esc(pid)+'</b> · '+TY[F.type]+($('#pBud').value?' · '+esc(rs($('#pBud').value)):'')+' with <b>'+esc(dName(F.designer))+'</b>'+(cur.out.pres.length?'<br>Presentation: '+esc(lab(cur.out.pres[0])):'');
+    (cur&&cur.warn&&cur.warn.length?'<div class="soft">⚠ Over capacity: '+cur.warn.map(esc).join(', ')+' — booked anyway.</div>':'')+'<b>'+esc(pid)+'</b> · '+TY[F.type]+($('#pBud').value?' · '+esc(rs(budIn())):'')+' with <b>'+esc(dName(F.designer))+'</b>'+(cur.out.pres.length?'<br>Presentation: '+esc(lab(cur.out.pres[0])):'');
 }
 function slotLines(o,k){
   let h='';if(!o)return h;
   for(const it of o.items)h+='<span class="u" title="PID '+esc(it.p.pid)+'">'+esc(cname(it.p))+' · '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)+'–'+fmtT(it.x.e)):'')+'</span>';
   if(o.note)h+='<span class="nt">'+(blocks(o.note)?'⛔ ':'✎ ')+esc(o.note.text)+'</span>';
+  if(o.items.length&&o.used>cap(k))h+='<span class="u" style="color:#d9a441">over capacity</span>';
   return h;
 }
 function renderCal(O){
@@ -621,7 +636,7 @@ function renderCal(O){
       const ok=isS?fo(sgTot(F)):isP?fo(m===F.kind?meetTot(F):prepTotP(F)):m==='rgm'?left>=rgmMin(F):m==='prep'?fo(prepMin(F)):u===0;
       const cls=u===0?'free':left>0?'part':'taken';
       const t=u===0?'Free':left>0?hm(left)+' free':'Full';
-      return '<button class="sl '+cls+'"'+(ok?attrs:' disabled')+'><b>'+t+'</b>'+sName(k)+slotLines(o,k)+'</button>';
+      return '<button class="sl '+(cls==='taken'?'part':cls)+(ok?'':' ovr')+'"'+attrs+(ok?'':' title="Booking here goes over capacity"')+'><b>'+t+'</b>'+sName(k)+slotLines(o,k)+'</button>';
     }).join('');
     return '<div class="day'+(d===td?' today':'')+(dayOff?' off':'')+'"><div class="d"><span>'+esc(pd(d).getDate()+' '+pd(d).toLocaleDateString('en-IN',{month:'short'}))+'</span></div>'+cells+'</div>';
   }).join('');
@@ -651,17 +666,15 @@ const kName=k=>k==='M'?'morning':'evening';
 function openNote(des,date,k){
   if(document.body.classList.contains('ro'))return;
   const O=occ(null),pos={date,k},o=slotO(O,des,pos),n=o&&o.note,r=offReason(des,date,k);
-  const items=o?o.items:[],used=o?Math.min(o.used,cap(k)):0,left=cap(k)-used,canBlock=!r&&left>0;
+  const items=o?o.items:[],used=o?Math.min(o.used,cap(k)):0,left=cap(k)-used,canBlock=!r&&!items.length;
   const what=(r?'<li>'+esc(r)+'</li>':'')+items.map(it=>'<li>'+esc(cname(it.p))+' · '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)+'–'+fmtT(it.x.e)):'')+'</li>').join('');
-  const blockOn=n?blocks(n):canBlock&&!items.length;
-  openDlg((dName(des)||'')+' · '+fmtD(date)+' '+kName(k),
+    openDlg((dName(des)||'')+' · '+fmtD(date)+' '+kName(k),
     (what?'<p class="mut">In this slot:</p><ul>'+what+'</ul>':'<p class="mut">This slot is free.</p>')+
     '<label for="dlgTx">Note</label><textarea id="dlgTx" placeholder="e.g. Site visit, training, client call">'+esc(n?n.text:'')+'</textarea>'+
-    '<label class="sw"'+(canBlock?'':' style="opacity:.5"')+'><input type="checkbox" id="dlgBl"'+(blockOn&&canBlock?' checked':'')+(canBlock?'':' disabled')+'>Block '+(used?'the remaining '+hm(left)+' ('+fmtT(SL(k)[0]+used)+'–'+fmtT(SL(k)[1])+')':'this slot')+' so nothing else gets booked</label>'+
-    (canBlock?'':'<p class="mut">'+(r?'Designer is off in this slot — the note is a comment.':'Slot is fully booked — the note is a comment.')+'</p>'),
+    '<p class="mut">'+(canBlock?'This slot is empty, so the note also <b>blocks</b> it — nothing else gets booked here.':r?'Designer is off in this slot — the note is a comment.':'This slot has bookings — the note is a comment.')+'</p>',
     [...(n?[{label:'Remove note',cls:'danger',fn:async()=>{await del('notes',noteId(des,pos))}}]:[]),{label:'Cancel',cls:'ghost'},
      {label:'Save',fn:async()=>{const t=$('#dlgTx').value.trim();if(!t){$('#dlgTx').focus();return true}
-       await put('notes',noteId(des,pos),{designerId:des,date,k,text:t,block:canBlock&&$('#dlgBl').checked})}}]);
+       await put('notes',noteId(des,pos),{designerId:des,date,k,text:t,block:canBlock})}}]);
 }
 /* ---------- drag a booking to another designer / slot (week board) ---------- */
 function findItem(src){const[t,id,st,i]=src.split('|');if(t==='cdp'){const p=S.projects.find(x=>x.id===id);return p&&{t,doc:p,st,i:+i,x:p.stages[st].slots[+i],des:sdes(p,st),slots:p.stages[st].slots}}
@@ -756,7 +769,7 @@ async function book(btn){
   btn.disabled=true;
   const stages={};for(const s of STG){const o=F.st[s];stages[s]={done:o.done,slots:o.done?[]:cur.out[s]};if(s==='rgm'){stages[s].min=rgmMin(F);stages[s].custom=o.custom}if(s==='prep'){stages[s].n=prepN(F);stages[s].min=prepMin(F);stages[s].custom=prepMin(F)!==(S.cfg[F.type]||2)*SLOTM()}if(o.des&&o.des!==F.designer)stages[s].designerId=o.des}
   const old=F.editId&&S.projects.find(p=>p.id===F.editId);
-  await put('projects',F.editId||uid(),{pid,type:F.type,budget:$('#pBud').value?Number($('#pBud').value):null,client:$('#pClient').value.trim(),designerId:F.designer,stages,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()});
+  await put('projects',F.editId||uid(),{pid,type:F.type,budget:budIn(),client:$('#pClient').value.trim(),designerId:F.designer,stages,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()});
   flash((F.editId?'Updated ':'Booked ')+pid+' ('+TY[F.type]+') with '+dName(F.designer)+'.');resetForm();
 }
 $('#kSeg').addEventListener('change',e=>{
@@ -821,7 +834,7 @@ function renderPair(pid){
     const sl=cur.out[x];w.innerHTML=sl.length?'<b>'+sl.map(y=>esc(lab(y))).join('<br>')+'</b><br><span class="mut">'+(o.des?'with '+esc(dName(o.des)||'')+' · ':'')+(o.pick?'picked by you':'earliest free')+'</span>':'<span class="mut">—</span>'}
   $('#sgWhen').innerHTML='';
   $('#bookSg').disabled=!(cur&&!cur.err);
-  $('#sgSum').innerHTML=!F.designer?'Pick a designer from the list or the dropdown.':cur.err?'<span class="warn">'+esc(cur.err)+'</span>':'<b>'+esc(pid)+'</b> · '+SN[k]+' with <b>'+esc(dName(F.designer))+'</b>'+(cur.out[k].length?'<br>Meeting: '+esc(lab(cur.out[k][0])):'');
+  $('#sgSum').innerHTML=!F.designer?'Pick a designer from the list or the dropdown.':cur.err?'<span class="warn">'+esc(cur.err)+'</span>':(cur&&cur.warn&&cur.warn.length?'<div class="soft">⚠ Over capacity: '+cur.warn.map(esc).join(', ')+' — booked anyway.</div>':'')+'<b>'+esc(pid)+'</b> · '+SN[k]+' with <b>'+esc(dName(F.designer))+'</b>'+(cur.out[k].length?'<br>Meeting: '+esc(lab(cur.out[k][0])):'');
 }
 function occ2(O,skip){ // occupancy without a second document
   const b=S.bookings.find(x=>x.id===skip);if(!b||b.done)return O;
@@ -832,7 +845,7 @@ function occ2(O,skip){ // occupancy without a second document
 async function bookPair(btn){
   const pid=$('#pPid').value.trim(),k=F.kind;if(!pid||!cur||cur.err||!PAIR[k])return;
   btn.disabled=true;const plan=cur,FF=F;
-  const base={pid,client:$('#pClient').value.trim(),budget:$('#pBud').value?Number($('#pBud').value):null};
+  const base={pid,client:$('#pClient').value.trim(),budget:budIn()};
   for(const [part,x] of [['p',k+'p'],['m',k]]){
     const o=FF.pr[x],oldId=FF.prIds[part],old=oldId&&S.bookings.find(b=>b.id===oldId);
     if(o.done&&!old){await put('bookings',uid(),{...base,stage:x,designerId:o.des||FF.designer,custom:false,min:null,slots:[],done:true,createdAt:Date.now(),updatedAt:Date.now()});continue}
@@ -855,12 +868,12 @@ function loadPair(pid,k){
   if(bp&&!bp.done)F.pr[k+'p'].hrs=bTot(bp)/60;
   if(bm){F.pr[k].custom=!!bm.custom;F.pr[k].hrs=bm.custom&&bm.min?bm.min/60:0}
   F.mode=[k+'p',k].find(x=>!F.pr[x].done)||'note';
-  $('#pPid').value=pid||'';$('#pBud').value=any&&any.budget!=null?any.budget:'';$('#pClient').value=(any&&any.client)||'';
+  $('#pPid').value=pid||'';$('#pBud').value=any&&any.budget!=null?budOut(any.budget):'';$('#pClient').value=(any&&any.client)||'';
   $('[data-tab=plan]').click();renderPlan();window.scrollTo({top:0});
 }
 function schedule(pid,k){
   const g=projOf(pid)||S.bookings.find(b=>samePid(b.pid,pid));
-  F=blank();$('#pPid').value=pid;$('#pBud').value=g&&g.budget!=null?g.budget:'';$('#pClient').value=(g&&g.client)||'';
+  F=blank();$('#pPid').value=pid;$('#pBud').value=g&&g.budget!=null?budOut(g.budget):'';$('#pClient').value=(g&&g.client)||'';
   setKind(k);if(k==='cdp')F.designer=guessDes(pid);
   $('[data-tab=plan]').click();renderPlan();window.scrollTo({top:0});
 }
@@ -888,19 +901,19 @@ function renderSingle(pid){
   const sl=cur&&!cur.err?cur.out[k]:[];
   $('#sgWhen').innerHTML=!cur?'<span class="mut">Choose a designer to see slots.</span>':sl.length?'<b>'+sl.map(x=>esc(lab(x))).join('<br>')+'</b><br><span class="mut">'+(F.sg.pick?'picked by you':'earliest free')+'</span>':'';
   $('#bookSg').disabled=!(cur&&!cur.err);
-  $('#sgSum').innerHTML=!F.designer?'Pick a designer from the list or the dropdown.':cur.err?'<span class="warn">'+esc(cur.err)+'</span>':'<b>'+esc(pid)+'</b> · '+SN[k]+' with <b>'+esc(dName(F.designer))+'</b>';
+  $('#sgSum').innerHTML=!F.designer?'Pick a designer from the list or the dropdown.':cur.err?'<span class="warn">'+esc(cur.err)+'</span>':(cur&&cur.warn&&cur.warn.length?'<div class="soft">⚠ Over capacity: '+cur.warn.map(esc).join(', ')+' — booked anyway.</div>':'')+'<b>'+esc(pid)+'</b> · '+SN[k]+' with <b>'+esc(dName(F.designer))+'</b>';
 }
 async function bookSg(btn){
   const pid=$('#pPid').value.trim();if(!pid||!cur||cur.err||!SINGLE.includes(F.kind))return;
   btn.disabled=true;
   const old=F.editId&&S.bookings.find(b=>b.id===F.editId);
-  await put('bookings',F.editId||uid(),{pid,client:$('#pClient').value.trim(),budget:$('#pBud').value?Number($('#pBud').value):null,stage:F.kind,designerId:F.designer,custom:F.sg.custom,min:sgMin(F),slots:cur.out[F.kind],done:old?!!old.done:false,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()});
+  await put('bookings',F.editId||uid(),{pid,client:$('#pClient').value.trim(),budget:budIn(),stage:F.kind,designerId:F.designer,custom:F.sg.custom,min:sgMin(F),slots:cur.out[F.kind],done:old?!!old.done:false,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()});
   flash((F.editId?'Updated ':'Booked ')+SN[F.kind]+' for '+pid+' with '+dName(F.designer)+'.');resetForm();
 }
 function loadBooking(b){
   if(!b)return;if(pairOf(b.stage)){loadPair(b.pid,pairOf(b.stage));return}F=blank();F.kind=b.stage;F.mode=b.stage;F.editId=b.id;F.designer=b.designerId;
   F.sg={custom:!!b.custom,hrs:b.custom&&b.min?b.min/60:0,pick:b.slots&&b.slots[0]&&ord(b.slots[0])>=ord(startPos())?{date:b.slots[0].date,k:b.slots[0].k}:null};
-  $('#pPid').value=b.pid||'';$('#pBud').value=b.budget??'';$('#pClient').value=b.client||'';
+  $('#pPid').value=b.pid||'';$('#pBud').value=budOut(b.budget);$('#pClient').value=b.client||'';
   $('[data-tab=plan]').click();renderPlan();window.scrollTo({top:0});
 }
 function resetForm(){F=blank();['#pPid','#pBud','#pClient'].forEach(s=>$(s).value='');renderPlan()}
@@ -911,7 +924,7 @@ function loadProject(p){
   const r=p.stages.rgm||{};F.st.rgm.custom=!!r.custom;F.st.rgm.min=r.custom?r.min:0;
   const pr=p.stages.prep||{};F.ph=(pr.min||(pr.n||(pr.slots&&pr.slots.length)||0)*SLOTM())/60;
   F.mode=STG.find(s=>!F.st[s].done)||'note';
-  $('#pPid').value=p.pid||'';$('#pBud').value=p.budget??'';$('#pClient').value=p.client||'';
+  $('#pPid').value=p.pid||'';$('#pBud').value=budOut(p.budget);$('#pClient').value=p.client||'';
   $('[data-tab=plan]').click();renderPlan();window.scrollTo({top:0});
 }
 
@@ -948,7 +961,7 @@ $('#cf').addEventListener('submit',e=>{
 
 /* ---------- other views ---------- */
 const ROLE_ORDER={'SID/ID':0,'AID':1,'DA/DE':2};
-const boardOrder=()=>S.designers.slice().sort((a,b)=>((ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3))||((a.sr??999)-(b.sr??999))||((a.createdAt||0)-(b.createdAt||0)));
+const boardOrder=()=>S.designers.slice().sort((a,b)=>((ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3))||(a.name||'').localeCompare(b.name||'',undefined,{sensitivity:'base'}));
 function renderWeek(){
   wk=wk||monday();const days=[...Array(7)].map((_,i)=>addD(wk,i)),td=today(),ro=document.body.classList.contains('ro');
   $('#wkLbl').textContent=fmtD(days[0])+' – '+fmtD(days[6]);
@@ -966,7 +979,8 @@ function renderWeek(){
           return '<span class="blk '+it.s+'"'+(ro?'':' draggable="true" data-src="'+esc(src)+'"')+' title="'+esc('PID '+it.p.pid+' · '+cname(it.p)+' · '+SN[it.s])+'">'+k+' · '+esc(cname(it.p))+' · '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)):'')+'</span>'}).join('');
         if(o&&o.note)x+='<span class="nb'+(blocks(o.note)?' bl':'')+'">'+(blocks(o.note)?'⛔ ':'✎ ')+esc(o.note.text)+'</span>';
         const left=r?0:cap(k)-usedM(O,des.id,{date:d,k});if(left>0)x+='<span class="fr">'+k+' · '+(left===cap(k)?'free':hm(left)+' free')+'</span>';
-        return '<div class="sb" data-drop="'+esc(des.id+'|'+d+'|'+k)+'" title="Click to add a note or block time">'+x+'</div>'}).join('')+'</td>'}).join('')+'</tr>';
+        const over=o&&o.items.length?(o.used-cap(k))+(blocks(o.note)?cap(k):0)+(r?cap(k):0):0;if(over>0)x+='<span class="ovt">over capacity by '+hm(Math.min(over,o.used))+'</span>';
+        return '<div class="sb'+(over>0?' ovr':'')+'" data-drop="'+esc(des.id+'|'+d+'|'+k)+'" title="Click to add a note or block time">'+x+'</div>'}).join('')+'</td>'}).join('')+'</tr>';
   }
   $('#wkW').innerHTML=h+'</tbody></table>';
 }
@@ -994,7 +1008,8 @@ function renderProjects(){
   });
   gs=gs.filter(x=>f==='all'||(f==='done'?x.done:f==='att'?!x.done&&(x.iss.length||x.due.length):!x.done));
   if(q)gs=gs.filter(x=>[x.pid,x.info.client,...x.projs.flatMap(p=>[p.designerId,...STG.map(s=>sdes(p,s))].map(dName)),...x.bks.map(b=>dName(b.designerId))].join(' ').toLowerCase().includes(q));
-  gs.sort((a,b)=>a.first<b.first?-1:1);
+  const pidNum=x=>{const n=parseFloat(String(x||'').replace(/[^0-9.]/g,''));return isNaN(n)?-1:n};
+  gs.sort((a,b)=>(pidNum(b.pid)-pidNum(a.pid))||String(b.pid).localeCompare(String(a.pid)));
   if(!gs.length){$('#pl').innerHTML='<p class="empty">'+(G.size?'Nothing matches this view.':'No projects yet. Book one from the first tab.')+'</p>';return}
   const chk=(col,id,s,on)=>'<label class="sw" style="margin-top:4px"><input type="checkbox" data-chk="'+col+'" data-id="'+esc(id)+'" data-s="'+s+'"'+(on?' checked':'')+'>Done</label>';
   const OALL=occ(null);
@@ -1014,7 +1029,15 @@ function renderProjects(){
   };
   $('#pl').innerHTML=gs.map(g=>{
     const info=g.info,bud=g.projs.find(p=>p.budget!=null)?.budget??g.bks.find(b=>b.budget!=null)?.budget;
-    const status=g.done?'<span class="pill">Completed</span>':g.iss.length?'<span class="pill bad">Needs re-plan</span>':g.due.length?'<span class="pill bad">Mark done?</span>':'<span class="pill ok">Scheduled</span>';
+    const soft=g.iss.filter(x=>/over capacity/.test(x)),hard=g.iss.filter(x=>!/over capacity/.test(x));
+    const msOn=g.bks.length>0;
+    let rgmTxt='NA',hi=false;
+    if(!msOn&&g.projs.length){const p0=g.projs[0],rs_=p0.stages.rgm||{},rd=(rs_.slots&&rs_.slots[0]&&rs_.slots[0].date)||p0.rgmDate||null;
+      if(!rd)rgmTxt=rs_.done?'—':'RGM not booked';
+      else if(rd>today())rgmTxt='RGM on '+fmtD(rd);
+      else{const n=Math.round((pd(today())-pd(rd))/864e5);rgmTxt=n+' day'+(n===1?'':'s');hi=n>=14}}
+    const rgmPill='<span class="rgmd'+(hi?' hi':'')+'" title="Days since RGM — shows NA once IM or a later milestone is scheduled">Days since RGM: '+esc(rgmTxt)+'</span>';
+    const status=rgmPill+(g.done?'<span class="pill">Completed</span>':hard.length?'<span class="pill bad">Needs re-plan</span>':g.due.length?'<span class="pill bad">Mark done?</span>':'<span class="pill ok">Scheduled</span>');
     const O=OALL;
     // ---- Sales (NET): RGM · CDP prep · Presentation, side by side ----
     const salesHtml=g.projs.length?g.projs.map(p=>{
@@ -1039,8 +1062,9 @@ function renderProjects(){
     }).join('');
     return '<article class="pj"><div class="hd"><h3>'+esc(g.pid)+(info.client?' · '+esc(info.client):'')+'</h3><span class="ac" style="align-items:center">'+status+'<button class="btn danger sm" data-act="delPid" data-pid="'+esc(g.pid)+'">Delete project</button></span></div>'+(bud!=null?'<div class="mut">Budget '+esc(rs(bud))+'</div>':'')+
       '<div class="sec">SALES (NET)</div>'+salesHtml+'<div class="sec">MILESTONE</div>'+msHtml+
-      (g.iss.length&&!g.done?'<p class="warn" style="margin:10px 0 0">'+g.iss.map(esc).join(' · ')+' — use Edit to pick new slots.</p>':'')+
-      (g.due.length&&!g.iss.length?'<p class="mut" style="margin:10px 0 0">'+[...new Set(g.due)].join(', ')+' slot has passed — tick Done if it happened, or Edit to re-book.</p>':'')+
+      (hard.length&&!g.done?'<p class="warn" style="margin:10px 0 0">'+hard.map(esc).join(' · ')+' — use Edit to pick new slots.</p>':'')+
+      (soft.length&&!g.done?'<div class="soft">⚠ '+soft.map(esc).join(' · ')+'</div>':'')+
+      (g.due.length&&!hard.length?'<p class="mut" style="margin:10px 0 0">'+[...new Set(g.due)].join(', ')+' slot has passed — tick Done if it happened, or Edit to re-book.</p>':'')+
       '</article>';
   }).join('');
 }
@@ -1101,7 +1125,7 @@ $('#pl').addEventListener('change',async e=>{const i=e.target;if(i.dataset.re){r
 $('#fq').addEventListener('input',renderProjects);$('#fs').addEventListener('change',renderProjects);
 function renderTeam(){
   const td=today(),O=occ(null);
-  $('#dl').innerHTML=S.designers.length?S.designers.map(d=>{
+  $('#dl').innerHTML=S.designers.length?boardOrder().map(d=>{
     let pos=startPos(),i=0;while(i++<400&&!isEmpty(d.id,pos,O))pos=nextPos(pos);
     const n=S.projects.filter(p=>p.stages&&STG.some(s=>p.stages[s]&&!p.stages[s].done&&sdes(p,s)===d.id)).length+S.bookings.filter(b=>b.designerId===d.id&&!b.done).length;
     const sel=(f,opts)=>'<select class="re" data-df="'+f+'" data-id="'+esc(d.id)+'" aria-label="'+f+'"><option value="">'+(f==='role'?'Role…':'Sub-dept…')+'</option>'+opts.map(o=>'<option'+(d[f]===o?' selected':'')+'>'+o+'</option>').join('')+'</select>';
@@ -1116,8 +1140,12 @@ function renderTeam(){
 function renderSum(){
   const act=S.projects.filter(p=>p.stages&&!isComplete(p)),sp=ord(startPos());
   const next=act.flatMap(p=>(p.stages.pres&&!p.stages.pres.done?p.stages.pres.slots||[]:[]).map(x=>({p,x}))).filter(o=>ord(o.x)>=sp).sort((a,b)=>ord(a.x)<ord(b.x)?-1:1)[0];
-  const att=act.filter(p=>issues(p).length).length;
-  $('#sum').textContent=S.designers.length+' designer'+(S.designers.length===1?'':'s')+' · '+act.length+' active project'+(act.length===1?'':'s')+(next?' · next presentation: '+next.p.pid+', '+short(next.x):'')+(att?' · '+att+' need re-planning':'')+' · weekly off: '+(S.cfg.off.map(i=>DAYS[i]).join(', ')||'none');
+  const att=act.filter(p=>issues(p).some(x=>!/over capacity/.test(x))).length;
+  // a project is in NET until any milestone (IM onwards) is scheduled; then it is in Milestone until all are done
+  const pids=new Map();for(const p of S.projects)if(p.stages)pids.set((p.pid||'').toLowerCase(),{net:true,ms:false,open:false});
+  for(const b of S.bookings){const k=(b.pid||'').toLowerCase(),o=pids.get(k)||{net:false,ms:false,open:false};o.ms=true;if(!b.done)o.open=true;pids.set(k,o)}
+  let net=0,mil=0;for(const o of pids.values()){if(o.ms){if(o.open)mil++}else if(o.net)net++}
+  $('#sum').textContent='NET: '+net+' · Milestone: '+mil+(next?' · next presentation: '+cname(next.p)+', '+short(next.x):'')+(att?' · '+att+' need re-planning':'')+' · weekly off: '+(S.cfg.off.map(i=>DAYS[i]).join(', ')||'none');
 }
 async function exportData(a){
   const msg=$('#exMsg'),stamp=today();
@@ -1127,8 +1155,8 @@ async function exportData(a){
     data=JSON.stringify({exportedAt:new Date().toISOString(),config:S.cfg,designers:S.designers,projects:S.projects,bookings:S.bookings,leaves:S.leaves,notes:S.notes},null,2);
   }else{
     const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-    const rows=[['PID','Client','Budget','Booking','Type','Stage','Designer','Date','Day','Slot','Start','End','Minutes','Done']];
-    const add=(r,st,x,done)=>rows.push([r.pid,r.client,r.budget,r.stages?'CDP package':'Single stage',r.type?TY[r.type]:'',SN[st],dName(r.stages?sdes(r,st):r.designerId)||'Removed designer',x?x.date:'',x?DAYS[dow(x.date)]:'',x?(x.k==='M'?'Morning':'Evening'):'',x?fmtT(x.s??SL(x.k)[0]):'',x?fmtT(x.e??SL(x.k)[1]):'',x?(x.s!=null?x.e-x.s:cap(x.k)):'',done?'Yes':'No']);
+    const rows=[['PID','Client','Budget (lakhs)','Booking','Type','Stage','Designer','Date','Day','Slot','Start','End','Minutes','Done']];
+    const add=(r,st,x,done)=>rows.push([r.pid,r.client,budOut(r.budget),r.stages?'CDP package':'Single stage',r.type?TY[r.type]:'',SN[st],dName(r.stages?sdes(r,st):r.designerId)||'Removed designer',x?x.date:'',x?DAYS[dow(x.date)]:'',x?(x.k==='M'?'Morning':'Evening'):'',x?fmtT(x.s??SL(x.k)[0]):'',x?fmtT(x.e??SL(x.k)[1]):'',x?(x.s!=null?x.e-x.s:cap(x.k)):'',done?'Yes':'No']);
     for(const p of S.projects.filter(p=>p.stages))for(const st of STG){const g=p.stages[st];if(!g)continue;if(!g.slots||!g.slots.length)add(p,st,null,g.done);else g.slots.forEach(x=>add(p,st,x,g.done))}
     for(const b of S.bookings)(b.slots||[]).forEach(x=>add(b,b.stage,x,b.done));
     for(const l of S.leaves)rows.push(['','','','Leave','',l.part&&l.part!=='all'?(l.part==='M'?'Morning leave':'Evening leave'):'Full-day leave',dName(l.designerId)||'Removed designer',l.from+(l.to!==l.from?' to '+l.to:''),'','','','','',l.reason||'']);
