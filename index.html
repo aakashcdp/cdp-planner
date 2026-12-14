@@ -34,6 +34,7 @@ section[hidden],[hidden]{display:none!important}
 .soft{color:#d9a441;font-size:13px;margin-top:6px}
 .sl.ovr{box-shadow:inset 0 -2px 0 #d9a441}
 .wk .sb.ovr{box-shadow:inset 2px 0 0 #d9a441}.wk .ovt{display:block;font-size:11px;color:#d9a441;padding:0 6px}
+.av tr.grh th{background:var(--off);font-size:12px;color:var(--mut);padding:6px 8px;border-top:1px solid var(--line)}
 .rgmd{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
 .rgmd.hi{color:#d9a441;border-color:#d9a44166}
 .wk .sb{border-radius:7px;padding:2px;margin-bottom:3px;cursor:pointer}
@@ -585,8 +586,8 @@ function renderPlan(){
   const rows=S.designers.filter(d=>deptOk(d)||d.id===F.designer).map(d=>({d,r:planFor(d.id,auto,O)})).sort((a,b)=>a.r.err?1:b.r.err?-1:finKey(a.r)<finKey(b.r)?-1:1);
   const cellTxt=(r,s)=>{if(F.st[s].done)return '<span class="pill">Done</span>';const a=r.out[s];if(!a.length)return '—';
     return s==='rgm'?esc(fmtD(a[0].date)+' '+fmtT(a[0].s)):esc(a.length>1?short(a[0])+' → '+short(a[a.length-1]):short(a[0]))};
-  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+TY[F.type]+' · prep '+durTxt(prepMin(F))+'</p><table class="av"><thead><tr><th>Designer</th><th>RGM</th><th>CDP prep</th><th>Presentation</th><th></th></tr></thead><tbody>'+rows.map(({d,r},i)=>
-    '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td>'+(r.err?'<td colspan="3" class="warn">'+esc(r.err)+'</td>':STG.map(s=>'<td>'+cellTxt(r,s)+'</td>').join(''))+
+  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+TY[F.type]+' · prep '+durTxt(prepMin(F))+'</p><table class="av"><thead><tr><th>Designer</th><th>RGM</th><th>CDP prep</th><th>Presentation</th><th></th></tr></thead><tbody>'+grp(rows,5).map(({d,r,hdr,early},i)=>hdr?hdr:
+    '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(early&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td>'+(r.err?'<td colspan="3" class="warn">'+esc(r.err)+'</td>':STG.map(s=>'<td>'+cellTxt(r,s)+'</td>').join(''))+
     '<td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>').join('')+'</tbody></table>';
   $('#calDes').innerHTML='<option value="">Select designer…</option>'+S.designers.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');
   if(!S.designers.some(d=>d.id===F.designer))F.designer='';
@@ -819,8 +820,8 @@ function renderPair(pid){
   const rowsA=S.designers.filter(d=>deptOk(d)||d.id===F.designer).map(d=>({d,r:planPair(d.id,auto,Ox)})).sort((a,b)=>a.r.err?1:b.r.err?-1:(a.r.out[k][0]?ord(a.r.out[k][0]):'z')<(b.r.out[k][0]?ord(b.r.out[k][0]):'z')?-1:1);
   const ct=(r,x)=>F.pr[x].done?'<span class="pill">Done</span>':r.out[x].length?esc(r.out[x].length>1?short(r.out[x][0])+' → '+short(r.out[x][r.out[x].length-1]):lab(r.out[x][0])):'—';
   const g=guessDes(pid);
-  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+SN[k]+' · prep '+durTxt(prepTotP(F))+' + meeting '+durTxt(meetTot(F))+'</p><table class="av"><thead><tr><th>Designer</th><th>'+SN[pk]+'</th><th>'+SN[k]+'</th><th></th></tr></thead><tbody>'+rowsA.map(({d,r},i)=>
-    '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(g===d.id?' <span class="pill">Project designer</span>':'')+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td>'+(r.err?'<td colspan="2" class="warn">'+esc(r.err)+'</td>':'<td>'+ct(r,pk)+'</td><td>'+ct(r,k)+'</td>')+
+  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+SN[k]+' · prep '+durTxt(prepTotP(F))+' + meeting '+durTxt(meetTot(F))+'</p><table class="av"><thead><tr><th>Designer</th><th>'+SN[pk]+'</th><th>'+SN[k]+'</th><th></th></tr></thead><tbody>'+grp(rowsA,4).map(({d,r,hdr,early},i)=>hdr?hdr:
+    '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(g===d.id?' <span class="pill">Project designer</span>':'')+(early&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td>'+(r.err?'<td colspan="2" class="warn">'+esc(r.err)+'</td>':'<td>'+ct(r,pk)+'</td><td>'+ct(r,k)+'</td>')+
     '<td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>').join('')+'</tbody></table>';
   $('#calDes').innerHTML='<option value="">Select designer…</option>'+S.designers.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');
   if(!S.designers.some(d=>d.id===F.designer))F.designer='';
@@ -889,9 +890,9 @@ function renderSingle(pid){
   if(!S.designers.length){$('#av').innerHTML='<p class="empty">No designers yet — add them under Designers &amp; leaves.</p>';$('#calCard').hidden=true;$('#bookSg').disabled=true;$('#sgSum').textContent='';return}
   const auto={...F,sg:{...F.sg,pick:null}};
   const rows=S.designers.filter(d=>deptOk(d)||d.id===F.designer).map(d=>({d,r:planSingle(d.id,auto,O)})).sort((a,b)=>a.r.err?1:b.r.err?-1:ord(a.r.out[k][0])<ord(b.r.out[k][0])?-1:1);
-  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+SN[k]+' · '+(F.sg.custom?hm(m):slotsTxt(sgN(k)))+(pr?' · project designer: '+esc(dName(pr.designerId)||'removed'):'')+'</p><table class="av"><thead><tr><th>Designer</th><th>Earliest '+SN[k]+'</th><th></th></tr></thead><tbody>'+rows.map(({d,r},i)=>{
+  $('#av').innerHTML='<p class="mut" style="margin:-6px 0 8px">'+SN[k]+' · '+(F.sg.custom?hm(m):slotsTxt(sgN(k)))+(pr?' · project designer: '+esc(dName(pr.designerId)||'removed'):'')+'</p><table class="av"><thead><tr><th>Designer</th><th>Earliest '+SN[k]+'</th><th></th></tr></thead><tbody>'+grp(rows,3).map(({d,r,hdr,early},i)=>{if(hdr)return hdr;
     const a=r.out[k];const txt=r.err?'<span class="warn">'+esc(r.err)+'</span>':esc(a.length>1?short(a[0])+' → '+short(a[a.length-1]):lab(a[0]));
-    return '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(pr&&pr.designerId===d.id?' <span class="pill">Project designer</span>':'')+(i===0&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td><td>'+txt+'</td><td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>'}).join('')+'</tbody></table>';
+    return '<tr class="'+(d.id===F.designer?'sel':'')+'"><td>'+esc(d.name)+dTag(d.id)+(pr&&pr.designerId===d.id?' <span class="pill">Project designer</span>':'')+(early&&!r.err?' <span class="pill ok">Earliest</span>':'')+'</td><td>'+txt+'</td><td><button class="btn '+(d.id===F.designer?'':'ghost ')+'sm" data-act="choose" data-id="'+esc(d.id)+'">'+(d.id===F.designer?'Selected':'Choose')+'</button></td></tr>'}).join('')+'</tbody></table>';
   $('#calDes').innerHTML='<option value="">Select designer…</option>'+S.designers.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');
   if(!S.designers.some(d=>d.id===F.designer))F.designer='';
   $('#calDes').value=F.designer;
@@ -961,6 +962,10 @@ $('#cf').addEventListener('submit',e=>{
 
 /* ---------- other views ---------- */
 const ROLE_ORDER={'SID/ID':0,'AID':1,'DA/DE':2};
+function grp(rows,cols){const out=[];let last=null;const early=(rows.find(x=>!x.r.err)||{}).d;
+  const sorted=rows.slice().sort((a,b)=>(ROLE_ORDER[a.d.role]??3)-(ROLE_ORDER[b.d.role]??3));
+  for(const x of sorted){const rl=x.d.role||'No role set';if(rl!==last){out.push({hdr:'<tr class="grh"><th colspan="'+cols+'">'+esc(rl)+'</th></tr>'});last=rl}out.push({...x,early:x.d===early})}
+  return out}
 const boardOrder=()=>S.designers.slice().sort((a,b)=>((ROLE_ORDER[a.role]??3)-(ROLE_ORDER[b.role]??3))||(a.name||'').localeCompare(b.name||'',undefined,{sensitivity:'base'}));
 function renderWeek(){
   wk=wk||monday();const days=[...Array(7)].map((_,i)=>addD(wk,i)),td=today(),ro=document.body.classList.contains('ro');
@@ -992,6 +997,9 @@ function renderWeek(){
   W.addEventListener('dragleave',e=>{const sb=e.target.closest('.sb');if(sb&&!sb.contains(e.relatedTarget))sb.classList.remove('over')});
   W.addEventListener('drop',e=>{const sb=e.target.closest('.sb');$$('.sb.over').forEach(x=>x.classList.remove('over'));if(!sb||!dragSrc)return;e.preventDefault();const src=dragSrc;dragSrc=null;const[des,d,k]=sb.dataset.drop.split('|');askMove(src,des,d,k)});
   W.addEventListener('dragend',()=>{dragSrc=null;$$('.sb.over').forEach(x=>x.classList.remove('over'))});
+  document.addEventListener('dragover',e=>{if(!dragSrc)return;const m=70,sp=18,y=e.clientY,h=innerHeight;
+    if(y<m)scrollBy(0,-sp*(1+(m-y)/m));else if(y>h-m)scrollBy(0,sp*(1+(y-(h-m))/m));
+    const r=W.getBoundingClientRect();if(e.clientX<r.left+m)W.scrollLeft-=sp;else if(e.clientX>r.right-m)W.scrollLeft+=sp});
 }
 function renderProjects(){
   const q=$('#fq').value.trim().toLowerCase(),f=$('#fs').value;
@@ -1145,7 +1153,8 @@ function renderSum(){
   const pids=new Map();for(const p of S.projects)if(p.stages)pids.set((p.pid||'').toLowerCase(),{net:true,ms:false,open:false});
   for(const b of S.bookings){const k=(b.pid||'').toLowerCase(),o=pids.get(k)||{net:false,ms:false,open:false};o.ms=true;if(!b.done)o.open=true;pids.set(k,o)}
   let net=0,mil=0;for(const o of pids.values()){if(o.ms){if(o.open)mil++}else if(o.net)net++}
-  $('#sum').textContent='NET: '+net+' · Milestone: '+mil+(next?' · next presentation: '+cname(next.p)+', '+short(next.x):'')+(att?' · '+att+' need re-planning':'')+' · weekly off: '+(S.cfg.off.map(i=>DAYS[i]).join(', ')||'none');
+  const sid=S.designers.filter(d=>d.role==='SID/ID'),dn=sid.filter(d=>d.dept==='NET'||d.dept==='BOTH').length,dm=sid.filter(d=>d.dept==='MILESTONE'||d.dept==='BOTH').length;
+  $('#sum').textContent='SID/ID designers — NET: '+dn+' · Milestone: '+dm+'   |   Projects — NET: '+net+' · Milestone: '+mil+(next?' · next presentation: '+cname(next.p)+', '+short(next.x):'')+(att?' · '+att+' need re-planning':'')+' · weekly off: '+(S.cfg.off.map(i=>DAYS[i]).join(', ')||'none');
 }
 async function exportData(a){
   const msg=$('#exMsg'),stamp=today();
