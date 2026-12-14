@@ -1154,7 +1154,7 @@ function renderSum(){
   for(const b of S.bookings){const k=(b.pid||'').toLowerCase(),o=pids.get(k)||{net:false,ms:false,open:false};o.ms=true;if(!b.done)o.open=true;pids.set(k,o)}
   let net=0,mil=0;for(const o of pids.values()){if(o.ms){if(o.open)mil++}else if(o.net)net++}
   const sid=S.designers.filter(d=>d.role==='SID/ID'),dn=sid.filter(d=>d.dept==='NET'||d.dept==='BOTH').length,dm=sid.filter(d=>d.dept==='MILESTONE'||d.dept==='BOTH').length;
-  $('#sum').textContent='SID/ID designers — NET: '+dn+' · Milestone: '+dm+'   |   Projects — NET: '+net+' · Milestone: '+mil+(next?' · next presentation: '+cname(next.p)+', '+short(next.x):'')+(att?' · '+att+' need re-planning':'')+' · weekly off: '+(S.cfg.off.map(i=>DAYS[i]).join(', ')||'none');
+  $('#sum').textContent='Designers — NET: '+dn+' | Milestone: '+dm;
 }
 async function exportData(a){
   const msg=$('#exMsg'),stamp=today();
@@ -1234,7 +1234,7 @@ window.addEventListener('fb-access',e=>{ACC=e.detail.access;ME={email:e.detail.e
 function startSync(dbx){
   synced=true;db=dbx;
   const timer=setTimeout(()=>{$('#st').textContent='Still connecting to saved data…'},10000);
-  let got=0;const ready=()=>{if(++got>=6){clearTimeout(timer);$('#st').textContent='Saved & shared live with your team'}};
+  let got=0;const ready=()=>{if(++got>=6){clearTimeout(timer);$('#st').textContent='';$('#st').hidden=true}};
   const err=e=>{clearTimeout(timer);$('#st').textContent='Storage problem: '+(e.message||e.code)};
   for(const c of['designers','leaves','projects','bookings','notes'])db.collection(c).onSnapshot(q=>{S[c]=q.docs.map(d=>({id:d.id,...d.data()}));if(c==='designers')S[c].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));if(!q.metadata.fromCache)ready();render()},err);
   db.doc('config/main').onSnapshot(d=>{if(d.exists){const c=d.data();
