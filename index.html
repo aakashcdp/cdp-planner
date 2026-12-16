@@ -35,6 +35,12 @@ section[hidden],[hidden]{display:none!important}
 .sl.ovr{box-shadow:inset 0 -2px 0 #d9a441}
 .wk .sb.ovr{box-shadow:inset 2px 0 0 #d9a441}.wk .ovt{display:block;font-size:11px;color:#d9a441;padding:0 6px}
 .av tr.grh th{background:var(--off);font-size:12px;color:var(--mut);padding:6px 8px;border-top:1px solid var(--line)}
+.pvt{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:6px 14px;min-height:38px}
+.pvt input{width:auto;min-height:0;accent-color:#b58cf0}body.priv .pvt{border-color:#b58cf0;color:#d7c2ff}
+.pvbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,#b58cf0 16%,var(--panel));border:1px solid #b58cf066;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.pvbar #privTx{flex:1 1 300px}
+.wk .blk.pv,.sl.pv{outline:2px dashed #b58cf0;outline-offset:-2px}.pvtag{display:inline-block;font-size:11px;font-weight:700;color:#d7c2ff;border:1px solid #b58cf088;border-radius:99px;padding:0 6px;margin-left:6px}
+body.priv .top{box-shadow:inset 0 -3px 0 #b58cf0}
 .rgmd{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
 .rgmd.hi{color:#d9a441;border-color:#d9a44166}
 .wk .sb{border-radius:7px;padding:2px;margin-bottom:3px;cursor:pointer}
@@ -192,6 +198,8 @@ body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=
 </div></header>
 
 <main class="band"><div class="wrap">
+<div id="privBar" class="pvbar" hidden><span>🔒</span><span id="privTx"></span>
+  <span class="ac"><button class="btn sm" data-act="privReview" type="button">Review</button><button class="btn sm" data-act="privPubAll" type="button">Publish all</button><button class="btn ghost sm" data-act="privDisAll" type="button">Discard all</button><button class="btn ghost sm" data-act="privOff" type="button">Exit private</button></span></div>
 <div id="note"></div>
 
 <section id="plan">
@@ -281,6 +289,7 @@ body.ro .ed input,body.ro .ed select,body.ro [data-act=sched],body.ro [data-act=
 
 <section id="week" hidden>
   <div class="bar"><span class="lbl" id="wkLbl"></span>
+    <label class="pvt" title="Plan privately — only you see changes made while this is on"><input type="checkbox" id="privT"><span>Private</span></label>
     <button class="btn ghost sm" data-act="wk" data-n="-7">‹ Previous</button><button class="btn ghost sm" data-act="wk" data-n="0">This week</button><button class="btn ghost sm" data-act="wk" data-n="7">Next ›</button></div>
   <div class="legend"><span class="rgm"><i class="dot"></i>RGM</span><span class="prep"><i class="dot"></i>CDP prep</span><span class="pres"><i class="dot"></i>Presentation</span><span class="im"><i class="dot"></i>IM visit</span><span class="dem1p"><i class="dot"></i>DEM1 prep</span><span class="dem1"><i class="dot"></i>DEM1</span><span class="dem2p"><i class="dot"></i>DEM2 prep</span><span class="dem2"><i class="dot"></i>DEM2</span><span class="cm"><i class="dot"></i>CM</span><span class="vrm"><i class="dot"></i>VRM Quote</span><span class="dem3"><i class="dot"></i>DEM3</span><span class="hoto"><i class="dot"></i>HOTO VL</span><span class="qa3"><i class="dot"></i>3DQA</span><span class="pko"><i class="dot"></i>PKO</span><span class="mut">(prep shown in a lighter shade)</span><span class="mut">M = morning, E = evening · italic = note · hatched = off, holiday, leave or blocked · click a slot to add a note or block time · drag a booking to move it</span></div>
   <div class="scroll" id="wkW"></div>
@@ -526,14 +535,68 @@ const isComplete=p=>STG.every(s=>!p.stages[s]||p.stages[s].done);
 const pastDue=p=>STG.filter(s=>{const st=p.stages[s];return st&&!st.done&&st.slots&&st.slots.length&&ord(st.slots[st.slots.length-1])<ord(startPos())});
 
 /* ---------- storage ---------- */
+/* Private planning: while PRIV is on, changes to these collections go to priv/<uid>/<col>/<id> (only you can read it).
+   The view = live shared data, overlaid with your private copies; a private {_del:true} hides a shared item. */
+const SHADOW=['projects','bookings','notes','leaves'];
+let PRIV=false,UID=null;const PUB={projects:[],bookings:[],notes:[],leaves:[]},PRV={projects:[],bookings:[],notes:[],leaves:[]};
+const clean=d=>{const o={...d};delete o._priv;delete o._new;delete o.id;return o};
+function merge(c){
+  if(!PRIV){S[c]=PUB[c];return}
+  const m=new Map(PUB[c].map(x=>[x.id,x]));
+  for(const x of PRV[c]){if(x._del)m.delete(x.id);else m.set(x.id,{...x,_priv:true,_new:!PUB[c].some(y=>y.id===x.id)})}
+  S[c]=[...m.values()];
+}
+// is this slot different from the shared calendar? (used to outline only what you changed privately)
+function privSlot(it){if(!it.p._priv)return false;if(it.p._new)return true;
+  if(it.p.stages){const pb=PUB.projects.find(x=>x.id===it.p.id);if(!pb)return true;const st=pb.stages[it.s]||{};if(st.done)return true;
+    const pd_=(st.designerId||pb.designerId),nd=(it.p.stages[it.s].designerId||it.p.designerId);return pd_!==nd||!(st.slots||[]).some(y=>y.date===it.x.date&&y.k===it.x.k)}
+  const pb=PUB.bookings.find(x=>x.id===it.p.id);if(!pb)return true;return pb.done||pb.designerId!==it.p.designerId||!(pb.slots||[]).some(y=>y.date===it.x.date&&y.k===it.x.k)}
+const privCount=()=>SHADOW.reduce((n,c)=>n+PRV[c].length,0);
 async function put(col,id,data){
-  if(db){try{await db.collection(col).doc(id).set(data)}catch(e){flash('Could not save: '+(e.message||e.code))}}
+  if(db&&PRIV&&UID&&SHADOW.includes(col)){try{await db.collection('priv/'+UID+'/'+col).doc(id).set(clean(data))}catch(e){flash('Could not save privately: '+(e.message||e.code))}return}
+  if(db){try{await db.collection(col).doc(id).set(clean(data))}catch(e){flash('Could not save: '+(e.message||e.code))}}
   else{const a=S[col],i=a.findIndex(x=>x.id===id),o={id,...data};i<0?a.push(o):a[i]=o;render()}
 }
 async function del(col,id){
+  if(db&&PRIV&&UID&&SHADOW.includes(col)){try{const ref=db.collection('priv/'+UID+'/'+col).doc(id);
+    if(PUB[col].some(x=>x.id===id))await ref.set({_del:true});else await ref.delete()}catch(e){flash('Could not delete privately: '+(e.message||e.code))}return}
   if(db){try{await db.collection(col).doc(id).delete()}catch(e){flash('Could not delete: '+(e.message||e.code))}}
   else{S[col]=S[col].filter(x=>x.id!==id);render()}
 }
+async function publishPriv(col,id){
+  const x=PRV[col].find(y=>y.id===id);if(!x||!db)return;
+  try{if(x._del)await db.collection(col).doc(id).delete();else await db.collection(col).doc(id).set(clean(x));
+    await db.collection('priv/'+UID+'/'+col).doc(id).delete()}catch(e){flash('Could not publish: '+(e.message||e.code))}
+}
+async function discardPriv(col,id){if(!db)return;try{await db.collection('priv/'+UID+'/'+col).doc(id).delete()}catch(e){flash('Could not discard: '+(e.message||e.code))}}
+function setPriv(on){
+  PRIV=!!on;try{localStorage.setItem('cdpPriv_'+UID,PRIV?'1':'')}catch(e){}
+  document.body.classList.toggle('priv',PRIV);SHADOW.forEach(merge);
+  const t=$('#privT');if(t)t.checked=PRIV;render();
+}
+function renderPrivBar(){
+  const b=$('#privBar');if(!b)return;b.hidden=!PRIV;if(!PRIV)return;const n=privCount();
+  $('#privTx').textContent='Private plan — only you can see changes made here. Shared bookings still update live. '+(n?n+' private change'+(n>1?'s':'')+'.':'No private changes yet.');
+  $$('#privBar [data-act=privReview],#privBar [data-act=privPubAll],#privBar [data-act=privDisAll]').forEach(x=>x.hidden=!n);
+}
+function privLabel(col,x){
+  const base=col==='projects'?S.projects.find(y=>y.id===x.id)||PUB.projects.find(y=>y.id===x.id)||x:col==='bookings'?S.bookings.find(y=>y.id===x.id)||PUB.bookings.find(y=>y.id===x.id)||x:x;
+  if(col==='projects')return (cname(base)||'Project')+' · CDP package';
+  if(col==='bookings')return (cname(base)||'Booking')+' · '+(SN[base.stage]||'');
+  if(col==='notes'){const n=x._del?PUB.notes.find(y=>y.id===x.id)||x:x;return 'Note · '+(dName(n.designerId)||'')+' '+(n.date?fmtD(n.date)+' '+(n.k==='M'?'morning':'evening'):'')+(n.text?' — '+n.text:'')}
+  if(col==='leaves'){const l=x._del?PUB.leaves.find(y=>y.id===x.id)||x:x;return 'Leave · '+(dName(l.designerId)||'')+' '+(l.from?fmtD(l.from):'')}
+  return col;
+}
+function openPrivReview(){
+  const rows=SHADOW.flatMap(c=>PRV[c].map(x=>({c,x})));
+  if(!rows.length){openDlg('Private changes','<p class="mut">No private changes.</p>',[{label:'Close'}]);return}
+  openDlg('Private changes ('+rows.length+')','<p class="mut">Publish puts a change on the shared calendar for everyone. Discard removes it from your private plan.</p><ul class="list" style="max-height:50vh;overflow:auto">'+
+    rows.map(({c,x})=>'<li><div><b>'+esc(privLabel(c,x))+'</b><div class="mut">'+(x._del?'Deleted privately':PUB[c].some(y=>y.id===x.id)?'Changed privately':'Added privately')+'</div></div><span class="ac"><button class="btn sm" data-pv="pub" data-c="'+c+'" data-id="'+esc(x.id)+'">Publish</button><button class="btn ghost sm" data-pv="dis" data-c="'+c+'" data-id="'+esc(x.id)+'">Discard</button></span></li>').join('')+'</ul>',
+    [{label:'Close',cls:'ghost'}]);
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-pv]');if(!b)return;b.disabled=true;
+  if(b.dataset.pv==='pub')await publishPriv(b.dataset.c,b.dataset.id);else await discardPriv(b.dataset.c,b.dataset.id);
+  b.closest('li').remove();if(!$('#dlgB li'))closeDlg()});
 async function saveCfg(c){if(db){try{await db.doc('config/main').set(c)}catch(e){flash('Could not save rules: '+(e.message||e.code));return}}S.cfg={...DEF,...c};render();fillCfg()}
 function flash(m){$('#note').innerHTML='<div class="note">'+esc(m)+'</div>';clearTimeout(flash.t);flash.t=setTimeout(()=>{$('#note').innerHTML=''},7000)}
 
@@ -762,6 +825,10 @@ document.addEventListener('click',async e=>{
   else if(a==='delPid'){const pid=t.dataset.pid,ps=S.projects.filter(x=>samePid(x.pid,pid)),bs=S.bookings.filter(x=>samePid(x.pid,pid)),nm=(ps[0]||bs[0]||{}).client||pid;
     openDlg('Delete this project?','<p><b>'+esc(nm)+'</b> · PID '+esc(pid)+'</p><p>This removes '+(ps.length?'the CDP package (RGM, prep, presentation)':'')+(ps.length&&bs.length?' and ':'')+(bs.length?bs.length+' milestone booking(s)':'')+' and frees all their slots. It cannot be undone — take a Full backup first if unsure.</p>',
       [{label:'Cancel',cls:'ghost'},{label:'Delete project',cls:'danger',fn:async()=>{for(const x of ps)await del('projects',x.id);for(const x of bs)await del('bookings',x.id);if(F.editId&&[...ps,...bs].some(x=>x.id===F.editId))resetForm();flash(nm+' deleted.')}}])}
+  else if(a==='privReview')openPrivReview();
+  else if(a==='privOff')setPriv(false);
+  else if(a==='privPubAll'){const rows=SHADOW.flatMap(c=>PRV[c].map(x=>({c,id:x.id})));openDlg('Publish all private changes?','<p>'+rows.length+' change(s) will go on the shared calendar for everyone. If someone changed the same booking meanwhile, your version replaces theirs.</p>',[{label:'Cancel',cls:'ghost'},{label:'Publish all',fn:async()=>{for(const r of rows)await publishPriv(r.c,r.id);flash('Published '+rows.length+' change(s).')}}])}
+  else if(a==='privDisAll'){const rows=SHADOW.flatMap(c=>PRV[c].map(x=>({c,id:x.id})));openDlg('Discard all private changes?','<p>Your private plan ('+rows.length+' change(s)) will be cleared. The shared calendar is not affected.</p>',[{label:'Cancel',cls:'ghost'},{label:'Discard all',cls:'danger',fn:async()=>{for(const r of rows)await discardPriv(r.c,r.id);flash('Private plan cleared.')}}])}
   else if(a==='clrSt'){const p=S.projects.find(x=>x.id===id);if(!p)return;const{id:_,...rest}=p;const stages={...p.stages};stages[t.dataset.s]={...stages[t.dataset.s],slots:[]};await put('projects',p.id,{...rest,stages,updatedAt:Date.now()});flash(SN[t.dataset.s]+' cleared for '+cname(p)+' — set a new date on the card or use Edit CDP package.')}
   else if(a==='delBk'){await del('bookings',id);if(F.editId===id)resetForm()}
 });
@@ -981,8 +1048,8 @@ function renderWeek(){
         let x='';
         if(r)x+='<span class="fr">'+k+' · '+esc(r)+'</span>';
         x+=(o?o.items:[]).map(it=>{const sl=it.p.stages?it.p.stages[it.s].slots:it.p.slots,i=sl.indexOf(it.x),src=(it.p.stages?'cdp':'bk')+'|'+it.p.id+'|'+it.s+'|'+i;
-          return '<span class="blk '+it.s+'"'+(ro?'':' draggable="true" data-src="'+esc(src)+'"')+' title="'+esc('PID '+it.p.pid+' · '+cname(it.p)+' · '+SN[it.s])+'">'+k+' · '+esc(cname(it.p))+' · '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)):'')+'</span>'}).join('');
-        if(o&&o.note)x+='<span class="nb'+(blocks(o.note)?' bl':'')+'">'+(blocks(o.note)?'⛔ ':'✎ ')+esc(o.note.text)+'</span>';
+          return '<span class="blk '+it.s+(privSlot(it)?' pv':'')+'"'+(ro?'':' draggable="true" data-src="'+esc(src)+'"')+' title="'+esc('PID '+it.p.pid+' · '+cname(it.p)+' · '+SN[it.s])+'">'+k+' · '+esc(cname(it.p))+' · '+SN[it.s]+(it.x.s!=null&&it.x.e-it.x.s<cap(k)?' '+esc(fmtT(it.x.s)):'')+'</span>'}).join('');
+        if(o&&o.note)x+='<span class="nb'+(blocks(o.note)?' bl':'')+(o.note._priv?' pv':'')+'">'+(blocks(o.note)?'⛔ ':'✎ ')+esc(o.note.text)+(o.note._priv?'<span class="pvtag">private</span>':'')+'</span>';
         const left=r?0:cap(k)-usedM(O,des.id,{date:d,k});if(left>0)x+='<span class="fr">'+k+' · '+(left===cap(k)?'free':hm(left)+' free')+'</span>';
         const over=o&&o.items.length?(o.used-cap(k))+(blocks(o.note)?cap(k):0)+(r?cap(k):0):0;if(over>0)x+='<span class="ovt">over capacity by '+hm(Math.min(over,o.used))+'</span>';
         return '<div class="sb'+(over>0?' ovr':'')+'" data-drop="'+esc(des.id+'|'+d+'|'+k)+'" title="Click to add a note or block time">'+x+'</div>'}).join('')+'</td>'}).join('')+'</tr>';
@@ -991,6 +1058,7 @@ function renderWeek(){
 }
 { // week board interactions
   const W=$('#wkW');let dragSrc=null;
+  $('#privT').addEventListener('change',e=>{setPriv(e.target.checked);flash(PRIV?'Private plan on — your changes now stay private until you publish them.':'Back to the shared calendar. Your private changes are kept for next time.')});
   W.addEventListener('click',e=>{const sb=e.target.closest('.sb');if(!sb)return;const[des,d,k]=sb.dataset.drop.split('|');openNote(des,d,k)});
   W.addEventListener('dragstart',e=>{const b=e.target.closest('[data-src]');if(!b)return;dragSrc=b.dataset.src;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragSrc)}catch(_){}});
   W.addEventListener('dragover',e=>{const sb=e.target.closest('.sb');if(!sb||!dragSrc)return;e.preventDefault();e.dataTransfer.dropEffect='move';$$('.sb.over').forEach(x=>x!==sb&&x.classList.remove('over'));sb.classList.add('over')});
@@ -1044,7 +1112,8 @@ function renderProjects(){
       if(!rd)rgmTxt=rs_.done?'—':'RGM not booked';
       else if(rd>today())rgmTxt='RGM on '+fmtD(rd);
       else{const n=Math.round((pd(today())-pd(rd))/864e5);rgmTxt=n+' day'+(n===1?'':'s');hi=n>=14}}
-    const rgmPill='<span class="rgmd'+(hi?' hi':'')+'" title="Days since RGM — shows NA once IM or a later milestone is scheduled">Days since RGM: '+esc(rgmTxt)+'</span>';
+    const pvOn=PRIV&&[...g.projs,...g.bks].some(x=>x._priv);
+    const rgmPill=(pvOn?'<span class="pvtag" style="font-size:12px;padding:2px 9px">private changes</span>':'')+'<span class="rgmd'+(hi?' hi':'')+'" title="Days since RGM — shows NA once IM or a later milestone is scheduled">Days since RGM: '+esc(rgmTxt)+'</span>';
     const status=rgmPill+(g.done?'<span class="pill">Completed</span>':hard.length?'<span class="pill bad">Needs re-plan</span>':g.due.length?'<span class="pill bad">Mark done?</span>':'<span class="pill ok">Scheduled</span>');
     const O=OALL;
     // ---- Sales (NET): RGM · CDP prep · Presentation, side by side ----
@@ -1186,14 +1255,14 @@ $('#impFile').addEventListener('change',async e=>{
   msg.innerHTML='Backup from '+esc((impData.exportedAt||'').slice(0,10)||'unknown date')+': '+n('designers')+' designers, '+n('projects')+' CDP projects, '+n('bookings')+' other bookings, '+n('leaves')+' leaves, '+n('notes')+' notes'+(impData.config?', working rules & holidays':'')+'. Items with the same ID are replaced. <button class="btn sm" data-act="impGo" data-arm="0">Import now</button> <button class="btn ghost sm" data-act="impNo">Cancel</button>';
 });
 async function runImport(){
-  const msg=$('#exMsg'),d=impData;impData=null;if(!d||!db)return;
+  const msg=$('#exMsg'),d=impData;impData=null;if(!d||!db)return;if(PRIV){msg.textContent='Turn off Private on the Week board to import into the shared calendar.';return}
   const ops=[];
   for(const c of['designers','projects','bookings','leaves','notes'])for(const it of d[c]||[]){if(!it||!it.id)continue;const{id,...rest}=it;ops.push({path:c+'/'+id,data:rest})}
   if(d.config){const{...c}=d.config;c.v=3;ops.push({path:'config/main',data:c})}
   msg.textContent='Importing '+ops.length+' items…';
   try{await db.batchWrite(ops);msg.textContent='Imported '+ops.length+' items.'}catch(e){msg.textContent='Import failed: '+(e.message||e.code)}
 }
-function render(){renderSum();renderPlan();renderWeek();renderProjects();renderTeam();renderHcal()}
+function render(){renderPrivBar();renderSum();renderPlan();renderWeek();renderProjects();renderTeam();renderHcal()}
 $('#lFrom').min=today();
 fillCfg();render();
 
@@ -1230,13 +1299,16 @@ function applyRole(){
   renderAccess();
 }
 $('#signOut').addEventListener('click',()=>window.FBAPI&&window.FBAPI.signOut());
-window.addEventListener('fb-access',e=>{ACC=e.detail.access;ME={email:e.detail.email,role:roleOf(e.detail.email)};applyRole();if(!synced)startSync(e.detail.db)});
+window.addEventListener('fb-access',e=>{ACC=e.detail.access;UID=e.detail.uid||UID;ME={email:e.detail.email,role:roleOf(e.detail.email)};applyRole();if(!synced)startSync(e.detail.db)});
 function startSync(dbx){
   synced=true;db=dbx;
   const timer=setTimeout(()=>{$('#st').textContent='Still connecting to saved data…'},10000);
   let got=0;const ready=()=>{if(++got>=6){clearTimeout(timer);$('#st').textContent='';$('#st').hidden=true}};
   const err=e=>{clearTimeout(timer);$('#st').textContent='Storage problem: '+(e.message||e.code)};
-  for(const c of['designers','leaves','projects','bookings','notes'])db.collection(c).onSnapshot(q=>{S[c]=q.docs.map(d=>({id:d.id,...d.data()}));if(c==='designers')S[c].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));if(!q.metadata.fromCache)ready();render()},err);
+  for(const c of['designers','leaves','projects','bookings','notes'])db.collection(c).onSnapshot(q=>{const docs=q.docs.map(d=>({id:d.id,...d.data()}));
+    if(c==='designers'){S[c]=docs.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))}else{PUB[c]=docs;merge(c)}if(!q.metadata.fromCache)ready();render()},err);
+  if(UID)for(const c of SHADOW)db.collection('priv/'+UID+'/'+c).onSnapshot(q=>{PRV[c]=q.docs.map(d=>({id:d.id,...d.data()}));merge(c);render()},e=>{});
+  try{if(UID&&localStorage.getItem('cdpPriv_'+UID))setPriv(true)}catch(e){}
   db.doc('config/main').onSnapshot(d=>{if(d.exists){const c=d.data();
     S.cfg=c.v===3?{...DEF,...c,off:[...(c.off||DEF.off)],holidays:[...(c.holidays||[])],workdays:[...(c.workdays||[])]}:{...DEF,off:[...(c.off||DEF.off)],holidays:[...(c.holidays||[])],workdays:[...(c.workdays||[])]};fillCfg()}
     if(!d.metadata.fromCache)ready();render()},err);
@@ -1293,7 +1365,7 @@ try{
       const ok=email===OWNER||['admins','editors','viewers'].some(r=>access[r].includes(email));
       if(!ok){show('No access for '+email+'. Ask the planner admin to add you.',false,true);return}
       gate.hidden=true;live=true;
-      window.dispatchEvent(new CustomEvent('fb-access',{detail:{access,email,db}}));
+      window.dispatchEvent(new CustomEvent('fb-access',{detail:{access,email,db,uid:user.uid}}));
     },e=>{
       if(live){location.reload();return}
       show(e.code==='permission-denied'?'No access for '+email+'. Ask the planner admin to add you.':'Could not reach the database: '+(e.code||e.message),false,true);
